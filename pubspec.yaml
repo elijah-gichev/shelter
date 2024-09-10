@@ -1,0 +1,78 @@
+name: belgorod_shelter
+description: "Белгород.Укрытие"
+
+# Prevent accidental publishing to pub.dev.
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  #DI
+  get_it: ^7.6.4
+  injectable: ^2.3.0
+
+  shared_preferences: ^2.0.18
+  auto_route: 8.1.0
+  dio: ^5.5.0+1
+  provider: ^6.0.3
+  intl: ^0.19.0
+  localized_string: ^0.2.0
+  flutter_mobx: ^2.2.1+1
+  mobx: ^2.3.3+2
+  flutter_launcher_icons: ^0.13.1
+
+  flutter_native_splash: ^2.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^4.0.0
+  flutter_gen_runner: ^5.5.0+1
+  auto_route_generator: ^8.0.0
+  injectable_generator: ^2.1.6
+  mobx_codegen: ^2.3.0
+  build_runner: ^2.4.6
+
+flutter_gen:
+  output: lib/src/core/generated/asset_gen/ # Optional (default: lib/gen/)
+  line_length: 80   # Optional (default: 80)
+
+  integrations:
+    flutter_svg: true
+    flare_flutter: true
+    rive: true
+    lottie: true
+
+  assets:
+    enabled: true
+
+    outputs:
+      class_name: AppAssets
+      package_parameter_enabled: false
+      style: dot-delimiter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/svg/
+    - assets/png/
+
+  fonts:
+    - family: Golos
+      fonts:
+        - asset: assets/fonts/GolosText-VariableFont.ttf
+
+
+flutter_intl:
+  enabled: false
