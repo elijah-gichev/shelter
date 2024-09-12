@@ -93,11 +93,35 @@ abstract class AppStrings {
     Locale('ru')
   ];
 
-  /// The title of the application
+  /// No description provided for @onboarding1Description.
   ///
   /// In ru, this message translates to:
-  /// **'belgorod_shelter'**
-  String get appTitle;
+  /// **'Разрешите приложению использовать геолокацию, чтобы мы могли подсказать вам ближайшие укрытия'**
+  String get onboarding1Description;
+
+  /// No description provided for @onboarding2Description.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приложение автоматически покажет вам ближайшие укрытия на карте. Выберите одно из них и постройте маршрут'**
+  String get onboarding2Description;
+
+  /// No description provided for @onboarding3Description.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы можете вручную настроить  какие типы укрытий выводить на экране'**
+  String get onboarding3Description;
+
+  /// No description provided for @onboarding4Description.
+  ///
+  /// In ru, this message translates to:
+  /// **'Или построить маршрут от точки до точки, с указанием ближайших укрытий по маршруту'**
+  String get onboarding4Description;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пропустить'**
+  String get onboardingSkip;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

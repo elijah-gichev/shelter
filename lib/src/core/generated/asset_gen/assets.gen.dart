@@ -11,17 +11,39 @@ import 'package:flutter/widgets.dart';
 
 class $AssetsPngGen {
   const $AssetsPngGen();
+
+  /// File path: assets/png/onboarding1_img.png
+  AssetGenImage get onboarding1Img =>
+      const AssetGenImage('assets/png/onboarding1_img.png');
+
+  /// File path: assets/png/onboarding2_img.png
+  AssetGenImage get onboarding2Img =>
+      const AssetGenImage('assets/png/onboarding2_img.png');
+
+  /// File path: assets/png/onboarding3_img.png
+  AssetGenImage get onboarding3Img =>
+      const AssetGenImage('assets/png/onboarding3_img.png');
+
+  /// File path: assets/png/onboarding4_img.png
+  AssetGenImage get onboarding4Img =>
+      const AssetGenImage('assets/png/onboarding4_img.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values =>
+      [onboarding1Img, onboarding2Img, onboarding3Img, onboarding4Img];
 }
 
 class AppAssets {
   AppAssets._();
 
+  static const AssetGenImage launcherIcon =
+      AssetGenImage('assets/launcher_icon.png');
   static const $AssetsPngGen png = $AssetsPngGen();
   static const AssetGenImage splashScreen =
       AssetGenImage('assets/splash_screen.png');
 
   /// List of all assets
-  static List<AssetGenImage> get values => [splashScreen];
+  static List<AssetGenImage> get values => [launcherIcon, splashScreen];
 }
 
 class AssetGenImage {
