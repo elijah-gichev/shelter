@@ -1,0 +1,105 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:belgorod_shelter/src/auth/domain/auth_state.dart';
+import 'package:belgorod_shelter/src/auth/presentation/widgets/auth_form_field.dart';
+import 'package:belgorod_shelter/src/auth/presentation/widgets/terms_of_use_fragment.dart';
+import 'package:belgorod_shelter/src/auth/presentation/widgets/timer_auth_button.dart';
+import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
+import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:provider/provider.dart';
+
+@RoutePage()
+class VerifyPhoneScreen extends StatefulWidget {
+  const VerifyPhoneScreen({super.key});
+
+  @override
+  State<VerifyPhoneScreen> createState() => _VerifyPhoneScreenState();
+}
+
+class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
+  late final loc = AppStrings.of(context);
+
+  late final TextEditingController verifyController;
+
+  late final AuthState authState = context.read();
+
+  @override
+  void initState() {
+    verifyController = TextEditingController()
+      ..addListener(() {
+        authState.setVerifyCode(verifyController.text);
+      });
+
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.whiteColor,
+      body: SafeArea(
+        child: KeyboardDismissOnTap(
+          dismissOnCapturedTaps: true,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: KeyboardVisibilityBuilder(
+              builder: (context, isKeyboardVisible) {
+                return Observer(
+                  builder: (context) {
+                    final phone = authState.phone.value ?? '';
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 200),
+                        Text(
+                          loc.codeFromSms,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          '${loc.sentItToNumber} $phone',
+                          style: const TextStyle(
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        AuthFormField(
+                          textController: verifyController,
+                          hintText: '0000',
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          onReset: verifyController.clear,
+                          hasSuffixIcon: authState.verifyCode.value?.isNotEmpty == true,
+                        ),
+                        const Spacer(),
+                        const SizedBox(height: 20),
+                        const TermsOfUse(
+                          licensePolicyLink: '',
+                          privacyPolicyLink: '',
+                        ),
+                        const SizedBox(height: 20),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 20),
+                          child: TimerAuthButton(
+                            onTap: () {},
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

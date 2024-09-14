@@ -20,4 +20,43 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get onboardingSkip => 'Пропустить';
+
+  @override
+  String get enterPhoneNumberForAuth => 'Введите номер телефона для авторизации';
+
+  @override
+  String get loginConfirmation => 'Регистрируясь, я соглашаюсь с';
+
+  @override
+  String get loginLicenseAgreement => 'Лицензионным соглашением';
+
+  @override
+  String get loginAnd => 'и';
+
+  @override
+  String get loginPrivacyPolicy => 'условиями обработки персональных данных';
+
+  @override
+  String get loginYandex => 'Войти через Яндекс';
+
+  @override
+  String get loginVk => 'Войти через Вконтакте';
+
+  @override
+  String get loginContinue => 'Продолжить';
+
+  @override
+  String get resendIn => 'Отправить повторно через';
+
+  @override
+  String get resend => 'Отправить повторно';
+
+  @override
+  String get codeFromSms => 'Код из СМС';
+
+  @override
+  String get sentItToNumber => 'Отправили его на номер';
+
+  @override
+  String get requiredField => 'Поле обязательно для заполнения';
 }

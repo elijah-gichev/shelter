@@ -5,7 +5,11 @@ abstract class AppColors {
 
   static const greyColor2 = Color(0xffD9D9D9);
 
+  static const textGreyColor = Color(0xff8B8B8B);
+
   static const blueColor = Color(0xff0077FF);
+
+  static const lightBlueColor = Color(0xff69A1E1);
 
   static const whiteColor = Color(0xffFFFFFF);
 

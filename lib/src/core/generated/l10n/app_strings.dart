@@ -122,6 +122,84 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Пропустить'**
   String get onboardingSkip;
+
+  /// No description provided for @enterPhoneNumberForAuth.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите номер телефона для авторизации'**
+  String get enterPhoneNumberForAuth;
+
+  /// No description provided for @loginConfirmation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Регистрируясь, я соглашаюсь с'**
+  String get loginConfirmation;
+
+  /// No description provided for @loginLicenseAgreement.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лицензионным соглашением'**
+  String get loginLicenseAgreement;
+
+  /// No description provided for @loginAnd.
+  ///
+  /// In ru, this message translates to:
+  /// **'и'**
+  String get loginAnd;
+
+  /// No description provided for @loginPrivacyPolicy.
+  ///
+  /// In ru, this message translates to:
+  /// **'условиями обработки персональных данных'**
+  String get loginPrivacyPolicy;
+
+  /// No description provided for @loginYandex.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти через Яндекс'**
+  String get loginYandex;
+
+  /// No description provided for @loginVk.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти через Вконтакте'**
+  String get loginVk;
+
+  /// No description provided for @loginContinue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продолжить'**
+  String get loginContinue;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить повторно через'**
+  String get resendIn;
+
+  /// No description provided for @resend.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить повторно'**
+  String get resend;
+
+  /// No description provided for @codeFromSms.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код из СМС'**
+  String get codeFromSms;
+
+  /// No description provided for @sentItToNumber.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправили его на номер'**
+  String get sentItToNumber;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поле обязательно для заполнения'**
+  String get requiredField;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

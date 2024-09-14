@@ -12,6 +12,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../auth/domain/auth_state.dart' as _i693;
 import '../../onboarding/data/storage/launch_storage.dart' as _i715;
 import '../../onboarding/domain/states/onboarding_state.dart' as _i108;
 import 'register_module.dart' as _i291;
@@ -32,6 +33,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.sharedPreferences,
       preResolve: true,
     );
+    gh.singleton<_i693.AuthState>(() => _i693.AuthState());
     gh.singleton<_i715.LaunchStorage>(
         () => _i715.LaunchStorage(gh<_i460.SharedPreferences>()));
     gh.singleton<_i108.OnboardingState>(

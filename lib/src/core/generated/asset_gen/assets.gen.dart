@@ -28,9 +28,26 @@ class $AssetsPngGen {
   AssetGenImage get onboarding4Img =>
       const AssetGenImage('assets/png/onboarding4_img.png');
 
+  /// File path: assets/png/vk_icon.png
+  AssetGenImage get vkIcon => const AssetGenImage('assets/png/vk_icon.png');
+
+  /// File path: assets/png/yandex_icon.png
+  AssetGenImage get yandexIcon =>
+      const AssetGenImage('assets/png/yandex_icon.png');
+
   /// List of all assets
-  List<AssetGenImage> get values =>
-      [onboarding1Img, onboarding2Img, onboarding3Img, onboarding4Img];
+  List<AssetGenImage> get values => [
+        onboarding1Img,
+        onboarding2Img,
+        onboarding3Img,
+        onboarding4Img,
+        vkIcon,
+        yandexIcon
+      ];
+}
+
+class $AssetsSvgGen {
+  const $AssetsSvgGen();
 }
 
 class AppAssets {
@@ -41,6 +58,7 @@ class AppAssets {
   static const $AssetsPngGen png = $AssetsPngGen();
   static const AssetGenImage splashScreen =
       AssetGenImage('assets/splash_screen.png');
+  static const $AssetsSvgGen svg = $AssetsSvgGen();
 
   /// List of all assets
   static List<AssetGenImage> get values => [launcherIcon, splashScreen];

@@ -1,0 +1,137 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:belgorod_shelter/src/auth/domain/auth_state.dart';
+import 'package:belgorod_shelter/src/auth/presentation/widgets/auth_form_field.dart';
+import 'package:belgorod_shelter/src/auth/presentation/widgets/social_button.dart';
+import 'package:belgorod_shelter/src/auth/presentation/widgets/terms_of_use_fragment.dart';
+import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
+import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
+import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
+import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:provider/provider.dart';
+
+@RoutePage()
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  late final loc = AppStrings.of(context);
+
+  late final TextEditingController phoneController;
+
+  late final AuthState authState = context.read();
+
+  @override
+  void initState() {
+    phoneController = TextEditingController()
+      ..addListener(() {
+        authState.setPhone(phoneController.text);
+      });
+    super.initState();
+  }
+
+  Widget _buildSocialButtons() {
+    return IntrinsicWidth(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SocialButton(
+            icon: AppAssets.png.yandexIcon.image(
+              width: 20,
+              height: 20,
+            ),
+            title: loc.loginYandex,
+            onTap: () {},
+          ),
+          const SizedBox(height: 10),
+          SocialButton(
+            icon: AppAssets.png.vkIcon.image(
+              width: 20,
+              height: 20,
+            ),
+            title: loc.loginVk,
+            onTap: () {},
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.whiteColor,
+      body: SafeArea(
+        child: KeyboardDismissOnTap(
+          dismissOnCapturedTaps: true,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: KeyboardVisibilityBuilder(
+              builder: (context, isKeyboardVisible) {
+                return Observer(
+                  builder: (context) {
+                    return Column(
+                      children: [
+                        const SizedBox(height: 200),
+                        Text(
+                          loc.enterPhoneNumberForAuth,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        AuthFormField(
+                          textController: phoneController,
+                          hintText: '+7 000 000-00-00',
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            MaskTextInputFormatter(mask: '+# (###) ###-##-##'),
+                          ],
+                          onReset: () => phoneController.clear(),
+                          hasSuffixIcon: authState.phone.value?.isNotEmpty == true,
+                        ),
+                        const Spacer(),
+                        if (!isKeyboardVisible) _buildSocialButtons(),
+                        const SizedBox(height: 20),
+                        const TermsOfUse(
+                          licensePolicyLink: '',
+                          privacyPolicyLink: '',
+                        ),
+                        const SizedBox(height: 20),
+                        if (isKeyboardVisible)
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.only(bottom: 20),
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(vertical: 12),
+                              ),
+                              onPressed: authState.canSave
+                                  ? () {
+                                      context.router.push(const VerifyPhoneRoute());
+                                    }
+                                  : null,
+                              child: Text(loc.loginContinue),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

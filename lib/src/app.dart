@@ -1,3 +1,4 @@
+import 'package:belgorod_shelter/src/auth/domain/auth_state.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/di/container.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/fonts.gen.dart';
@@ -40,12 +41,61 @@ class _AppState extends State<App> {
           colorScheme: const ColorScheme.light(
             primary: AppColors.greyColor,
           ),
+          primaryColor: AppColors.lightBlueColor,
+          buttonTheme: ButtonThemeData(
+            buttonColor: AppColors.lightBlueColor,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+              side: BorderSide.none,
+            ),
+            height: 45,
+            minWidth: 180,
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.lightBlueColor,
+              disabledBackgroundColor: AppColors.greyColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+                side: BorderSide.none,
+              ),
+              textStyle: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w400,
+              ),
+
+              //padding: const EdgeInsets.symmetric(horizontal: StyleConst.kSizePadding24),
+              elevation: 0,
+            ),
+          ),
+          // outlinedButtonTheme: OutlinedButtonThemeData(
+          //   style: OutlinedButton.styleFrom(
+          //     disabledForegroundColor: ColorsConst.borderColor,
+          //     textStyle: const TextStyle(
+          //       fontSize: 14,
+          //       fontWeight: FontWeight.w500,
+          //     ),
+          //     backgroundColor: Colors.white,
+          //     foregroundColor: Colors.black,
+          //     shape: RoundedRectangleBorder(
+          //       borderRadius: BorderRadius.circular(40),
+          //       side: const BorderSide(
+          //         color: ColorsConst.borderColor,
+          //         width: 8,
+          //       ),
+          //     ),
+          //     padding: const EdgeInsets.symmetric(horizontal: StyleConst.kSizePadding24),
+          //   ),
+          // ),
         ),
         builder: (context, child) {
           return MultiProvider(
             providers: [
-              Provider<OnboardingState>.value(
+              Provider.value(
                 value: I<OnboardingState>(),
+              ),
+              Provider.value(
+                value: I<AuthState>(),
               ),
             ],
             child: child,
