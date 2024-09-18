@@ -35,8 +35,8 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        systemNavigationBarColor: Colors.transparent,
+        // statusBarColor: Colors.transparent,
+        systemNavigationBarColor: Colors.white,
       ),
       child: MaterialApp.router(
         routerConfig: _appRouter.config(),

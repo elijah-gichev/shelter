@@ -90,62 +90,60 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       child: Scaffold(
         backgroundColor: AppColors.whiteColor,
-        body: SafeArea(
-          child: KeyboardDismissOnTap(
-            dismissOnCapturedTaps: true,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: KeyboardVisibilityBuilder(
-                builder: (context, isKeyboardVisible) {
-                  return Observer(
-                    builder: (context) {
-                      return Column(
-                        children: [
-                          const SizedBox(height: 200),
-                          Text(
-                            loc.enterPhoneNumberForAuth,
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                            ),
+        body: KeyboardDismissOnTap(
+          dismissOnCapturedTaps: true,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: KeyboardVisibilityBuilder(
+              builder: (context, isKeyboardVisible) {
+                return Observer(
+                  builder: (context) {
+                    return Column(
+                      children: [
+                        const SizedBox(height: 200),
+                        Text(
+                          loc.enterPhoneNumberForAuth,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
                           ),
-                          const SizedBox(height: 20),
-                          AuthFormField(
-                            textController: phoneController,
-                            hintText: '+7 000 000-00-00',
-                            inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly,
-                              MaskTextInputFormatter(mask: '+# (###) ###-##-##'),
-                            ],
-                            onReset: () => phoneController.clear(),
-                            hasSuffixIcon: authState.phone.value?.isNotEmpty == true,
-                          ),
-                          const Spacer(),
-                          if (!isKeyboardVisible) _buildSocialButtons(),
-                          const SizedBox(height: 20),
-                          const TermsOfUse(
-                            licensePolicyLink: '',
-                            privacyPolicyLink: '',
-                          ),
-                          const SizedBox(height: 20),
-                          if (isKeyboardVisible)
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.only(bottom: 20),
-                              child: ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
-                                ),
-                                onPressed: authState.canAuth ? authState.login : null,
-                                child: Text(loc.loginContinue),
+                        ),
+                        const SizedBox(height: 20),
+                        AuthFormField(
+                          textController: phoneController,
+                          hintText: '+7 000 000-00-00',
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            MaskTextInputFormatter(mask: '+# (###) ###-##-##'),
+                          ],
+                          onReset: () => phoneController.clear(),
+                          hasSuffixIcon: authState.phone.value?.isNotEmpty == true,
+                        ),
+                        const Spacer(),
+                        if (!isKeyboardVisible) _buildSocialButtons(),
+                        const SizedBox(height: 20),
+                        const TermsOfUse(
+                          licensePolicyLink: '',
+                          privacyPolicyLink: '',
+                        ),
+                        const SizedBox(height: 20),
+                        if (isKeyboardVisible)
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.only(bottom: 20),
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(vertical: 12),
                               ),
+                              onPressed: authState.canAuth ? authState.login : null,
+                              child: Text(loc.loginContinue),
                             ),
-                        ],
-                      );
-                    },
-                  );
-                },
-              ),
+                          ),
+                      ],
+                    );
+                  },
+                );
+              },
             ),
           ),
         ),

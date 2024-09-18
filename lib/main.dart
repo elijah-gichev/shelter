@@ -27,8 +27,8 @@ Future<void> _body() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      systemNavigationBarColor: Colors.transparent,
-      systemNavigationBarDividerColor: Colors.transparent,
+      //systemNavigationBarColor: Colors.transparent,
+      //systemNavigationBarDividerColor: Colors.transparent,
     ),
   );
 
