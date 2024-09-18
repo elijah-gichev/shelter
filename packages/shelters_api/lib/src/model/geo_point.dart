@@ -6,45 +6,56 @@
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
-part 'response_token_status.g.dart';
+part 'geo_point.g.dart';
 
-/// ResponseTokenStatus
+/// Географические координаты точки
 ///
 /// Properties:
-/// * [status] 
+/// * [lat] 
+/// * [lon] 
 @BuiltValue()
-abstract class ResponseTokenStatus implements Built<ResponseTokenStatus, ResponseTokenStatusBuilder> {
-  @BuiltValueField(wireName: r'status')
-  bool? get status;
+abstract class GeoPoint implements Built<GeoPoint, GeoPointBuilder> {
+  @BuiltValueField(wireName: r'lat')
+  double? get lat;
 
-  ResponseTokenStatus._();
+  @BuiltValueField(wireName: r'lon')
+  double? get lon;
 
-  factory ResponseTokenStatus([void updates(ResponseTokenStatusBuilder b)]) = _$ResponseTokenStatus;
+  GeoPoint._();
+
+  factory GeoPoint([void updates(GeoPointBuilder b)]) = _$GeoPoint;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(ResponseTokenStatusBuilder b) => b;
+  static void _defaults(GeoPointBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
-  static Serializer<ResponseTokenStatus> get serializer => _$ResponseTokenStatusSerializer();
+  static Serializer<GeoPoint> get serializer => _$GeoPointSerializer();
 }
 
-class _$ResponseTokenStatusSerializer implements PrimitiveSerializer<ResponseTokenStatus> {
+class _$GeoPointSerializer implements PrimitiveSerializer<GeoPoint> {
   @override
-  final Iterable<Type> types = const [ResponseTokenStatus, _$ResponseTokenStatus];
+  final Iterable<Type> types = const [GeoPoint, _$GeoPoint];
 
   @override
-  final String wireName = r'ResponseTokenStatus';
+  final String wireName = r'GeoPoint';
 
   Iterable<Object?> _serializeProperties(
     Serializers serializers,
-    ResponseTokenStatus object, {
+    GeoPoint object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    if (object.status != null) {
-      yield r'status';
+    if (object.lat != null) {
+      yield r'lat';
       yield serializers.serialize(
-        object.status,
-        specifiedType: const FullType(bool),
+        object.lat,
+        specifiedType: const FullType(double),
+      );
+    }
+    if (object.lon != null) {
+      yield r'lon';
+      yield serializers.serialize(
+        object.lon,
+        specifiedType: const FullType(double),
       );
     }
   }
@@ -52,7 +63,7 @@ class _$ResponseTokenStatusSerializer implements PrimitiveSerializer<ResponseTok
   @override
   Object serialize(
     Serializers serializers,
-    ResponseTokenStatus object, {
+    GeoPoint object, {
     FullType specifiedType = FullType.unspecified,
   }) {
     return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
@@ -63,19 +74,26 @@ class _$ResponseTokenStatusSerializer implements PrimitiveSerializer<ResponseTok
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
     required List<Object?> serializedList,
-    required ResponseTokenStatusBuilder result,
+    required GeoPointBuilder result,
     required List<Object?> unhandled,
   }) {
     for (var i = 0; i < serializedList.length; i += 2) {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
-        case r'status':
+        case r'lat':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
-          result.status = valueDes;
+            specifiedType: const FullType(double),
+          ) as double;
+          result.lat = valueDes;
+          break;
+        case r'lon':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double;
+          result.lon = valueDes;
           break;
         default:
           unhandled.add(key);
@@ -86,12 +104,12 @@ class _$ResponseTokenStatusSerializer implements PrimitiveSerializer<ResponseTok
   }
 
   @override
-  ResponseTokenStatus deserialize(
+  GeoPoint deserialize(
     Serializers serializers,
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
   }) {
-    final result = ResponseTokenStatusBuilder();
+    final result = GeoPointBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
     final unhandled = <Object?>[];
     _deserializeProperties(

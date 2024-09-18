@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
+import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
 import 'package:belgorod_shelter/src/onboarding/domain/states/onboarding_state.dart';
 import 'package:belgorod_shelter/src/onboarding/presentation/models/onboarding_item.dart';
 import 'package:flutter/material.dart';
@@ -63,11 +64,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  @override
-  void initState() {
-    onboardingState.init();
-    super.initState();
-  }
+  // @override
+  // void initState() {
+  //   onboardingState.init();
+  //   super.initState();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -109,11 +110,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: _buildPins(currentIndex),
                   ),
                   const Spacer(),
-                  Text(
-                    loc.onboardingSkip,
-                    style: const TextStyle(
-                      color: AppColors.inactiveColor,
-                      fontSize: 22,
+                  GestureDetector(
+                    onTap: () {
+                      context.router.navigate(const MainRoute());
+                    },
+                    behavior: HitTestBehavior.translucent,
+                    child: Text(
+                      loc.onboardingSkip,
+                      style: const TextStyle(
+                        color: AppColors.inactiveColor,
+                        fontSize: 22,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 20),

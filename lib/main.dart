@@ -32,6 +32,11 @@ Future<void> _body() async {
     ),
   );
 
+  // final data = await PlatformAssetBundle().load('assets/ca/lets-encrypt-r3.pem');
+  // SecurityContext.defaultContext.setTrustedCertificatesBytes(
+  //   data.buffer.asUint8List(),
+  // );
+
   return runApp(const App());
 }
 

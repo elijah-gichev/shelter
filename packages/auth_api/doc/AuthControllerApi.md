@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **mobileConfirm**
-> BuiltList<ResponseJwt> mobileConfirm(mobile, secret)
+> ResponseJwt mobileConfirm(mobile, secret)
 
 Подтверждение номера мобильного телефона
 
@@ -50,7 +50,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BuiltList&lt;ResponseJwt&gt;**](ResponseJwt.md)
+[**ResponseJwt**](ResponseJwt.md)
 
 ### Authorization
 

@@ -37,9 +37,9 @@ class AuthControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BuiltList<ResponseJwt>] as data
+  /// Returns a [Future] containing a [Response] with a [ResponseJwt] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuiltList<ResponseJwt>>> mobileConfirm({ 
+  Future<Response<ResponseJwt>> mobileConfirm({ 
     required String mobile,
     required String secret,
     CancelToken? cancelToken,
@@ -76,14 +76,14 @@ class AuthControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BuiltList<ResponseJwt>? _responseData;
+    ResponseJwt? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(BuiltList, [FullType(ResponseJwt)]),
-      ) as BuiltList<ResponseJwt>;
+        specifiedType: const FullType(ResponseJwt),
+      ) as ResponseJwt;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -95,7 +95,7 @@ class AuthControllerApi {
       );
     }
 
-    return Response<BuiltList<ResponseJwt>>(
+    return Response<ResponseJwt>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

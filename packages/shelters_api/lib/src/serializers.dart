@@ -14,31 +14,23 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:shelters_api/src/date_serializer.dart';
 import 'package:shelters_api/src/model/date.dart';
 
-import 'package:shelters_api/src/model/response_error.dart';
-import 'package:shelters_api/src/model/response_jwt.dart';
-import 'package:shelters_api/src/model/response_token_status.dart';
-import 'package:shelters_api/src/model/response_url.dart';
+import 'package:shelters_api/src/model/geo_point.dart';
+import 'package:shelters_api/src/model/poi_request_dto.dart';
+import 'package:shelters_api/src/model/poi_type_dto.dart';
+import 'package:shelters_api/src/model/poi_types_geo_point_dto.dart';
 
 part 'serializers.g.dart';
 
 @SerializersFor([
-  ResponseError,
-  ResponseJwt,
-  ResponseTokenStatus,
-  ResponseUrl,
+  GeoPoint,
+  PoiRequestDto,
+  PoiTypeDto,
+  PoiTypesGeoPointDto,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ResponseUrl)]),
-        () => ListBuilder<ResponseUrl>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ResponseTokenStatus)]),
-        () => ListBuilder<ResponseTokenStatus>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ResponseJwt)]),
-        () => ListBuilder<ResponseJwt>(),
+        const FullType(BuiltList, [FullType(PoiTypeDto)]),
+        () => ListBuilder<PoiTypeDto>(),
       )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())

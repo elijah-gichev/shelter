@@ -9,6 +9,16 @@
 
 import 'package:flutter/widgets.dart';
 
+class $AssetsCaGen {
+  const $AssetsCaGen();
+
+  /// File path: assets/ca/lets-encrypt-r3.pem
+  String get letsEncryptR3 => 'assets/ca/lets-encrypt-r3.pem';
+
+  /// List of all assets
+  List<String> get values => [letsEncryptR3];
+}
+
 class $AssetsPngGen {
   const $AssetsPngGen();
 
@@ -53,6 +63,7 @@ class $AssetsSvgGen {
 class AppAssets {
   AppAssets._();
 
+  static const $AssetsCaGen ca = $AssetsCaGen();
   static const AssetGenImage launcherIcon =
       AssetGenImage('assets/launcher_icon.png');
   static const $AssetsPngGen png = $AssetsPngGen();

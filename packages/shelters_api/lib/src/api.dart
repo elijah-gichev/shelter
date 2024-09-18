@@ -9,7 +9,7 @@ import 'package:shelters_api/src/auth/api_key_auth.dart';
 import 'package:shelters_api/src/auth/basic_auth.dart';
 import 'package:shelters_api/src/auth/bearer_auth.dart';
 import 'package:shelters_api/src/auth/oauth.dart';
-import 'package:shelters_api/src/api/auth_controller_api.dart';
+import 'package:shelters_api/src/api/poi_controller_api.dart';
 
 class SheltersApi {
   static const String basePath = r'http://213.108.4.75:8765';
@@ -65,9 +65,9 @@ class SheltersApi {
     }
   }
 
-  /// Get AuthControllerApi instance, base route and serializer can be overridden by a given but be careful,
+  /// Get PoiControllerApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
-  AuthControllerApi getAuthControllerApi() {
-    return AuthControllerApi(dio, serializers);
+  PoiControllerApi getPoiControllerApi() {
+    return PoiControllerApi(dio, serializers);
   }
 }

@@ -23,18 +23,32 @@ mixin _$AuthState on _AuthStateBase, Store {
           Computed<InputValue<String?>>(() => super.verifyCode,
               name: '_AuthStateBase.verifyCode'))
       .value;
-  Computed<ExecuteStatus>? _$authStatusComputed;
+  Computed<ExecuteStatus>? _$loginStatusComputed;
 
   @override
-  ExecuteStatus get authStatus =>
-      (_$authStatusComputed ??= Computed<ExecuteStatus>(() => super.authStatus,
-              name: '_AuthStateBase.authStatus'))
-          .value;
-  Computed<bool>? _$canSaveComputed;
+  ExecuteStatus get loginStatus => (_$loginStatusComputed ??=
+          Computed<ExecuteStatus>(() => super.loginStatus,
+              name: '_AuthStateBase.loginStatus'))
+      .value;
+  Computed<ExecuteStatus>? _$confirmationStatusComputed;
 
   @override
-  bool get canSave => (_$canSaveComputed ??=
-          Computed<bool>(() => super.canSave, name: '_AuthStateBase.canSave'))
+  ExecuteStatus get confirmationStatus => (_$confirmationStatusComputed ??=
+          Computed<ExecuteStatus>(() => super.confirmationStatus,
+              name: '_AuthStateBase.confirmationStatus'))
+      .value;
+  Computed<bool>? _$canAuthComputed;
+
+  @override
+  bool get canAuth => (_$canAuthComputed ??=
+          Computed<bool>(() => super.canAuth, name: '_AuthStateBase.canAuth'))
+      .value;
+  Computed<bool>? _$canAuthConfirmationComputed;
+
+  @override
+  bool get canAuthConfirmation => (_$canAuthConfirmationComputed ??=
+          Computed<bool>(() => super.canAuthConfirmation,
+              name: '_AuthStateBase.canAuthConfirmation'))
       .value;
 
   late final _$_phoneAtom =
@@ -69,28 +83,60 @@ mixin _$AuthState on _AuthStateBase, Store {
     });
   }
 
-  late final _$_authStatusAtom =
-      Atom(name: '_AuthStateBase._authStatus', context: context);
+  late final _$_loginStatusAtom =
+      Atom(name: '_AuthStateBase._loginStatus', context: context);
 
   @override
-  ExecuteStatus get _authStatus {
-    _$_authStatusAtom.reportRead();
-    return super._authStatus;
+  ExecuteStatus get _loginStatus {
+    _$_loginStatusAtom.reportRead();
+    return super._loginStatus;
   }
 
   @override
-  set _authStatus(ExecuteStatus value) {
-    _$_authStatusAtom.reportWrite(value, super._authStatus, () {
-      super._authStatus = value;
+  set _loginStatus(ExecuteStatus value) {
+    _$_loginStatusAtom.reportWrite(value, super._loginStatus, () {
+      super._loginStatus = value;
     });
   }
 
-  late final _$sendPhoneAsyncAction =
-      AsyncAction('_AuthStateBase.sendPhone', context: context);
+  late final _$_confirmationStatusAtom =
+      Atom(name: '_AuthStateBase._confirmationStatus', context: context);
 
   @override
-  Future<void> sendPhone(String? input) {
-    return _$sendPhoneAsyncAction.run(() => super.sendPhone(input));
+  ExecuteStatus get _confirmationStatus {
+    _$_confirmationStatusAtom.reportRead();
+    return super._confirmationStatus;
+  }
+
+  @override
+  set _confirmationStatus(ExecuteStatus value) {
+    _$_confirmationStatusAtom.reportWrite(value, super._confirmationStatus, () {
+      super._confirmationStatus = value;
+    });
+  }
+
+  late final _$loginAsyncAction =
+      AsyncAction('_AuthStateBase.login', context: context);
+
+  @override
+  Future<void> login() {
+    return _$loginAsyncAction.run(() => super.login());
+  }
+
+  late final _$loginConfirmationAsyncAction =
+      AsyncAction('_AuthStateBase.loginConfirmation', context: context);
+
+  @override
+  Future<void> loginConfirmation() {
+    return _$loginConfirmationAsyncAction.run(() => super.loginConfirmation());
+  }
+
+  late final _$loginYandexAsyncAction =
+      AsyncAction('_AuthStateBase.loginYandex', context: context);
+
+  @override
+  Future<void> loginYandex(String code) {
+    return _$loginYandexAsyncAction.run(() => super.loginYandex(code));
   }
 
   late final _$_AuthStateBaseActionController =
@@ -145,8 +191,10 @@ mixin _$AuthState on _AuthStateBase, Store {
     return '''
 phone: ${phone},
 verifyCode: ${verifyCode},
-authStatus: ${authStatus},
-canSave: ${canSave}
+loginStatus: ${loginStatus},
+confirmationStatus: ${confirmationStatus},
+canAuth: ${canAuth},
+canAuthConfirmation: ${canAuthConfirmation}
     ''';
   }
 }

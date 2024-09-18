@@ -47,15 +47,13 @@ Please follow the [installation procedure](#installation--usage) and then run th
 import 'package:shelters_api/shelters_api.dart';
 
 
-final api = SheltersApi().getAuthControllerApi();
-final String mobile = mobile_example; // String | 
-final String secret = secret_example; // String | 
+final api = SheltersApi().getPoiControllerApi();
 
 try {
-    final response = await api.mobileConfirm(mobile, secret);
+    final response = await api.getAllPoi();
     print(response);
 } catch on DioException (e) {
-    print("Exception when calling AuthControllerApi->mobileConfirm: $e\n");
+    print("Exception when calling PoiControllerApi->getAllPoi: $e\n");
 }
 
 ```
@@ -66,21 +64,22 @@ All URIs are relative to *http://213.108.4.75:8765*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileConfirm**](doc/AuthControllerApi.md#mobileconfirm) | **GET** /api/auth/v1/provider/mobile/confirm | Подтверждение номера мобильного телефона
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileLogin**](doc/AuthControllerApi.md#mobilelogin) | **GET** /api/auth/v1/provider/mobile/login | Логин с помощью мобильного телефона
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**processVkCallback**](doc/AuthControllerApi.md#processvkcallback) | **GET** /api/auth/v1/provider/vk/callback | Callback VK API
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**processYandexCallback**](doc/AuthControllerApi.md#processyandexcallback) | **GET** /api/auth/v1/provider/yandex/callback | Callback YANDEX CLOUD API
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**validateToken**](doc/AuthControllerApi.md#validatetoken) | **GET** /api/auth/v1/token/validate | Валидация токена сервиса
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**validateToken1**](doc/AuthControllerApi.md#validatetoken1) | **GET** /api/auth/v1/provider/yandex/login | Логин через YANDEX CLOUD API
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**vkLogin**](doc/AuthControllerApi.md#vklogin) | **GET** /api/auth/v1/provider/vk/login | Логин через VK API
+[*PoiControllerApi*](doc/PoiControllerApi.md) | [**getAllPoi**](doc/PoiControllerApi.md#getallpoi) | **GET** /service-poi/api/v1/poi/all | Возвращает все POI
+[*PoiControllerApi*](doc/PoiControllerApi.md) | [**getAllPoiAfterDate**](doc/PoiControllerApi.md#getallpoiafterdate) | **POST** /service-poi/api/v1/poi/all_after_date | Возвращает все новые POI заданных типов, измененных после даты
+[*PoiControllerApi*](doc/PoiControllerApi.md) | [**getAllPoiByType**](doc/PoiControllerApi.md#getallpoibytype) | **POST** /service-poi/api/v1/poi/all_by_types | Возвращает все POI заданных типов
+[*PoiControllerApi*](doc/PoiControllerApi.md) | [**getAllPoiByTypesNearby**](doc/PoiControllerApi.md#getallpoibytypesnearby) | **POST** /service-poi/api/v1/poi/all_by_types_nearby | Возвращает все POI заданных типов, расположенные рядом с заданным местоположением
+[*PoiControllerApi*](doc/PoiControllerApi.md) | [**getAllPoiTypes**](doc/PoiControllerApi.md#getallpoitypes) | **GET** /service-poi/api/v1/poi/types | Возвращает типы POI
+[*PoiControllerApi*](doc/PoiControllerApi.md) | [**getAllSuppliers**](doc/PoiControllerApi.md#getallsuppliers) | **GET** /service-poi/api/v1/supplier/all | Возвращает обслуживающие организации
+[*PoiControllerApi*](doc/PoiControllerApi.md) | [**getLastEvent**](doc/PoiControllerApi.md#getlastevent) | **GET** /service-poi/api/v1/event/last | Возвращает последнее событие
+[*PoiControllerApi*](doc/PoiControllerApi.md) | [**getPoisNearBy**](doc/PoiControllerApi.md#getpoisnearby) | **POST** /service-poi/api/v1/poi/all_nearby | Возвращает все POI рядом с заданной точкой
 
 
 ## Documentation For Models
 
- - [ResponseError](doc/ResponseError.md)
- - [ResponseJwt](doc/ResponseJwt.md)
- - [ResponseTokenStatus](doc/ResponseTokenStatus.md)
- - [ResponseUrl](doc/ResponseUrl.md)
+ - [GeoPoint](doc/GeoPoint.md)
+ - [PoiRequestDto](doc/PoiRequestDto.md)
+ - [PoiTypeDto](doc/PoiTypeDto.md)
+ - [PoiTypesGeoPointDto](doc/PoiTypesGeoPointDto.md)
 
 
 ## Documentation For Authorization

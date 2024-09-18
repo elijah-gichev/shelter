@@ -8,13 +8,18 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:auth_api/auth_api.dart' as _i56;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
+import 'package:shelters_api/shelters_api.dart' as _i332;
 
-import '../../auth/domain/auth_state.dart' as _i693;
+import '../../auth/data/storage/token_storage.dart' as _i612;
+import '../../auth/domain/repositories/auth_repository.dart' as _i937;
+import '../../auth/domain/states/auth_state.dart' as _i210;
 import '../../onboarding/data/storage/launch_storage.dart' as _i715;
 import '../../onboarding/domain/states/onboarding_state.dart' as _i108;
+import '../client/dio_client.dart' as _i59;
 import 'register_module.dart' as _i291;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -33,11 +38,21 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.sharedPreferences,
       preResolve: true,
     );
-    gh.singleton<_i693.AuthState>(() => _i693.AuthState());
+    gh.factory<_i56.AuthControllerApi>(() => registerModule.authApi);
+    gh.factory<_i332.PoiControllerApi>(() => registerModule.sheltersApi);
+    gh.lazySingleton<_i59.DioClient>(() => registerModule.dioClient);
+    gh.singleton<_i937.AuthRepository>(
+        () => _i937.AuthRepository(gh<_i56.AuthControllerApi>()));
     gh.singleton<_i715.LaunchStorage>(
         () => _i715.LaunchStorage(gh<_i460.SharedPreferences>()));
+    gh.singleton<_i612.TokenStorage>(
+        () => _i612.TokenStorage(prefs: gh<_i460.SharedPreferences>()));
     gh.singleton<_i108.OnboardingState>(
         () => _i108.OnboardingState(gh<_i715.LaunchStorage>()));
+    gh.singleton<_i210.AuthState>(() => _i210.AuthState(
+          authRepository: gh<_i937.AuthRepository>(),
+          tokenStorage: gh<_i612.TokenStorage>(),
+        ));
     return this;
   }
 }

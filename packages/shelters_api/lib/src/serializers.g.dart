@@ -7,10 +7,13 @@ part of 'serializers.dart';
 // **************************************************************************
 
 Serializers _$serializers = (new Serializers().toBuilder()
-      ..add(ResponseError.serializer)
-      ..add(ResponseJwt.serializer)
-      ..add(ResponseTokenStatus.serializer)
-      ..add(ResponseUrl.serializer))
+      ..add(GeoPoint.serializer)
+      ..add(PoiRequestDto.serializer)
+      ..add(PoiTypeDto.serializer)
+      ..add(PoiTypesGeoPointDto.serializer)
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(PoiTypeDto)]),
+          () => new ListBuilder<PoiTypeDto>()))
     .build();
 
 // ignore_for_file: deprecated_member_use_from_same_package,type=lint

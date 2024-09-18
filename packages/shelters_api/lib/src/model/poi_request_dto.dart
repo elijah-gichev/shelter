@@ -6,45 +6,46 @@
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
-part 'response_jwt.g.dart';
+part 'poi_request_dto.g.dart';
 
-/// ResponseJwt
+/// Запрос POI
 ///
 /// Properties:
-/// * [token] 
+/// * [date] - Дата
 @BuiltValue()
-abstract class ResponseJwt implements Built<ResponseJwt, ResponseJwtBuilder> {
-  @BuiltValueField(wireName: r'token')
-  String? get token;
+abstract class PoiRequestDto implements Built<PoiRequestDto, PoiRequestDtoBuilder> {
+  /// Дата
+  @BuiltValueField(wireName: r'date')
+  DateTime? get date;
 
-  ResponseJwt._();
+  PoiRequestDto._();
 
-  factory ResponseJwt([void updates(ResponseJwtBuilder b)]) = _$ResponseJwt;
+  factory PoiRequestDto([void updates(PoiRequestDtoBuilder b)]) = _$PoiRequestDto;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(ResponseJwtBuilder b) => b;
+  static void _defaults(PoiRequestDtoBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
-  static Serializer<ResponseJwt> get serializer => _$ResponseJwtSerializer();
+  static Serializer<PoiRequestDto> get serializer => _$PoiRequestDtoSerializer();
 }
 
-class _$ResponseJwtSerializer implements PrimitiveSerializer<ResponseJwt> {
+class _$PoiRequestDtoSerializer implements PrimitiveSerializer<PoiRequestDto> {
   @override
-  final Iterable<Type> types = const [ResponseJwt, _$ResponseJwt];
+  final Iterable<Type> types = const [PoiRequestDto, _$PoiRequestDto];
 
   @override
-  final String wireName = r'ResponseJwt';
+  final String wireName = r'PoiRequestDto';
 
   Iterable<Object?> _serializeProperties(
     Serializers serializers,
-    ResponseJwt object, {
+    PoiRequestDto object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    if (object.token != null) {
-      yield r'token';
+    if (object.date != null) {
+      yield r'date';
       yield serializers.serialize(
-        object.token,
-        specifiedType: const FullType(String),
+        object.date,
+        specifiedType: const FullType(DateTime),
       );
     }
   }
@@ -52,7 +53,7 @@ class _$ResponseJwtSerializer implements PrimitiveSerializer<ResponseJwt> {
   @override
   Object serialize(
     Serializers serializers,
-    ResponseJwt object, {
+    PoiRequestDto object, {
     FullType specifiedType = FullType.unspecified,
   }) {
     return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
@@ -63,19 +64,19 @@ class _$ResponseJwtSerializer implements PrimitiveSerializer<ResponseJwt> {
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
     required List<Object?> serializedList,
-    required ResponseJwtBuilder result,
+    required PoiRequestDtoBuilder result,
     required List<Object?> unhandled,
   }) {
     for (var i = 0; i < serializedList.length; i += 2) {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
-        case r'token':
+        case r'date':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
-          result.token = valueDes;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
+          result.date = valueDes;
           break;
         default:
           unhandled.add(key);
@@ -86,12 +87,12 @@ class _$ResponseJwtSerializer implements PrimitiveSerializer<ResponseJwt> {
   }
 
   @override
-  ResponseJwt deserialize(
+  PoiRequestDto deserialize(
     Serializers serializers,
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
   }) {
-    final result = ResponseJwtBuilder();
+    final result = PoiRequestDtoBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
     final unhandled = <Object?>[];
     _deserializeProperties(

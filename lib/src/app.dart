@@ -1,9 +1,12 @@
-import 'package:belgorod_shelter/src/auth/domain/auth_state.dart';
+import 'package:belgorod_shelter/src/auth/data/storage/token_storage.dart';
+import 'package:belgorod_shelter/src/auth/domain/states/auth_state.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/di/container.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/fonts.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
+import 'package:belgorod_shelter/src/core/navigation/guards/authentication_guard.dart';
+import 'package:belgorod_shelter/src/core/navigation/guards/onboarding_guard.dart';
 import 'package:belgorod_shelter/src/onboarding/domain/states/onboarding_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,7 +22,14 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  final AppRouter _appRouter = AppRouter();
+  final AppRouter _appRouter = AppRouter(
+    authenticationGuard: AuthenticationGuard(
+      tokenStorage: I<TokenStorage>(),
+    ),
+    onboardingGuard: OnboardingGuard(
+      onboardingState: I<OnboardingState>(),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +102,7 @@ class _AppState extends State<App> {
           return MultiProvider(
             providers: [
               Provider.value(
-                value: I<OnboardingState>(),
+                value: I<OnboardingState>()..init(),
               ),
               Provider.value(
                 value: I<AuthState>(),

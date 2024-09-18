@@ -10,10 +10,10 @@ class LaunchStorage {
   static const _key = 'isFirstLaunch';
 
   bool isFirstLaunch() {
-    return sharedPreferences.getBool(_key) ?? false;
+    return sharedPreferences.getBool(_key) ?? true;
   }
 
   Future<bool> setFirstLaunch() async {
-    return sharedPreferences.setBool(_key, true);
+    return sharedPreferences.setBool(_key, false);
   }
 }

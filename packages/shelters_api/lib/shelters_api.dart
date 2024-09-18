@@ -10,9 +10,9 @@ export 'package:shelters_api/src/auth/oauth.dart';
 export 'package:shelters_api/src/serializers.dart';
 export 'package:shelters_api/src/model/date.dart';
 
-export 'package:shelters_api/src/api/auth_controller_api.dart';
+export 'package:shelters_api/src/api/poi_controller_api.dart';
 
-export 'package:shelters_api/src/model/response_error.dart';
-export 'package:shelters_api/src/model/response_jwt.dart';
-export 'package:shelters_api/src/model/response_token_status.dart';
-export 'package:shelters_api/src/model/response_url.dart';
+export 'package:shelters_api/src/model/geo_point.dart';
+export 'package:shelters_api/src/model/poi_request_dto.dart';
+export 'package:shelters_api/src/model/poi_type_dto.dart';
+export 'package:shelters_api/src/model/poi_types_geo_point_dto.dart';
