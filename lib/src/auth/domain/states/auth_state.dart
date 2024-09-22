@@ -4,10 +4,15 @@ import 'package:belgorod_shelter/src/core/generated/l10n/helpers.dart';
 import 'package:belgorod_shelter/src/core/models/execute_status.dart';
 import 'package:belgorod_shelter/src/core/models/input_value.dart';
 import 'package:belgorod_shelter/src/core/models/result.dart';
+import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mobx/mobx.dart';
 
 part 'auth_state.g.dart';
+
+final _phoneRegular = RegExp(r'^(?:\+7\d{10}|8\d{10}|7\d{10})');
+
+const defaultRetryDuration = Duration(seconds: 59);
 
 @singleton
 // ignore: library_private_types_in_public_api
@@ -34,6 +39,12 @@ abstract class _AuthStateBase with Store {
 
   @observable
   ExecuteStatus _confirmationStatus = ExecuteStatus.undefined;
+
+  @observable
+  Duration _retryDuration = defaultRetryDuration;
+
+  @computed
+  Duration get retryDuration => _retryDuration;
 
   @computed
   InputValue<String?> get phone => _phone;
@@ -71,8 +82,15 @@ abstract class _AuthStateBase with Store {
       value: () => inp,
       cause: () {
         final length = inp?.length;
-        if (length == null || length == 0) {
+        if (inp == null || length == 0) {
           return localizedString((s) => s.requiredField);
+        }
+
+        final phone = Utils.normalizePhone(inp);
+        const phoneSize = 11;
+
+        if (phone.length == phoneSize && !_phoneRegular.hasMatch(phone)) {
+          return localizedString((s) => s.incorrectPhone);
         }
 
         return null;
@@ -119,7 +137,7 @@ abstract class _AuthStateBase with Store {
       return;
     }
 
-    final digitsOnlyPhone = _normalizePhone(phone);
+    final digitsOnlyPhone = Utils.normalizePhone(phone);
 
     final result = await authRepository.loginPhone(phone: digitsOnlyPhone);
 
@@ -137,8 +155,6 @@ abstract class _AuthStateBase with Store {
   Future<void> loginConfirmation() async {
     _confirmationStatus = ExecuteStatus.loading;
 
-    //_validVerifyCode();
-
     final phone = _phone.value;
     final code = _verifyCode.value;
 
@@ -146,7 +162,7 @@ abstract class _AuthStateBase with Store {
       return;
     }
 
-    final digitsOnlyPhone = _normalizePhone(phone);
+    final digitsOnlyPhone = Utils.normalizePhone(phone);
 
     final result = await authRepository.verifyCode(
       phone: digitsOnlyPhone,
@@ -159,6 +175,11 @@ abstract class _AuthStateBase with Store {
         _confirmationStatus = ExecuteStatus.success;
         return;
       case FailedResult():
+        _verifyCode = _verifyCode.copyWith(
+          cause: () {
+            return localizedString((s) => s.incorrectCode);
+          },
+        );
         _confirmationStatus = ExecuteStatus.failed;
         return;
     }
@@ -180,7 +201,10 @@ abstract class _AuthStateBase with Store {
     }
   }
 
-  String _normalizePhone(String phone) {
-    return phone.replaceAll(RegExp(r'\D'), '');
+  @action
+  Future<void> loadRetryDuration() async {
+    // TODO: load retry duration
+    await Future.delayed(const Duration(seconds: 2));
+    _retryDuration = Duration(seconds: defaultRetryDuration.inSeconds - 1);
   }
 }

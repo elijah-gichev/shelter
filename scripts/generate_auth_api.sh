@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 
-echo "Generating Auth API..."
+
+
+host="https://dsci.ru/v3/api-docs"
+
+echo "Generating Auth API for -> $host"
+
+curl -L $host > ./auth.json
 
 folder="packages/auth_api"
 fullDir="${PWD}/${folder}"

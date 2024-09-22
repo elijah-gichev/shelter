@@ -200,6 +200,18 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Поле обязательно для заполнения'**
   String get requiredField;
+
+  /// No description provided for @incorrectPhone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Некорректный номер телефона'**
+  String get incorrectPhone;
+
+  /// No description provided for @incorrectCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Некорректный код'**
+  String get incorrectCode;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

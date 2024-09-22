@@ -35,8 +35,15 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     phoneController = TextEditingController()
       ..addListener(() {
-        authState.setPhone(phoneController.text);
+        final value = phoneController.text;
+        authState.setPhone(value);
+
+        if (value.length > 1 && value[1] == '8') {
+          phoneController.text = '+7';
+        }
       });
+
+    authState.loadRetryDuration();
     super.initState();
   }
 
@@ -111,6 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(height: 20),
                         AuthFormField(
                           textController: phoneController,
+                          errorText: authState.phone.cause?.localize(context),
                           hintText: '+7 000 000-00-00',
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,

@@ -10,6 +10,7 @@ import 'package:belgorod_shelter/src/core/navigation/guards/onboarding_guard.dar
 import 'package:belgorod_shelter/src/onboarding/domain/states/onboarding_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class App extends StatefulWidget {
@@ -38,77 +39,84 @@ class _AppState extends State<App> {
         // statusBarColor: Colors.transparent,
         systemNavigationBarColor: Colors.white,
       ),
-      child: MaterialApp.router(
-        routerConfig: _appRouter.config(),
-        restorationScopeId: 'app',
-        supportedLocales: AppStrings.supportedLocales,
-        localizationsDelegates: AppStrings.localizationsDelegates,
-        theme: ThemeData(
-          useMaterial3: true,
-          fontFamily: FontFamily.golos,
-        ).copyWith(
-          scaffoldBackgroundColor: AppColors.whiteColor,
-          colorScheme: const ColorScheme.light(
-            primary: AppColors.greyColor,
-          ),
-          primaryColor: AppColors.lightBlueColor,
-          buttonTheme: ButtonThemeData(
-            buttonColor: AppColors.lightBlueColor,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-              side: BorderSide.none,
-            ),
-            height: 45,
-            minWidth: 180,
-          ),
-          elevatedButtonTheme: ElevatedButtonThemeData(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.lightBlueColor,
-              disabledBackgroundColor: AppColors.greyColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: BorderSide.none,
+      child: ScreenUtilInit(
+        designSize: const Size(375, 812),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (_, child) {
+          return MaterialApp.router(
+            routerConfig: _appRouter.config(),
+            restorationScopeId: 'app',
+            supportedLocales: AppStrings.supportedLocales,
+            localizationsDelegates: AppStrings.localizationsDelegates,
+            theme: ThemeData(
+              useMaterial3: true,
+              fontFamily: FontFamily.golos,
+            ).copyWith(
+              scaffoldBackgroundColor: AppColors.whiteColor,
+              colorScheme: const ColorScheme.light(
+                primary: AppColors.greyColor,
               ),
-              textStyle: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w400,
+              primaryColor: AppColors.lightBlueColor,
+              buttonTheme: ButtonThemeData(
+                buttonColor: AppColors.lightBlueColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  side: BorderSide.none,
+                ),
+                height: 45,
+                minWidth: 180,
               ),
+              elevatedButtonTheme: ElevatedButtonThemeData(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.lightBlueColor,
+                  disabledBackgroundColor: AppColors.greyColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    side: BorderSide.none,
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w400,
+                  ),
 
-              //padding: const EdgeInsets.symmetric(horizontal: StyleConst.kSizePadding24),
-              elevation: 0,
+                  //padding: const EdgeInsets.symmetric(horizontal: StyleConst.kSizePadding24),
+                  elevation: 0,
+                ),
+              ),
+              // outlinedButtonTheme: OutlinedButtonThemeData(
+              //   style: OutlinedButton.styleFrom(
+              //     disabledForegroundColor: ColorsConst.borderColor,
+              //     textStyle: const TextStyle(
+              //       fontSize: 14,
+              //       fontWeight: FontWeight.w500,
+              //     ),
+              //     backgroundColor: Colors.white,
+              //     foregroundColor: Colors.black,
+              //     shape: RoundedRectangleBorder(
+              //       borderRadius: BorderRadius.circular(40),
+              //       side: const BorderSide(
+              //         color: ColorsConst.borderColor,
+              //         width: 8,
+              //       ),
+              //     ),
+              //     padding: const EdgeInsets.symmetric(horizontal: StyleConst.kSizePadding24),
+              //   ),
+              // ),
             ),
-          ),
-          // outlinedButtonTheme: OutlinedButtonThemeData(
-          //   style: OutlinedButton.styleFrom(
-          //     disabledForegroundColor: ColorsConst.borderColor,
-          //     textStyle: const TextStyle(
-          //       fontSize: 14,
-          //       fontWeight: FontWeight.w500,
-          //     ),
-          //     backgroundColor: Colors.white,
-          //     foregroundColor: Colors.black,
-          //     shape: RoundedRectangleBorder(
-          //       borderRadius: BorderRadius.circular(40),
-          //       side: const BorderSide(
-          //         color: ColorsConst.borderColor,
-          //         width: 8,
-          //       ),
-          //     ),
-          //     padding: const EdgeInsets.symmetric(horizontal: StyleConst.kSizePadding24),
-          //   ),
-          // ),
-        ),
-        builder: (context, child) {
-          return MultiProvider(
-            providers: [
-              Provider.value(
-                value: I<OnboardingState>()..init(),
-              ),
-              Provider.value(
-                value: I<AuthState>(),
-              ),
-            ],
-            child: child,
+            builder: (context, child) {
+              return MultiProvider(
+                providers: [
+                  Provider.value(
+                    value: I<OnboardingState>()..init(),
+                  ),
+                  Provider.value(
+                    value: I<AuthState>(),
+                  ),
+                ],
+                child: child,
+              );
+            },
           );
         },
       ),

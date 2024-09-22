@@ -6,10 +6,13 @@ import 'package:flutter/material.dart';
 class TimerAuthButton extends StatefulWidget {
   const TimerAuthButton({
     required this.onTap,
+    required this.retryDuration,
     super.key,
   });
 
   final VoidCallback onTap;
+
+  final Duration retryDuration;
 
   @override
   State<TimerAuthButton> createState() => _TimerAuthButtonState();
@@ -18,18 +21,16 @@ class TimerAuthButton extends StatefulWidget {
 class _TimerAuthButtonState extends State<TimerAuthButton> {
   late final loc = AppStrings.of(context);
 
-  static const _secondsDuration = 59;
-
-  int _seconds = _secondsDuration;
+  late Duration _duration;
 
   Timer? _timer;
 
   void _startTimer() {
-    _seconds = _secondsDuration;
+    _duration = widget.retryDuration;
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       setState(() {
-        if (_seconds > 0) {
-          _seconds--;
+        if (_duration.inSeconds > 0) {
+          _duration = _duration - const Duration(seconds: 1);
         } else {
           _timer?.cancel();
         }
@@ -65,7 +66,7 @@ class _TimerAuthButtonState extends State<TimerAuthButton> {
                 widget.onTap();
                 _startTimer();
               },
-        child: Text(_timer?.isActive == true ? '${loc.resendIn} 0:$_seconds' : loc.resend),
+        child: Text(_timer?.isActive == true ? '${loc.resendIn} 0:${_duration.inSeconds}' : loc.resend),
       ),
     );
   }

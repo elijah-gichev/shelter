@@ -1,6 +1,7 @@
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AuthFormField extends StatelessWidget {
   const AuthFormField({
@@ -9,12 +10,15 @@ class AuthFormField extends StatelessWidget {
     required this.inputFormatters,
     required this.onReset,
     required this.hasSuffixIcon,
+    this.errorText,
     super.key,
   });
 
   final TextEditingController textController;
 
   final String hintText;
+
+  final String? errorText;
 
   final List<TextInputFormatter> inputFormatters;
 
@@ -50,14 +54,16 @@ class AuthFormField extends StatelessWidget {
       //onChanged: onChangedPhoneOrEmail,
       // enabled: !loginState.isProcessing,
       controller: textController,
+      cursorErrorColor: AppColors.lightBlueColor,
 
       decoration: InputDecoration(
         filled: true,
         hintText: hintText,
-        hintStyle: const TextStyle(
+        errorText: errorText,
+        hintStyle: TextStyle(
           color: AppColors.inactiveColor,
           letterSpacing: 1,
-          fontSize: 32,
+          fontSize: 30.sp,
         ),
         fillColor: AppColors.greyColor,
         focusedBorder: const UnderlineInputBorder(
@@ -75,9 +81,9 @@ class AuthFormField extends StatelessWidget {
         suffixIcon: hasSuffixIcon ? _buildSuffixIcon() : null,
         suffixIconConstraints: const BoxConstraints(maxWidth: 45, maxHeight: 25),
       ),
-      style: const TextStyle(
+      style: TextStyle(
         color: AppColors.lightBlueColor,
-        fontSize: 32,
+        fontSize: 30.sp,
       ),
       inputFormatters: inputFormatters,
     );

@@ -70,9 +70,10 @@ class AppAssets {
   static const AssetGenImage splashScreen =
       AssetGenImage('assets/splash_screen.png');
   static const $AssetsSvgGen svg = $AssetsSvgGen();
+  static const AssetGenImage text = AssetGenImage('assets/text.png');
 
   /// List of all assets
-  static List<AssetGenImage> get values => [launcherIcon, splashScreen];
+  static List<AssetGenImage> get values => [launcherIcon, splashScreen, text];
 }
 
 class AssetGenImage {

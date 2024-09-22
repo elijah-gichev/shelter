@@ -59,4 +59,10 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get requiredField => 'Поле обязательно для заполнения';
+
+  @override
+  String get incorrectPhone => 'Некорректный номер телефона';
+
+  @override
+  String get incorrectCode => 'Некорректный код';
 }

@@ -97,6 +97,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                           AuthFormField(
                             textController: verifyController,
                             hintText: '0000',
+                            errorText: authState.verifyCode.cause?.localize(context),
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly,
                             ],
@@ -114,6 +115,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                             padding: const EdgeInsets.only(bottom: 20),
                             child: TimerAuthButton(
                               onTap: authState.login,
+                              retryDuration: authState.retryDuration,
                             ),
                           ),
                         ],

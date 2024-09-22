@@ -28,18 +28,6 @@ part 'serializers.g.dart';
   ResponseUrl,
 ])
 Serializers serializers = (_$serializers.toBuilder()
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ResponseUrl)]),
-        () => ListBuilder<ResponseUrl>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ResponseTokenStatus)]),
-        () => ListBuilder<ResponseTokenStatus>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ResponseJwt)]),
-        () => ListBuilder<ResponseJwt>(),
-      )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())
       ..add(const DateSerializer())

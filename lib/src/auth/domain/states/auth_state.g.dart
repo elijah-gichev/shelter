@@ -9,6 +9,13 @@ part of 'auth_state.dart';
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
 mixin _$AuthState on _AuthStateBase, Store {
+  Computed<Duration>? _$retryDurationComputed;
+
+  @override
+  Duration get retryDuration =>
+      (_$retryDurationComputed ??= Computed<Duration>(() => super.retryDuration,
+              name: '_AuthStateBase.retryDuration'))
+          .value;
   Computed<InputValue<String?>>? _$phoneComputed;
 
   @override
@@ -115,6 +122,22 @@ mixin _$AuthState on _AuthStateBase, Store {
     });
   }
 
+  late final _$_retryDurationAtom =
+      Atom(name: '_AuthStateBase._retryDuration', context: context);
+
+  @override
+  Duration get _retryDuration {
+    _$_retryDurationAtom.reportRead();
+    return super._retryDuration;
+  }
+
+  @override
+  set _retryDuration(Duration value) {
+    _$_retryDurationAtom.reportWrite(value, super._retryDuration, () {
+      super._retryDuration = value;
+    });
+  }
+
   late final _$loginAsyncAction =
       AsyncAction('_AuthStateBase.login', context: context);
 
@@ -137,6 +160,14 @@ mixin _$AuthState on _AuthStateBase, Store {
   @override
   Future<void> loginYandex(String code) {
     return _$loginYandexAsyncAction.run(() => super.loginYandex(code));
+  }
+
+  late final _$loadRetryDurationAsyncAction =
+      AsyncAction('_AuthStateBase.loadRetryDuration', context: context);
+
+  @override
+  Future<void> loadRetryDuration() {
+    return _$loadRetryDurationAsyncAction.run(() => super.loadRetryDuration());
   }
 
   late final _$_AuthStateBaseActionController =
@@ -189,6 +220,7 @@ mixin _$AuthState on _AuthStateBase, Store {
   @override
   String toString() {
     return '''
+retryDuration: ${retryDuration},
 phone: ${phone},
 verifyCode: ${verifyCode},
 loginStatus: ${loginStatus},

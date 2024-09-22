@@ -31,11 +31,17 @@ abstract class _OnboardingStateBase with Store {
 
   @action
   void nextIndex() {
+    if (_currentIndex == onboardingSize - 1) {
+      return;
+    }
     _currentIndex = (_currentIndex + 1) % onboardingSize;
   }
 
   @action
   void prevIndex() {
+    if (_currentIndex == 0) {
+      return;
+    }
     _currentIndex = (_currentIndex - 1) % onboardingSize;
   }
 

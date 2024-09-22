@@ -7,6 +7,7 @@ import 'package:belgorod_shelter/src/onboarding/domain/states/onboarding_state.d
 import 'package:belgorod_shelter/src/onboarding/presentation/models/onboarding_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:swipe_to/swipe_to.dart';
 
@@ -64,12 +65,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  // @override
-  // void initState() {
-  //   onboardingState.init();
-  //   super.initState();
-  // }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -80,9 +75,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Observer(
             builder: (context) {
               final currentIndex = onboardingState.currentIndex;
+
               return Column(
                 children: [
-                  const SizedBox(height: 20),
                   SwipeTo(
                     onLeftSwipe: (details) {
                       onboardingState.nextIndex();
@@ -92,24 +87,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     },
                     child: Image.asset(
                       _sections[currentIndex].imgUrl,
-                      width: 350,
-                      height: 550,
+                      width: 350.w,
+                      height: 450.h,
                     ),
                   ),
-                  const SizedBox(height: 30),
+                  const Spacer(),
                   Text(
                     _sections[currentIndex].title,
-                    style: const TextStyle(
-                      fontSize: 18,
+                    style: TextStyle(
+                      fontSize: 18.sp,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 30),
+                  SizedBox(height: 30.h),
                   Align(
                     alignment: Alignment.center,
                     child: _buildPins(currentIndex),
                   ),
-                  const Spacer(),
+                  SizedBox(height: 30.h),
                   GestureDetector(
                     onTap: () {
                       context.router.navigate(const MainRoute());
@@ -117,13 +112,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     behavior: HitTestBehavior.translucent,
                     child: Text(
                       loc.onboardingSkip,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.inactiveColor,
-                        fontSize: 22,
+                        fontSize: 22.sp,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                 ],
               );
             },
