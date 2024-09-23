@@ -11,6 +11,7 @@
 import 'package:auth_api/auth_api.dart' as _i56;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:messages_api/messages_api.dart' as _i1;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 import 'package:shelters_api/shelters_api.dart' as _i332;
 
@@ -40,11 +41,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i56.AuthControllerApi>(() => registerModule.authApi);
     gh.factory<_i332.PoiControllerApi>(() => registerModule.sheltersApi);
+    gh.factory<_i1.MessageControllerApi>(() => registerModule.messagesApi);
     gh.lazySingleton<_i59.DioClient>(() => registerModule.dioClient);
-    gh.singleton<_i937.AuthRepository>(
-        () => _i937.AuthRepository(gh<_i56.AuthControllerApi>()));
     gh.singleton<_i715.LaunchStorage>(
         () => _i715.LaunchStorage(gh<_i460.SharedPreferences>()));
+    gh.singleton<_i937.AuthRepository>(() => _i937.AuthRepository(
+          gh<_i56.AuthControllerApi>(),
+          gh<_i1.MessageControllerApi>(),
+        ));
     gh.singleton<_i612.TokenStorage>(
         () => _i612.TokenStorage(prefs: gh<_i460.SharedPreferences>()));
     gh.singleton<_i108.OnboardingState>(

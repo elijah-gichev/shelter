@@ -5,7 +5,7 @@
 import 'package:shelters_api/api.dart';
 ```
 
-All URIs are relative to *http://213.108.4.75:8765*
+All URIs are relative to *http://213.108.4.75:8081*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------

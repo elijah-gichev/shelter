@@ -1,12 +1,15 @@
 import 'package:auth_api/auth_api.dart';
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:injectable/injectable.dart';
+import 'package:messages_api/messages_api.dart';
 
 @singleton
 class AuthRepository {
-  const AuthRepository(this.authApi);
+  const AuthRepository(this.authApi, this.messageApi);
 
   final AuthControllerApi authApi;
+
+  final MessageControllerApi messageApi;
 
   Future<Result<void>> loginPhone({
     required String phone,
@@ -56,6 +59,19 @@ class AuthRepository {
       final url = res.data!.url!;
 
       return SuccessResult(url);
+    } catch (e, s) {
+      return FailedResult(e, stackTrace: s);
+    }
+  }
+
+  Future<Result<int>> getSmsInterval() async {
+    try {
+      final res = await messageApi.getSmsInterval();
+      final value = res.data!.value!;
+
+      final seconds = int.parse(value);
+
+      return SuccessResult(seconds);
     } catch (e, s) {
       return FailedResult(e, stackTrace: s);
     }

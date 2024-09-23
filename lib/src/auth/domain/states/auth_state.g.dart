@@ -44,6 +44,13 @@ mixin _$AuthState on _AuthStateBase, Store {
           Computed<ExecuteStatus>(() => super.confirmationStatus,
               name: '_AuthStateBase.confirmationStatus'))
       .value;
+  Computed<ExecuteStatus>? _$retryDurationStatusComputed;
+
+  @override
+  ExecuteStatus get retryDurationStatus => (_$retryDurationStatusComputed ??=
+          Computed<ExecuteStatus>(() => super.retryDurationStatus,
+              name: '_AuthStateBase.retryDurationStatus'))
+      .value;
   Computed<bool>? _$canAuthComputed;
 
   @override
@@ -119,6 +126,23 @@ mixin _$AuthState on _AuthStateBase, Store {
   set _confirmationStatus(ExecuteStatus value) {
     _$_confirmationStatusAtom.reportWrite(value, super._confirmationStatus, () {
       super._confirmationStatus = value;
+    });
+  }
+
+  late final _$_retryDurationStatusAtom =
+      Atom(name: '_AuthStateBase._retryDurationStatus', context: context);
+
+  @override
+  ExecuteStatus get _retryDurationStatus {
+    _$_retryDurationStatusAtom.reportRead();
+    return super._retryDurationStatus;
+  }
+
+  @override
+  set _retryDurationStatus(ExecuteStatus value) {
+    _$_retryDurationStatusAtom.reportWrite(value, super._retryDurationStatus,
+        () {
+      super._retryDurationStatus = value;
     });
   }
 
@@ -225,6 +249,7 @@ phone: ${phone},
 verifyCode: ${verifyCode},
 loginStatus: ${loginStatus},
 confirmationStatus: ${confirmationStatus},
+retryDurationStatus: ${retryDurationStatus},
 canAuth: ${canAuth},
 canAuthConfirmation: ${canAuthConfirmation}
     ''';

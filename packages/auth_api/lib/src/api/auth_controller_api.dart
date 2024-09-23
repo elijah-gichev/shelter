@@ -22,86 +22,6 @@ class AuthControllerApi {
 
   const AuthControllerApi(this._dio, this._serializers);
 
-  /// Обмен авторизационного токена YANDEX CLOUD - на токен сервиса
-  /// Возвращает токен сервиса
-  ///
-  /// Parameters:
-  /// * [authToken] 
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [ResponseJwt] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<ResponseJwt>> exchangeProviderToken({ 
-    required String authToken,
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final _path = r'/api/auth/v1/provider/yandex/exchange_access_token';
-    final _options = Options(
-      method: r'GET',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
-      validateStatus: validateStatus,
-    );
-
-    final _queryParameters = <String, dynamic>{
-      r'authToken': encodeQueryParameter(_serializers, authToken, const FullType(String)),
-    };
-
-    final _response = await _dio.request<Object>(
-      _path,
-      options: _options,
-      queryParameters: _queryParameters,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    ResponseJwt? _responseData;
-
-    try {
-      final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : _serializers.deserialize(
-        rawResponse,
-        specifiedType: const FullType(ResponseJwt),
-      ) as ResponseJwt;
-
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<ResponseJwt>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
-  }
-
   /// Логин через YANDEX CLOUD API
   /// Возвращает URL для логина через YANDEX CLOUD API
   ///
@@ -123,7 +43,7 @@ class AuthControllerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/auth/v1/provider/yandex/login';
+    final _path = r'/api/auth/v1/provider/yandex/public/login';
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -200,7 +120,7 @@ class AuthControllerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/auth/v1/provider/mobile/confirm';
+    final _path = r'/api/auth/v1/provider/mobile/public/confirm';
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -281,7 +201,7 @@ class AuthControllerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/auth/v1/provider/mobile/login';
+    final _path = r'/api/auth/v1/provider/mobile/public/login';
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -363,7 +283,7 @@ class AuthControllerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/auth/v1/provider/vk/callback';
+    final _path = r'/api/auth/v1/provider/vk/public/callback';
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -446,7 +366,7 @@ class AuthControllerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/auth/v1/provider/yandex/callback';
+    final _path = r'/api/auth/v1/provider/yandex/public/callback';
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -605,7 +525,7 @@ class AuthControllerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/auth/v1/provider/vk/login';
+    final _path = r'/api/auth/v1/provider/vk/public/login';
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{

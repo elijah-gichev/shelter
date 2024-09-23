@@ -60,7 +60,7 @@ try {
 
 ## Documentation for API Endpoints
 
-All URIs are relative to *http://213.108.4.75:8765*
+All URIs are relative to *http://213.108.4.75:8081*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------

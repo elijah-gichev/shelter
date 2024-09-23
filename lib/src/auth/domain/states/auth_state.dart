@@ -41,6 +41,9 @@ abstract class _AuthStateBase with Store {
   ExecuteStatus _confirmationStatus = ExecuteStatus.undefined;
 
   @observable
+  ExecuteStatus _retryDurationStatus = ExecuteStatus.undefined;
+
+  @observable
   Duration _retryDuration = defaultRetryDuration;
 
   @computed
@@ -57,6 +60,9 @@ abstract class _AuthStateBase with Store {
 
   @computed
   ExecuteStatus get confirmationStatus => _confirmationStatus;
+
+  @computed
+  ExecuteStatus get retryDurationStatus => _retryDurationStatus;
 
   @computed
   bool get canAuth => phone.isValid;
@@ -203,8 +209,18 @@ abstract class _AuthStateBase with Store {
 
   @action
   Future<void> loadRetryDuration() async {
-    // TODO: load retry duration
-    await Future.delayed(const Duration(seconds: 2));
-    _retryDuration = Duration(seconds: defaultRetryDuration.inSeconds - 1);
+    _retryDurationStatus = ExecuteStatus.loading;
+
+    final result = await authRepository.getSmsInterval();
+
+    switch (result) {
+      case SuccessResult(:final value):
+        _retryDuration = Duration(seconds: value);
+        _retryDurationStatus = ExecuteStatus.success;
+        return;
+      case FailedResult():
+        _retryDurationStatus = ExecuteStatus.failed;
+        return;
+    }
   }
 }

@@ -20,6 +20,8 @@ dependencies:
     path: packages/auth_api
   shelters_api:
     path: packages/shelters_api
+  messages_api:
+    path: packages/messages_api
 
   #DI
   get_it: ^7.6.4

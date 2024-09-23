@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 
+host="https://dsci.ru/service-poi/v3/api-docs"
+
 echo "Generating Sheltersh API..."
+
+curl -L $host > ./shelters.json
 
 folder="packages/shelters_api"
 fullDir="${PWD}/${folder}"

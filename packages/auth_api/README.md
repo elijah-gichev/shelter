@@ -48,13 +48,12 @@ import 'package:auth_api/auth_api.dart';
 
 
 final api = AuthApi().getAuthControllerApi();
-final String authToken = authToken_example; // String | 
 
 try {
-    final response = await api.exchangeProviderToken(authToken);
+    final response = await api.getLoginUrl();
     print(response);
 } catch on DioException (e) {
-    print("Exception when calling AuthControllerApi->exchangeProviderToken: $e\n");
+    print("Exception when calling AuthControllerApi->getLoginUrl: $e\n");
 }
 
 ```
@@ -65,14 +64,13 @@ All URIs are relative to *https://dsci.ru*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**exchangeProviderToken**](doc/AuthControllerApi.md#exchangeprovidertoken) | **GET** /api/auth/v1/provider/yandex/exchange_access_token | Обмен авторизационного токена YANDEX CLOUD - на токен сервиса
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**getLoginUrl**](doc/AuthControllerApi.md#getloginurl) | **GET** /api/auth/v1/provider/yandex/login | Логин через YANDEX CLOUD API
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileConfirm**](doc/AuthControllerApi.md#mobileconfirm) | **GET** /api/auth/v1/provider/mobile/confirm | Подтверждение номера мобильного телефона
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileLogin**](doc/AuthControllerApi.md#mobilelogin) | **GET** /api/auth/v1/provider/mobile/login | Логин с помощью мобильного телефона
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**processVkCallback**](doc/AuthControllerApi.md#processvkcallback) | **GET** /api/auth/v1/provider/vk/callback | Callback VK API
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**processYandexCallback**](doc/AuthControllerApi.md#processyandexcallback) | **GET** /api/auth/v1/provider/yandex/callback | Callback YANDEX CLOUD API
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**getLoginUrl**](doc/AuthControllerApi.md#getloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileConfirm**](doc/AuthControllerApi.md#mobileconfirm) | **GET** /api/auth/v1/provider/mobile/public/confirm | Подтверждение номера мобильного телефона
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileLogin**](doc/AuthControllerApi.md#mobilelogin) | **GET** /api/auth/v1/provider/mobile/public/login | Логин с помощью мобильного телефона
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**processVkCallback**](doc/AuthControllerApi.md#processvkcallback) | **GET** /api/auth/v1/provider/vk/public/callback | Callback VK API
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**processYandexCallback**](doc/AuthControllerApi.md#processyandexcallback) | **GET** /api/auth/v1/provider/yandex/public/callback | Callback YANDEX CLOUD API
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**validateToken**](doc/AuthControllerApi.md#validatetoken) | **GET** /api/auth/v1/token/validate | Валидация токена сервиса
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**vkLogin**](doc/AuthControllerApi.md#vklogin) | **GET** /api/auth/v1/provider/vk/login | Логин через VK API
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**vkLogin**](doc/AuthControllerApi.md#vklogin) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
 
 
 ## Documentation For Models

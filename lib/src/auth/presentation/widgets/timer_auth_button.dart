@@ -54,6 +54,9 @@ class _TimerAuthButtonState extends State<TimerAuthButton> {
 
   @override
   Widget build(BuildContext context) {
+    final minutes = _duration.inMinutes;
+    final seconds = _duration.inSeconds % 60;
+    final secondsString = seconds.toString().padLeft(2, '0');
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
@@ -66,7 +69,7 @@ class _TimerAuthButtonState extends State<TimerAuthButton> {
                 widget.onTap();
                 _startTimer();
               },
-        child: Text(_timer?.isActive == true ? '${loc.resendIn} 0:${_duration.inSeconds}' : loc.resend),
+        child: Text(_timer?.isActive == true ? '${loc.resendIn} $minutes:$secondsString' : loc.resend),
       ),
     );
   }

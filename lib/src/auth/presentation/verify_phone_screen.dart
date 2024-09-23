@@ -59,6 +59,25 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
         },
       );
 
+  Widget _buildLoadingButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+        ),
+        onPressed: null,
+        child: const SizedBox(
+          height: 20,
+          width: 20,
+          child: CircularProgressIndicator(
+            color: AppColors.blueColor,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ReactionBuilder(
@@ -75,6 +94,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                   return Observer(
                     builder: (context) {
                       final phone = authState.phone.value ?? '';
+                      final retryDurationStatus = authState.retryDurationStatus;
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -113,10 +133,12 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                           const SizedBox(height: 20),
                           Padding(
                             padding: const EdgeInsets.only(bottom: 20),
-                            child: TimerAuthButton(
-                              onTap: authState.login,
-                              retryDuration: authState.retryDuration,
-                            ),
+                            child: retryDurationStatus.isSuccess
+                                ? TimerAuthButton(
+                                    onTap: authState.login,
+                                    retryDuration: authState.retryDuration,
+                                  )
+                                : _buildLoadingButton(),
                           ),
                         ],
                       );

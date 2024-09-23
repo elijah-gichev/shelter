@@ -41,22 +41,5 @@ class AppRouter extends _$AppRouter {
           page: OnboardingRoute.page,
           path: '/onboarding',
         ),
-        // AutoRoute(
-        //   page: MainRouter.page,
-        //   guards: [authenticationGuard],
-        //   path: '/',
-        //   initial: true,
-        //   children: [
-        //     AutoRoute(
-        //       page: OnboardingRoute.page,
-        //       path: 'onboarding',
-        //       initial: true,
-        //     ),
-        //     AutoRoute(
-        //       page: MainRoute.page,
-        //       path: 'main',
-        //     ),
-        //   ],
-        // ),
       ];
 }

@@ -12,7 +12,7 @@ import 'package:shelters_api/src/auth/oauth.dart';
 import 'package:shelters_api/src/api/poi_controller_api.dart';
 
 class SheltersApi {
-  static const String basePath = r'http://213.108.4.75:8765';
+  static const String basePath = r'http://213.108.4.75:8081';
 
   final Dio dio;
   final Serializers serializers;
