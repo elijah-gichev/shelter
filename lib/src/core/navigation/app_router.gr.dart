@@ -39,6 +39,12 @@ abstract class _$AppRouter extends RootStackRouter {
         child: const VerifyPhoneScreen(),
       );
     },
+    YandexLoginRoute.name: (routeData) {
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const YandexLoginScreen(),
+      );
+    },
   };
 }
 
@@ -94,6 +100,20 @@ class VerifyPhoneRoute extends PageRouteInfo<void> {
         );
 
   static const String name = 'VerifyPhoneRoute';
+
+  static const PageInfo<void> page = PageInfo<void>(name);
+}
+
+/// generated route for
+/// [YandexLoginScreen]
+class YandexLoginRoute extends PageRouteInfo<void> {
+  const YandexLoginRoute({List<PageRouteInfo>? children})
+      : super(
+          YandexLoginRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'YandexLoginRoute';
 
   static const PageInfo<void> page = PageInfo<void>(name);
 }

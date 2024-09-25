@@ -51,6 +51,7 @@ abstract class _OnboardingStateBase with Store {
 
     if (_isFirstLaunch) {
       await launchStorage.setFirstLaunch();
+      _isFirstLaunch = false;
     }
   }
 }

@@ -30,12 +30,26 @@ mixin _$AuthState on _AuthStateBase, Store {
           Computed<InputValue<String?>>(() => super.verifyCode,
               name: '_AuthStateBase.verifyCode'))
       .value;
+  Computed<Uri?>? _$yandexLoginUriComputed;
+
+  @override
+  Uri? get yandexLoginUri =>
+      (_$yandexLoginUriComputed ??= Computed<Uri?>(() => super.yandexLoginUri,
+              name: '_AuthStateBase.yandexLoginUri'))
+          .value;
   Computed<ExecuteStatus>? _$loginStatusComputed;
 
   @override
   ExecuteStatus get loginStatus => (_$loginStatusComputed ??=
           Computed<ExecuteStatus>(() => super.loginStatus,
               name: '_AuthStateBase.loginStatus'))
+      .value;
+  Computed<ExecuteStatus>? _$socialLoginStatusComputed;
+
+  @override
+  ExecuteStatus get socialLoginStatus => (_$socialLoginStatusComputed ??=
+          Computed<ExecuteStatus>(() => super.socialLoginStatus,
+              name: '_AuthStateBase.socialLoginStatus'))
       .value;
   Computed<ExecuteStatus>? _$confirmationStatusComputed;
 
@@ -97,6 +111,22 @@ mixin _$AuthState on _AuthStateBase, Store {
     });
   }
 
+  late final _$_yandexLoginUriAtom =
+      Atom(name: '_AuthStateBase._yandexLoginUri', context: context);
+
+  @override
+  Uri? get _yandexLoginUri {
+    _$_yandexLoginUriAtom.reportRead();
+    return super._yandexLoginUri;
+  }
+
+  @override
+  set _yandexLoginUri(Uri? value) {
+    _$_yandexLoginUriAtom.reportWrite(value, super._yandexLoginUri, () {
+      super._yandexLoginUri = value;
+    });
+  }
+
   late final _$_loginStatusAtom =
       Atom(name: '_AuthStateBase._loginStatus', context: context);
 
@@ -110,6 +140,22 @@ mixin _$AuthState on _AuthStateBase, Store {
   set _loginStatus(ExecuteStatus value) {
     _$_loginStatusAtom.reportWrite(value, super._loginStatus, () {
       super._loginStatus = value;
+    });
+  }
+
+  late final _$_socialLoginStatusAtom =
+      Atom(name: '_AuthStateBase._socialLoginStatus', context: context);
+
+  @override
+  ExecuteStatus get _socialLoginStatus {
+    _$_socialLoginStatusAtom.reportRead();
+    return super._socialLoginStatus;
+  }
+
+  @override
+  set _socialLoginStatus(ExecuteStatus value) {
+    _$_socialLoginStatusAtom.reportWrite(value, super._socialLoginStatus, () {
+      super._socialLoginStatus = value;
     });
   }
 
@@ -182,8 +228,16 @@ mixin _$AuthState on _AuthStateBase, Store {
       AsyncAction('_AuthStateBase.loginYandex', context: context);
 
   @override
-  Future<void> loginYandex(String code) {
-    return _$loginYandexAsyncAction.run(() => super.loginYandex(code));
+  Future<void> loginYandex() {
+    return _$loginYandexAsyncAction.run(() => super.loginYandex());
+  }
+
+  late final _$saveJwtAsyncAction =
+      AsyncAction('_AuthStateBase.saveJwt', context: context);
+
+  @override
+  Future<void> saveJwt(String token) {
+    return _$saveJwtAsyncAction.run(() => super.saveJwt(token));
   }
 
   late final _$loadRetryDurationAsyncAction =
@@ -247,7 +301,9 @@ mixin _$AuthState on _AuthStateBase, Store {
 retryDuration: ${retryDuration},
 phone: ${phone},
 verifyCode: ${verifyCode},
+yandexLoginUri: ${yandexLoginUri},
 loginStatus: ${loginStatus},
+socialLoginStatus: ${socialLoginStatus},
 confirmationStatus: ${confirmationStatus},
 retryDurationStatus: ${retryDurationStatus},
 canAuth: ${canAuth},

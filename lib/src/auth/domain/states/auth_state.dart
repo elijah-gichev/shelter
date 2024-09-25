@@ -12,7 +12,7 @@ part 'auth_state.g.dart';
 
 final _phoneRegular = RegExp(r'^(?:\+7\d{10}|8\d{10}|7\d{10})');
 
-const defaultRetryDuration = Duration(seconds: 59);
+const defaultRetryDuration = Duration(seconds: 300);
 
 @singleton
 // ignore: library_private_types_in_public_api
@@ -35,7 +35,13 @@ abstract class _AuthStateBase with Store {
   InputValue<String?> _verifyCode = const InputValue(null);
 
   @observable
+  Uri? _yandexLoginUri;
+
+  @observable
   ExecuteStatus _loginStatus = ExecuteStatus.undefined;
+
+  @observable
+  ExecuteStatus _socialLoginStatus = ExecuteStatus.undefined;
 
   @observable
   ExecuteStatus _confirmationStatus = ExecuteStatus.undefined;
@@ -56,7 +62,13 @@ abstract class _AuthStateBase with Store {
   InputValue<String?> get verifyCode => _verifyCode;
 
   @computed
+  Uri? get yandexLoginUri => _yandexLoginUri;
+
+  @computed
   ExecuteStatus get loginStatus => _loginStatus;
+
+  @computed
+  ExecuteStatus get socialLoginStatus => _socialLoginStatus;
 
   @computed
   ExecuteStatus get confirmationStatus => _confirmationStatus;
@@ -192,19 +204,34 @@ abstract class _AuthStateBase with Store {
   }
 
   @action
-  Future<void> loginYandex(String code) async {
-    _loginStatus = ExecuteStatus.loading;
+  Future<void> loginYandex() async {
+    _socialLoginStatus = ExecuteStatus.loading;
 
     final result = await authRepository.yandexAuthLogin();
 
     switch (result) {
-      case SuccessResult():
-        _loginStatus = ExecuteStatus.success;
+      case SuccessResult(:final value):
+        final uri = Uri.tryParse(value.trim());
+
+        if (uri != null) {
+          _yandexLoginUri = uri;
+          _socialLoginStatus = ExecuteStatus.success;
+        } else {
+          _socialLoginStatus = ExecuteStatus.failed;
+        }
+
         return;
       case FailedResult():
-        _loginStatus = ExecuteStatus.failed;
+        _socialLoginStatus = ExecuteStatus.failed;
         return;
     }
+  }
+
+  @action
+  Future<void> saveJwt(String token) async {
+    _confirmationStatus = ExecuteStatus.loading;
+    await tokenStorage.updateJWT(jwtToken: token);
+    _confirmationStatus = ExecuteStatus.success;
   }
 
   @action

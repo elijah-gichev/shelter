@@ -11,6 +11,7 @@ class AuthFormField extends StatelessWidget {
     required this.onReset,
     required this.hasSuffixIcon,
     this.errorText,
+    this.keyboardType,
     super.key,
   });
 
@@ -25,6 +26,8 @@ class AuthFormField extends StatelessWidget {
   final bool hasSuffixIcon;
 
   final VoidCallback onReset;
+
+  final TextInputType? keyboardType;
 
   Widget _buildSuffixIcon() {
     return Padding(
@@ -53,6 +56,7 @@ class AuthFormField extends StatelessWidget {
     return TextFormField(
       //onChanged: onChangedPhoneOrEmail,
       // enabled: !loginState.isProcessing,
+      keyboardType: keyboardType,
       controller: textController,
       cursorErrorColor: AppColors.lightBlueColor,
 

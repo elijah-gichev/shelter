@@ -12,7 +12,7 @@ import 'package:messages_api/src/auth/oauth.dart';
 import 'package:messages_api/src/api/message_controller_api.dart';
 
 class MessagesApi {
-  static const String basePath = r'http://213.108.4.75:8083';
+  static const String basePath = r'https://dsci.ru';
 
   final Dio dio;
   final Serializers serializers;

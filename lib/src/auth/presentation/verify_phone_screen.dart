@@ -78,6 +78,18 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
     );
   }
 
+  Widget _buildRetryButton(bool isLoading) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: !isLoading
+          ? TimerAuthButton(
+              onTap: authState.login,
+              retryDuration: authState.retryDuration,
+            )
+          : _buildLoadingButton(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ReactionBuilder(
@@ -123,6 +135,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                             ],
                             onReset: verifyController.clear,
                             hasSuffixIcon: authState.verifyCode.value?.isNotEmpty == true,
+                            keyboardType: TextInputType.number,
                           ),
                           const Spacer(),
                           const SizedBox(height: 20),
@@ -131,15 +144,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                             privacyPolicyLink: '',
                           ),
                           const SizedBox(height: 20),
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 20),
-                            child: retryDurationStatus.isSuccess
-                                ? TimerAuthButton(
-                                    onTap: authState.login,
-                                    retryDuration: authState.retryDuration,
-                                  )
-                                : _buildLoadingButton(),
-                          ),
+                          _buildRetryButton(retryDurationStatus.isLoading),
                         ],
                       );
                     },

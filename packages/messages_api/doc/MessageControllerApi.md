@@ -5,7 +5,7 @@
 import 'package:messages_api/api.dart';
 ```
 
-All URIs are relative to *http://213.108.4.75:8083*
+All URIs are relative to *https://dsci.ru*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------

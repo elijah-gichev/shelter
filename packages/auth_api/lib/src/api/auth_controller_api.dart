@@ -33,9 +33,9 @@ class AuthControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ResponseUrl] as data
+  /// Returns a [Future] containing a [Response] with a [String] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ResponseUrl>> getLoginUrl({ 
+  Future<Response<String>> getLoginUrl({ 
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -64,14 +64,11 @@ class AuthControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ResponseUrl? _responseData;
+    String? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : _serializers.deserialize(
-        rawResponse,
-        specifiedType: const FullType(ResponseUrl),
-      ) as ResponseUrl;
+      _responseData = rawResponse == null ? null : rawResponse as String;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -83,7 +80,7 @@ class AuthControllerApi {
       );
     }
 
-    return Response<ResponseUrl>(
+    return Response<String>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

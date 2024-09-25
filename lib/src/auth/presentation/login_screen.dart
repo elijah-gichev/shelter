@@ -59,7 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             title: loc.loginYandex,
             onTap: () {
-              //authState.loginYandex('');
+              context.router.push(const YandexLoginRoute());
             },
           ),
           const SizedBox(height: 10),
@@ -126,6 +126,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ],
                           onReset: () => phoneController.clear(),
                           hasSuffixIcon: authState.phone.value?.isNotEmpty == true,
+                          keyboardType: TextInputType.phone,
                         ),
                         const Spacer(),
                         if (!isKeyboardVisible) _buildSocialButtons(),

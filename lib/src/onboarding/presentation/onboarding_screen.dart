@@ -78,44 +78,57 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               return Column(
                 children: [
-                  SwipeTo(
-                    onLeftSwipe: (details) {
-                      onboardingState.nextIndex();
-                    },
-                    onRightSwipe: (details) {
-                      onboardingState.prevIndex();
-                    },
-                    child: Image.asset(
-                      _sections[currentIndex].imgUrl,
-                      width: 350.w,
-                      height: 450.h,
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    _sections[currentIndex].title,
-                    style: TextStyle(
-                      fontSize: 18.sp,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
                   SizedBox(height: 30.h),
-                  Align(
-                    alignment: Alignment.center,
-                    child: _buildPins(currentIndex),
-                  ),
-                  SizedBox(height: 30.h),
-                  GestureDetector(
-                    onTap: () {
-                      context.router.navigate(const MainRoute());
-                    },
-                    behavior: HitTestBehavior.translucent,
-                    child: Text(
-                      loc.onboardingSkip,
-                      style: TextStyle(
-                        color: AppColors.inactiveColor,
-                        fontSize: 22.sp,
+                  Flexible(
+                    flex: 2,
+                    child: SwipeTo(
+                      onLeftSwipe: (details) {
+                        onboardingState.nextIndex();
+                      },
+                      onRightSwipe: (details) {
+                        onboardingState.prevIndex();
+                      },
+                      child: Image.asset(
+                        _sections[currentIndex].imgUrl,
+                        width: 350.w,
+                        height: 450.h,
                       ),
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  Flexible(
+                    flex: 1,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          _sections[currentIndex].title,
+                          style: TextStyle(
+                            fontSize: 18.sp,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        Column(
+                          children: [
+                            _buildPins(currentIndex),
+                            SizedBox(height: 30.h),
+                            GestureDetector(
+                              onTap: () {
+                                context.router.navigate(const MainRoute());
+                              },
+                              behavior: HitTestBehavior.translucent,
+                              child: Text(
+                                loc.onboardingSkip,
+                                style: TextStyle(
+                                  color: AppColors.inactiveColor,
+                                  fontSize: 22.sp,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                   SizedBox(height: 20.h),

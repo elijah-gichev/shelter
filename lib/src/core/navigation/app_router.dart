@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/auth/presentation/login_screen.dart';
 import 'package:belgorod_shelter/src/auth/presentation/verify_phone_screen.dart';
+import 'package:belgorod_shelter/src/auth/presentation/yandex_login_screen.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/authentication_guard.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/onboarding_guard.dart';
 import 'package:belgorod_shelter/src/main/presentation/main_screen.dart';
@@ -26,6 +27,10 @@ class AppRouter extends _$AppRouter {
         AutoRoute(
           page: LoginRoute.page,
           path: '/login',
+        ),
+        AutoRoute(
+          page: YandexLoginRoute.page,
+          path: '/login_yandex',
         ),
         AutoRoute(
           page: VerifyPhoneRoute.page,

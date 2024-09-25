@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **getLoginUrl**
-> ResponseUrl getLoginUrl()
+> String getLoginUrl()
 
 Логин через YANDEX CLOUD API
 
@@ -44,7 +44,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**ResponseUrl**](ResponseUrl.md)
+**String**
 
 ### Authorization
 
