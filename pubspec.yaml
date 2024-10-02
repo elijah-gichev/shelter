@@ -4,7 +4,7 @@ description: "Белгород.Укрытие"
 # Prevent accidental publishing to pub.dev.
 publish_to: 'none'
 
-version: 1.0.0+3
+version: 1.0.0+4
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -48,6 +48,8 @@ dependencies:
   flutter_keyboard_visibility: ^6.0.0
 
   webview_flutter: ^4.9.0
+
+  yandex_mapkit: ^4.1.0
 
 dev_dependencies:
   flutter_test:
