@@ -7,6 +7,7 @@ import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/authentication_guard.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/onboarding_guard.dart';
+import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
 import 'package:belgorod_shelter/src/onboarding/domain/states/onboarding_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -112,6 +113,9 @@ class _AppState extends State<App> {
                   ),
                   Provider.value(
                     value: I<AuthState>(),
+                  ),
+                  Provider.value(
+                    value: I<SheltersState>(),
                   ),
                 ],
                 child: child,

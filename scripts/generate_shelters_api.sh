@@ -19,7 +19,7 @@ elif [[ ! -d "$fullDir" ]]; then
 fi
 
 openapi-generator-cli version
-openapi-generator-cli generate -i shelters.json -c shelters_api_config.yaml -g dart-dio -o "$folder" --global-property skipFormModel=false
+openapi-generator-cli generate -i shelters.json -c shelters_api_config.yaml -g dart-dio -o "$folder" --skip-validate-spec --global-property skipFormModel=false
 
 # Delete all tests, they are empty
 rm -rf "$fullDir/test"

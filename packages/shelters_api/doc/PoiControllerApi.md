@@ -5,7 +5,7 @@
 import 'package:shelters_api/api.dart';
 ```
 
-All URIs are relative to *http://213.108.4.75:8081*
+All URIs are relative to *https://dsci.ru*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -15,7 +15,6 @@ Method | HTTP request | Description
 [**getAllPoiByTypesNearby**](PoiControllerApi.md#getallpoibytypesnearby) | **POST** /service-poi/api/v1/poi/all_by_types_nearby | Возвращает все POI заданных типов, расположенные рядом с заданным местоположением
 [**getAllPoiTypes**](PoiControllerApi.md#getallpoitypes) | **GET** /service-poi/api/v1/poi/types | Возвращает типы POI
 [**getAllSuppliers**](PoiControllerApi.md#getallsuppliers) | **GET** /service-poi/api/v1/supplier/all | Возвращает обслуживающие организации
-[**getLastEvent**](PoiControllerApi.md#getlastevent) | **GET** /service-poi/api/v1/event/last | Возвращает последнее событие
 [**getPoisNearBy**](PoiControllerApi.md#getpoisnearby) | **POST** /service-poi/api/v1/poi/all_nearby | Возвращает все POI рядом с заданной точкой
 
 
@@ -250,45 +249,6 @@ try {
     print(response);
 } catch on DioException (e) {
     print('Exception when calling PoiControllerApi->getAllSuppliers: $e\n');
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-**String**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **getLastEvent**
-> String getLastEvent()
-
-Возвращает последнее событие
-
-Возвращает последнее событие
-
-### Example
-```dart
-import 'package:shelters_api/api.dart';
-
-final api = SheltersApi().getPoiControllerApi();
-
-try {
-    final response = api.getLastEvent();
-    print(response);
-} catch on DioException (e) {
-    print('Exception when calling PoiControllerApi->getLastEvent: $e\n');
 }
 ```
 

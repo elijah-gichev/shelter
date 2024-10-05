@@ -1,3 +1,4 @@
+import 'package:belgorod_shelter/src/core/client/log.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,17 +15,20 @@ class TokenStorage {
 
   String? getJWT() {
     final jwtTokenValue = prefs.getString(_jwtTokenKey);
+    log('jwtToken: $jwtTokenValue');
 
     return jwtTokenValue;
   }
 
   Future<void> updateJWT({
     required String jwtToken,
-  }) =>
-      prefs.setString(
-        _jwtTokenKey,
-        jwtToken,
-      );
+  }) async {
+    log('jwtToken: $jwtToken');
+    await prefs.setString(
+      _jwtTokenKey,
+      jwtToken,
+    );
+  }
 
   Future<void> clear() => prefs.remove(
         _jwtTokenKey,

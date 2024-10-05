@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:belgorod_shelter/src/auth/data/storage/token_storage.dart';
+import 'package:belgorod_shelter/src/core/client/dio_client.dart';
 import 'package:belgorod_shelter/src/core/di/container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,7 +14,10 @@ void main() async {
 
 Future<void> _body() async {
   WidgetsFlutterBinding.ensureInitialized();
-  configureDependencies();
+
+  await configureDependencies();
+
+  await _initClient();
 
   // FlutterError.onError = (errorDetails) {
   //   FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
@@ -38,6 +43,12 @@ Future<void> _body() async {
   // );
 
   return runApp(const App());
+}
+
+Future<void> _initClient() async {
+  I<DioClient>().init(
+    tokenStorage: I<TokenStorage>(),
+  );
 }
 
 void _onError(final Object error, final StackTrace stack) {

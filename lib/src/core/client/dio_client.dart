@@ -8,6 +8,8 @@ class DioClient {
     dio.options = _buildOptions();
   }
 
+  final dio = Dio();
+
   void init({
     required TokenStorage tokenStorage,
   }) {
@@ -18,8 +20,6 @@ class DioClient {
       ),
     );
   }
-
-  final dio = Dio();
 
   BaseOptions _buildOptions() {
     return BaseOptions(

@@ -10,4 +10,4 @@ final I = GetIt.instance;
   preferRelativeImports: true, // default
   asExtension: true, // default
 )
-void configureDependencies() => I.init();
+Future<void> configureDependencies() => I.init();

@@ -18,6 +18,8 @@ import 'package:shelters_api/shelters_api.dart' as _i332;
 import '../../auth/data/storage/token_storage.dart' as _i612;
 import '../../auth/domain/repositories/auth_repository.dart' as _i937;
 import '../../auth/domain/states/auth_state.dart' as _i210;
+import '../../main/domain/repositories/shelters_repository.dart' as _i717;
+import '../../main/domain/states/shelters_state.dart' as _i5;
 import '../../onboarding/data/storage/launch_storage.dart' as _i715;
 import '../../onboarding/domain/states/onboarding_state.dart' as _i108;
 import '../client/dio_client.dart' as _i59;
@@ -43,6 +45,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i332.PoiControllerApi>(() => registerModule.sheltersApi);
     gh.factory<_i1.MessageControllerApi>(() => registerModule.messagesApi);
     gh.lazySingleton<_i59.DioClient>(() => registerModule.dioClient);
+    gh.singleton<_i717.SheltersRepository>(
+        () => _i717.SheltersRepository(gh<_i332.PoiControllerApi>()));
     gh.singleton<_i715.LaunchStorage>(
         () => _i715.LaunchStorage(gh<_i460.SharedPreferences>()));
     gh.singleton<_i937.AuthRepository>(() => _i937.AuthRepository(
@@ -57,6 +61,8 @@ extension GetItInjectableX on _i174.GetIt {
           authRepository: gh<_i937.AuthRepository>(),
           tokenStorage: gh<_i612.TokenStorage>(),
         ));
+    gh.singleton<_i5.SheltersState>(
+        () => _i5.SheltersState(gh<_i717.SheltersRepository>()));
     return this;
   }
 }
