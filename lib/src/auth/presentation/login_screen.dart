@@ -69,7 +69,9 @@ class _LoginScreenState extends State<LoginScreen> {
               height: 20,
             ),
             title: loc.loginVk,
-            onTap: () {},
+            onTap: () {
+              context.router.push(const VkLoginRoute());
+            },
           ),
         ],
       ),

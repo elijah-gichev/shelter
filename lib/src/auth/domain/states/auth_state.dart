@@ -38,6 +38,9 @@ abstract class _AuthStateBase with Store {
   Uri? _yandexLoginUri;
 
   @observable
+  Uri? _vkLoginUri;
+
+  @observable
   ExecuteStatus _loginStatus = ExecuteStatus.undefined;
 
   @observable
@@ -63,6 +66,9 @@ abstract class _AuthStateBase with Store {
 
   @computed
   Uri? get yandexLoginUri => _yandexLoginUri;
+
+  @computed
+  Uri? get vkLoginUri => _vkLoginUri;
 
   @computed
   ExecuteStatus get loginStatus => _loginStatus;
@@ -215,6 +221,30 @@ abstract class _AuthStateBase with Store {
 
         if (uri != null) {
           _yandexLoginUri = uri;
+          _socialLoginStatus = ExecuteStatus.success;
+        } else {
+          _socialLoginStatus = ExecuteStatus.failed;
+        }
+
+        return;
+      case FailedResult():
+        _socialLoginStatus = ExecuteStatus.failed;
+        return;
+    }
+  }
+
+  @action
+  Future<void> loginVk() async {
+    _socialLoginStatus = ExecuteStatus.loading;
+
+    final result = await authRepository.vkAuthLogin();
+
+    switch (result) {
+      case SuccessResult(:final value):
+        final uri = Uri.tryParse(value.trim());
+
+        if (uri != null) {
+          _vkLoginUri = uri;
           _socialLoginStatus = ExecuteStatus.success;
         } else {
           _socialLoginStatus = ExecuteStatus.failed;

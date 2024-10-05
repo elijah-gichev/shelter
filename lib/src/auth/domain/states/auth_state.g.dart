@@ -37,6 +37,13 @@ mixin _$AuthState on _AuthStateBase, Store {
       (_$yandexLoginUriComputed ??= Computed<Uri?>(() => super.yandexLoginUri,
               name: '_AuthStateBase.yandexLoginUri'))
           .value;
+  Computed<Uri?>? _$vkLoginUriComputed;
+
+  @override
+  Uri? get vkLoginUri =>
+      (_$vkLoginUriComputed ??= Computed<Uri?>(() => super.vkLoginUri,
+              name: '_AuthStateBase.vkLoginUri'))
+          .value;
   Computed<ExecuteStatus>? _$loginStatusComputed;
 
   @override
@@ -124,6 +131,22 @@ mixin _$AuthState on _AuthStateBase, Store {
   set _yandexLoginUri(Uri? value) {
     _$_yandexLoginUriAtom.reportWrite(value, super._yandexLoginUri, () {
       super._yandexLoginUri = value;
+    });
+  }
+
+  late final _$_vkLoginUriAtom =
+      Atom(name: '_AuthStateBase._vkLoginUri', context: context);
+
+  @override
+  Uri? get _vkLoginUri {
+    _$_vkLoginUriAtom.reportRead();
+    return super._vkLoginUri;
+  }
+
+  @override
+  set _vkLoginUri(Uri? value) {
+    _$_vkLoginUriAtom.reportWrite(value, super._vkLoginUri, () {
+      super._vkLoginUri = value;
     });
   }
 
@@ -232,6 +255,14 @@ mixin _$AuthState on _AuthStateBase, Store {
     return _$loginYandexAsyncAction.run(() => super.loginYandex());
   }
 
+  late final _$loginVkAsyncAction =
+      AsyncAction('_AuthStateBase.loginVk', context: context);
+
+  @override
+  Future<void> loginVk() {
+    return _$loginVkAsyncAction.run(() => super.loginVk());
+  }
+
   late final _$saveJwtAsyncAction =
       AsyncAction('_AuthStateBase.saveJwt', context: context);
 
@@ -302,6 +333,7 @@ retryDuration: ${retryDuration},
 phone: ${phone},
 verifyCode: ${verifyCode},
 yandexLoginUri: ${yandexLoginUri},
+vkLoginUri: ${vkLoginUri},
 loginStatus: ${loginStatus},
 socialLoginStatus: ${socialLoginStatus},
 confirmationStatus: ${confirmationStatus},
