@@ -22,6 +22,18 @@ class $AssetsCaGen {
 class $AssetsPngGen {
   const $AssetsPngGen();
 
+  /// File path: assets/png/basement_shelter_icon.png
+  AssetGenImage get basementShelterIcon =>
+      const AssetGenImage('assets/png/basement_shelter_icon.png');
+
+  /// File path: assets/png/entrance_shelter_icon.png
+  AssetGenImage get entranceShelterIcon =>
+      const AssetGenImage('assets/png/entrance_shelter_icon.png');
+
+  /// File path: assets/png/modular_shelter_icon.png
+  AssetGenImage get modularShelterIcon =>
+      const AssetGenImage('assets/png/modular_shelter_icon.png');
+
   /// File path: assets/png/onboarding1_img.png
   AssetGenImage get onboarding1Img =>
       const AssetGenImage('assets/png/onboarding1_img.png');
@@ -38,6 +50,10 @@ class $AssetsPngGen {
   AssetGenImage get onboarding4Img =>
       const AssetGenImage('assets/png/onboarding4_img.png');
 
+  /// File path: assets/png/shelter_icon.png
+  AssetGenImage get shelterIcon =>
+      const AssetGenImage('assets/png/shelter_icon.png');
+
   /// File path: assets/png/vk_icon.png
   AssetGenImage get vkIcon => const AssetGenImage('assets/png/vk_icon.png');
 
@@ -47,10 +63,14 @@ class $AssetsPngGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+        basementShelterIcon,
+        entranceShelterIcon,
+        modularShelterIcon,
         onboarding1Img,
         onboarding2Img,
         onboarding3Img,
         onboarding4Img,
+        shelterIcon,
         vkIcon,
         yandexIcon
       ];

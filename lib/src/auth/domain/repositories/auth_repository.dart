@@ -44,8 +44,8 @@ class AuthRepository {
 
   Future<Result<String>> yandexAuthLogin() async {
     try {
-      final res = await authApi.getLoginUrl();
-      final url = res.data!;
+      final res = await authApi.getYandexLoginUrl();
+      final url = res.data!.url!;
 
       return SuccessResult(url);
     } catch (e, s) {
@@ -55,7 +55,7 @@ class AuthRepository {
 
   Future<Result<String>> vkAuthLogin() async {
     try {
-      final res = await authApi.vkLogin();
+      final res = await authApi.getVkLoginUrl();
       final url = res.data!.url!;
 
       return SuccessResult(url);

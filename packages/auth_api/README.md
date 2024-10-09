@@ -50,10 +50,10 @@ import 'package:auth_api/auth_api.dart';
 final api = AuthApi().getAuthControllerApi();
 
 try {
-    final response = await api.getLoginUrl();
+    final response = await api.getVkLoginUrl();
     print(response);
 } catch on DioException (e) {
-    print("Exception when calling AuthControllerApi->getLoginUrl: $e\n");
+    print("Exception when calling AuthControllerApi->getVkLoginUrl: $e\n");
 }
 
 ```
@@ -64,21 +64,21 @@ All URIs are relative to *https://dsci.ru*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**getLoginUrl**](doc/AuthControllerApi.md#getloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**getVkLoginUrl**](doc/AuthControllerApi.md#getvkloginurl) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**getYandexLoginUrl**](doc/AuthControllerApi.md#getyandexloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileConfirm**](doc/AuthControllerApi.md#mobileconfirm) | **GET** /api/auth/v1/provider/mobile/public/confirm | Подтверждение номера мобильного телефона
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileLogin**](doc/AuthControllerApi.md#mobilelogin) | **GET** /api/auth/v1/provider/mobile/public/login | Логин с помощью мобильного телефона
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**processVkCallback**](doc/AuthControllerApi.md#processvkcallback) | **GET** /api/auth/v1/provider/vk/public/callback | Callback VK API
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**processYandexCallback**](doc/AuthControllerApi.md#processyandexcallback) | **GET** /api/auth/v1/provider/yandex/public/callback | Callback YANDEX CLOUD API
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**validateToken**](doc/AuthControllerApi.md#validatetoken) | **GET** /api/auth/v1/token/validate | Валидация токена сервиса
-[*AuthControllerApi*](doc/AuthControllerApi.md) | [**vkLogin**](doc/AuthControllerApi.md#vklogin) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
 
 
 ## Documentation For Models
 
- - [ResponseError](doc/ResponseError.md)
- - [ResponseJwt](doc/ResponseJwt.md)
- - [ResponseTokenStatus](doc/ResponseTokenStatus.md)
- - [ResponseUrl](doc/ResponseUrl.md)
+ - [ResponseErrorDto](doc/ResponseErrorDto.md)
+ - [ResponseJwtDto](doc/ResponseJwtDto.md)
+ - [ResponseTokenStatusDto](doc/ResponseTokenStatusDto.md)
+ - [ResponseUrlDto](doc/ResponseUrlDto.md)
 
 
 ## Documentation For Authorization

@@ -8,7 +8,7 @@ import 'package:built_value/serializer.dart';
 
 part 'poi_type_dto.g.dart';
 
-/// Список типов POI
+/// PoiTypeDto
 ///
 /// Properties:
 /// * [id] 

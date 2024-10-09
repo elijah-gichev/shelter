@@ -1,31 +1,32 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'response_jwt.dart';
+part of 'response_jwt_dto.dart';
 
 // **************************************************************************
 // BuiltValueGenerator
 // **************************************************************************
 
-class _$ResponseJwt extends ResponseJwt {
+class _$ResponseJwtDto extends ResponseJwtDto {
   @override
   final String? token;
 
-  factory _$ResponseJwt([void Function(ResponseJwtBuilder)? updates]) =>
-      (new ResponseJwtBuilder()..update(updates))._build();
+  factory _$ResponseJwtDto([void Function(ResponseJwtDtoBuilder)? updates]) =>
+      (new ResponseJwtDtoBuilder()..update(updates))._build();
 
-  _$ResponseJwt._({this.token}) : super._();
+  _$ResponseJwtDto._({this.token}) : super._();
 
   @override
-  ResponseJwt rebuild(void Function(ResponseJwtBuilder) updates) =>
+  ResponseJwtDto rebuild(void Function(ResponseJwtDtoBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  ResponseJwtBuilder toBuilder() => new ResponseJwtBuilder()..replace(this);
+  ResponseJwtDtoBuilder toBuilder() =>
+      new ResponseJwtDtoBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is ResponseJwt && token == other.token;
+    return other is ResponseJwtDto && token == other.token;
   }
 
   @override
@@ -38,23 +39,24 @@ class _$ResponseJwt extends ResponseJwt {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'ResponseJwt')..add('token', token))
+    return (newBuiltValueToStringHelper(r'ResponseJwtDto')..add('token', token))
         .toString();
   }
 }
 
-class ResponseJwtBuilder implements Builder<ResponseJwt, ResponseJwtBuilder> {
-  _$ResponseJwt? _$v;
+class ResponseJwtDtoBuilder
+    implements Builder<ResponseJwtDto, ResponseJwtDtoBuilder> {
+  _$ResponseJwtDto? _$v;
 
   String? _token;
   String? get token => _$this._token;
   set token(String? token) => _$this._token = token;
 
-  ResponseJwtBuilder() {
-    ResponseJwt._defaults(this);
+  ResponseJwtDtoBuilder() {
+    ResponseJwtDto._defaults(this);
   }
 
-  ResponseJwtBuilder get _$this {
+  ResponseJwtDtoBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
       _token = $v.token;
@@ -64,21 +66,21 @@ class ResponseJwtBuilder implements Builder<ResponseJwt, ResponseJwtBuilder> {
   }
 
   @override
-  void replace(ResponseJwt other) {
+  void replace(ResponseJwtDto other) {
     ArgumentError.checkNotNull(other, 'other');
-    _$v = other as _$ResponseJwt;
+    _$v = other as _$ResponseJwtDto;
   }
 
   @override
-  void update(void Function(ResponseJwtBuilder)? updates) {
+  void update(void Function(ResponseJwtDtoBuilder)? updates) {
     if (updates != null) updates(this);
   }
 
   @override
-  ResponseJwt build() => _build();
+  ResponseJwtDto build() => _build();
 
-  _$ResponseJwt _build() {
-    final _$result = _$v ?? new _$ResponseJwt._(token: token);
+  _$ResponseJwtDto _build() {
+    final _$result = _$v ?? new _$ResponseJwtDto._(token: token);
     replace(_$result);
     return _$result;
   }

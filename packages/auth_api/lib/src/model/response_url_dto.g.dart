@@ -1,31 +1,32 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'response_url.dart';
+part of 'response_url_dto.dart';
 
 // **************************************************************************
 // BuiltValueGenerator
 // **************************************************************************
 
-class _$ResponseUrl extends ResponseUrl {
+class _$ResponseUrlDto extends ResponseUrlDto {
   @override
   final String? url;
 
-  factory _$ResponseUrl([void Function(ResponseUrlBuilder)? updates]) =>
-      (new ResponseUrlBuilder()..update(updates))._build();
+  factory _$ResponseUrlDto([void Function(ResponseUrlDtoBuilder)? updates]) =>
+      (new ResponseUrlDtoBuilder()..update(updates))._build();
 
-  _$ResponseUrl._({this.url}) : super._();
+  _$ResponseUrlDto._({this.url}) : super._();
 
   @override
-  ResponseUrl rebuild(void Function(ResponseUrlBuilder) updates) =>
+  ResponseUrlDto rebuild(void Function(ResponseUrlDtoBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  ResponseUrlBuilder toBuilder() => new ResponseUrlBuilder()..replace(this);
+  ResponseUrlDtoBuilder toBuilder() =>
+      new ResponseUrlDtoBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is ResponseUrl && url == other.url;
+    return other is ResponseUrlDto && url == other.url;
   }
 
   @override
@@ -38,23 +39,24 @@ class _$ResponseUrl extends ResponseUrl {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'ResponseUrl')..add('url', url))
+    return (newBuiltValueToStringHelper(r'ResponseUrlDto')..add('url', url))
         .toString();
   }
 }
 
-class ResponseUrlBuilder implements Builder<ResponseUrl, ResponseUrlBuilder> {
-  _$ResponseUrl? _$v;
+class ResponseUrlDtoBuilder
+    implements Builder<ResponseUrlDto, ResponseUrlDtoBuilder> {
+  _$ResponseUrlDto? _$v;
 
   String? _url;
   String? get url => _$this._url;
   set url(String? url) => _$this._url = url;
 
-  ResponseUrlBuilder() {
-    ResponseUrl._defaults(this);
+  ResponseUrlDtoBuilder() {
+    ResponseUrlDto._defaults(this);
   }
 
-  ResponseUrlBuilder get _$this {
+  ResponseUrlDtoBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
       _url = $v.url;
@@ -64,21 +66,21 @@ class ResponseUrlBuilder implements Builder<ResponseUrl, ResponseUrlBuilder> {
   }
 
   @override
-  void replace(ResponseUrl other) {
+  void replace(ResponseUrlDto other) {
     ArgumentError.checkNotNull(other, 'other');
-    _$v = other as _$ResponseUrl;
+    _$v = other as _$ResponseUrlDto;
   }
 
   @override
-  void update(void Function(ResponseUrlBuilder)? updates) {
+  void update(void Function(ResponseUrlDtoBuilder)? updates) {
     if (updates != null) updates(this);
   }
 
   @override
-  ResponseUrl build() => _build();
+  ResponseUrlDto build() => _build();
 
-  _$ResponseUrl _build() {
-    final _$result = _$v ?? new _$ResponseUrl._(url: url);
+  _$ResponseUrlDto _build() {
+    final _$result = _$v ?? new _$ResponseUrlDto._(url: url);
     replace(_$result);
     return _$result;
   }

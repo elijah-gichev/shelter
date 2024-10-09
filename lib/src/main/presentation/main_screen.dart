@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:provider/provider.dart';
 import 'package:yandex_mapkit/yandex_mapkit.dart';
 
@@ -26,20 +27,31 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: YandexMap(
-        onMapCreated: (cr) async {
-          controller = cr;
+      body: Observer(
+        builder: (context) {
+          if (sheltersState.loadStatus.isSuccess) {
+            final objects = sheltersState.mapObjects;
 
-          final position = await controller.getUserCameraPosition();
+            return YandexMap(
+              onMapCreated: (cr) async {
+                controller = cr;
 
-          await controller.moveCamera(
-            CameraUpdate.newCameraPosition(
-              const CameraPosition(target: Point(latitude: 50.595382, longitude: 36.587177)),
-            ),
-            animation: const MapAnimation(
-              type: MapAnimationType.linear,
-              duration: 0.3,
-            ),
+                await controller.moveCamera(
+                  CameraUpdate.newCameraPosition(
+                    const CameraPosition(target: Point(latitude: 50.595382, longitude: 36.587177)),
+                  ),
+                  animation: const MapAnimation(
+                    type: MapAnimationType.linear,
+                    duration: 0.3,
+                  ),
+                );
+              },
+              mapObjects: objects,
+            );
+          }
+
+          return const Center(
+            child: CircularProgressIndicator(),
           );
         },
       ),

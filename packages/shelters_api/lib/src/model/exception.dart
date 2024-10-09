@@ -6,44 +6,45 @@
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
-part 'response_error.g.dart';
+part 'exception.g.dart';
 
-/// ResponseError
+/// Ошибка
 ///
 /// Properties:
-/// * [error] 
+/// * [message] - Описание ошибки
 @BuiltValue()
-abstract class ResponseError implements Built<ResponseError, ResponseErrorBuilder> {
-  @BuiltValueField(wireName: r'error')
-  String? get error;
+abstract class Exception implements Built<Exception, ExceptionBuilder> {
+  /// Описание ошибки
+  @BuiltValueField(wireName: r'message')
+  String? get message;
 
-  ResponseError._();
+  Exception._();
 
-  factory ResponseError([void updates(ResponseErrorBuilder b)]) = _$ResponseError;
+  factory Exception([void updates(ExceptionBuilder b)]) = _$Exception;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(ResponseErrorBuilder b) => b;
+  static void _defaults(ExceptionBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
-  static Serializer<ResponseError> get serializer => _$ResponseErrorSerializer();
+  static Serializer<Exception> get serializer => _$ExceptionSerializer();
 }
 
-class _$ResponseErrorSerializer implements PrimitiveSerializer<ResponseError> {
+class _$ExceptionSerializer implements PrimitiveSerializer<Exception> {
   @override
-  final Iterable<Type> types = const [ResponseError, _$ResponseError];
+  final Iterable<Type> types = const [Exception, _$Exception];
 
   @override
-  final String wireName = r'ResponseError';
+  final String wireName = r'Exception';
 
   Iterable<Object?> _serializeProperties(
     Serializers serializers,
-    ResponseError object, {
+    Exception object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    if (object.error != null) {
-      yield r'error';
+    if (object.message != null) {
+      yield r'message';
       yield serializers.serialize(
-        object.error,
+        object.message,
         specifiedType: const FullType(String),
       );
     }
@@ -52,7 +53,7 @@ class _$ResponseErrorSerializer implements PrimitiveSerializer<ResponseError> {
   @override
   Object serialize(
     Serializers serializers,
-    ResponseError object, {
+    Exception object, {
     FullType specifiedType = FullType.unspecified,
   }) {
     return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
@@ -63,19 +64,19 @@ class _$ResponseErrorSerializer implements PrimitiveSerializer<ResponseError> {
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
     required List<Object?> serializedList,
-    required ResponseErrorBuilder result,
+    required ExceptionBuilder result,
     required List<Object?> unhandled,
   }) {
     for (var i = 0; i < serializedList.length; i += 2) {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
-        case r'error':
+        case r'message':
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(String),
           ) as String;
-          result.error = valueDes;
+          result.message = valueDes;
           break;
         default:
           unhandled.add(key);
@@ -86,12 +87,12 @@ class _$ResponseErrorSerializer implements PrimitiveSerializer<ResponseError> {
   }
 
   @override
-  ResponseError deserialize(
+  Exception deserialize(
     Serializers serializers,
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
   }) {
-    final result = ResponseErrorBuilder();
+    final result = ExceptionBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
     final unhandled = <Object?>[];
     _deserializeProperties(

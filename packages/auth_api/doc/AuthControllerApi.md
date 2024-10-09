@@ -9,17 +9,56 @@ All URIs are relative to *https://dsci.ru*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**getLoginUrl**](AuthControllerApi.md#getloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API
+[**getVkLoginUrl**](AuthControllerApi.md#getvkloginurl) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
+[**getYandexLoginUrl**](AuthControllerApi.md#getyandexloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API
 [**mobileConfirm**](AuthControllerApi.md#mobileconfirm) | **GET** /api/auth/v1/provider/mobile/public/confirm | Подтверждение номера мобильного телефона
 [**mobileLogin**](AuthControllerApi.md#mobilelogin) | **GET** /api/auth/v1/provider/mobile/public/login | Логин с помощью мобильного телефона
 [**processVkCallback**](AuthControllerApi.md#processvkcallback) | **GET** /api/auth/v1/provider/vk/public/callback | Callback VK API
 [**processYandexCallback**](AuthControllerApi.md#processyandexcallback) | **GET** /api/auth/v1/provider/yandex/public/callback | Callback YANDEX CLOUD API
 [**validateToken**](AuthControllerApi.md#validatetoken) | **GET** /api/auth/v1/token/validate | Валидация токена сервиса
-[**vkLogin**](AuthControllerApi.md#vklogin) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
 
 
-# **getLoginUrl**
-> String getLoginUrl()
+# **getVkLoginUrl**
+> ResponseUrlDto getVkLoginUrl()
+
+Логин через VK API
+
+Возвращает URL для логина через VK API
+
+### Example
+```dart
+import 'package:auth_api/api.dart';
+
+final api = AuthApi().getAuthControllerApi();
+
+try {
+    final response = api.getVkLoginUrl();
+    print(response);
+} catch on DioException (e) {
+    print('Exception when calling AuthControllerApi->getVkLoginUrl: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**ResponseUrlDto**](ResponseUrlDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getYandexLoginUrl**
+> ResponseUrlDto getYandexLoginUrl()
 
 Логин через YANDEX CLOUD API
 
@@ -32,10 +71,10 @@ import 'package:auth_api/api.dart';
 final api = AuthApi().getAuthControllerApi();
 
 try {
-    final response = api.getLoginUrl();
+    final response = api.getYandexLoginUrl();
     print(response);
 } catch on DioException (e) {
-    print('Exception when calling AuthControllerApi->getLoginUrl: $e\n');
+    print('Exception when calling AuthControllerApi->getYandexLoginUrl: $e\n');
 }
 ```
 
@@ -44,7 +83,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**String**
+[**ResponseUrlDto**](ResponseUrlDto.md)
 
 ### Authorization
 
@@ -58,7 +97,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **mobileConfirm**
-> ResponseJwt mobileConfirm(mobile, secret)
+> ResponseJwtDto mobileConfirm(mobile, secret)
 
 Подтверждение номера мобильного телефона
 
@@ -89,7 +128,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseJwt**](ResponseJwt.md)
+[**ResponseJwtDto**](ResponseJwtDto.md)
 
 ### Authorization
 
@@ -103,7 +142,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **mobileLogin**
-> ResponseUrl mobileLogin(mobile)
+> ResponseUrlDto mobileLogin(mobile)
 
 Логин с помощью мобильного телефона
 
@@ -132,7 +171,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseUrl**](ResponseUrl.md)
+[**ResponseUrlDto**](ResponseUrlDto.md)
 
 ### Authorization
 
@@ -146,7 +185,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **processVkCallback**
-> ResponseJwt processVkCallback(code, cid)
+> ResponseJwtDto processVkCallback(payload)
 
 Callback VK API
 
@@ -157,11 +196,10 @@ Callback VK API
 import 'package:auth_api/api.dart';
 
 final api = AuthApi().getAuthControllerApi();
-final String code = code_example; // String | 
-final String cid = cid_example; // String | 
+final String payload = payload_example; // String | 
 
 try {
-    final response = api.processVkCallback(code, cid);
+    final response = api.processVkCallback(payload);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling AuthControllerApi->processVkCallback: $e\n');
@@ -172,12 +210,11 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **code** | **String**|  | 
- **cid** | **String**|  | 
+ **payload** | **String**|  | 
 
 ### Return type
 
-[**ResponseJwt**](ResponseJwt.md)
+[**ResponseJwtDto**](ResponseJwtDto.md)
 
 ### Authorization
 
@@ -191,7 +228,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **processYandexCallback**
-> ResponseJwt processYandexCallback(code, cid)
+> ResponseJwtDto processYandexCallback(code, cid)
 
 Callback YANDEX CLOUD API
 
@@ -222,7 +259,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseJwt**](ResponseJwt.md)
+[**ResponseJwtDto**](ResponseJwtDto.md)
 
 ### Authorization
 
@@ -236,7 +273,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **validateToken**
-> ResponseTokenStatus validateToken(token)
+> ResponseTokenStatusDto validateToken(token)
 
 Валидация токена сервиса
 
@@ -265,46 +302,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseTokenStatus**](ResponseTokenStatus.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **vkLogin**
-> ResponseUrl vkLogin()
-
-Логин через VK API
-
-Возвращает URL для логина через VK API
-
-### Example
-```dart
-import 'package:auth_api/api.dart';
-
-final api = AuthApi().getAuthControllerApi();
-
-try {
-    final response = api.vkLogin();
-    print(response);
-} catch on DioException (e) {
-    print('Exception when calling AuthControllerApi->vkLogin: $e\n');
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-[**ResponseUrl**](ResponseUrl.md)
+[**ResponseTokenStatusDto**](ResponseTokenStatusDto.md)
 
 ### Authorization
 

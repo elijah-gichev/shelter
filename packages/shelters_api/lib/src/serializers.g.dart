@@ -7,10 +7,13 @@ part of 'serializers.dart';
 // **************************************************************************
 
 Serializers _$serializers = (new Serializers().toBuilder()
+      ..add(Exception.serializer)
       ..add(GeoPoint.serializer)
+      ..add(PoiDto.serializer)
       ..add(PoiRequestDto.serializer)
       ..add(PoiTypeDto.serializer)
       ..add(PoiTypesGeoPointDto.serializer)
+      ..add(SupplierDto.serializer)
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(PoiTypeDto)]),
           () => new ListBuilder<PoiTypeDto>()))

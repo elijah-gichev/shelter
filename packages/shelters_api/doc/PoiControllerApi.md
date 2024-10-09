@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **getAllPoi**
-> String getAllPoi()
+> BuiltList<PoiDto> getAllPoi()
 
 Возвращает все POI
 
@@ -44,7 +44,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**String**
+[**BuiltList&lt;PoiDto&gt;**](PoiDto.md)
 
 ### Authorization
 
@@ -58,7 +58,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAllPoiAfterDate**
-> String getAllPoiAfterDate(poiRequestDto, contentType)
+> BuiltList<PoiDto> getAllPoiAfterDate(poiRequestDto, contentType)
 
 Возвращает все новые POI заданных типов, измененных после даты
 
@@ -89,7 +89,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**String**
+[**BuiltList&lt;PoiDto&gt;**](PoiDto.md)
 
 ### Authorization
 
@@ -103,7 +103,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAllPoiByType**
-> String getAllPoiByType(poiTypeDto, contentType)
+> BuiltList<PoiDto> getAllPoiByType(poiTypeDto, contentType)
 
 Возвращает все POI заданных типов
 
@@ -134,7 +134,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**String**
+[**BuiltList&lt;PoiDto&gt;**](PoiDto.md)
 
 ### Authorization
 
@@ -148,7 +148,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAllPoiByTypesNearby**
-> String getAllPoiByTypesNearby(poiTypesGeoPointDto, contentType)
+> BuiltList<PoiDto> getAllPoiByTypesNearby(poiTypesGeoPointDto, contentType)
 
 Возвращает все POI заданных типов, расположенные рядом с заданным местоположением
 
@@ -179,7 +179,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**String**
+[**BuiltList&lt;PoiDto&gt;**](PoiDto.md)
 
 ### Authorization
 
@@ -193,7 +193,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAllPoiTypes**
-> String getAllPoiTypes()
+> BuiltList<PoiTypeDto> getAllPoiTypes()
 
 Возвращает типы POI
 
@@ -218,7 +218,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**String**
+[**BuiltList&lt;PoiTypeDto&gt;**](PoiTypeDto.md)
 
 ### Authorization
 
@@ -232,7 +232,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAllSuppliers**
-> String getAllSuppliers()
+> BuiltList<PoiTypeDto> getAllSuppliers()
 
 Возвращает обслуживающие организации
 
@@ -257,7 +257,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**String**
+[**BuiltList&lt;PoiTypeDto&gt;**](PoiTypeDto.md)
 
 ### Authorization
 
@@ -271,7 +271,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPoisNearBy**
-> String getPoisNearBy(geoPoint, contentType)
+> BuiltList<PoiDto> getPoisNearBy(geoPoint, contentType)
 
 Возвращает все POI рядом с заданной точкой
 
@@ -302,7 +302,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**String**
+[**BuiltList&lt;PoiDto&gt;**](PoiDto.md)
 
 ### Authorization
 

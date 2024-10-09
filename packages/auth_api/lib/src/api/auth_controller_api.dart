@@ -9,10 +9,10 @@ import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import 'package:auth_api/src/api_util.dart';
-import 'package:auth_api/src/model/response_error.dart';
-import 'package:auth_api/src/model/response_jwt.dart';
-import 'package:auth_api/src/model/response_token_status.dart';
-import 'package:auth_api/src/model/response_url.dart';
+import 'package:auth_api/src/model/response_error_dto.dart';
+import 'package:auth_api/src/model/response_jwt_dto.dart';
+import 'package:auth_api/src/model/response_token_status_dto.dart';
+import 'package:auth_api/src/model/response_url_dto.dart';
 
 class AuthControllerApi {
 
@@ -21,6 +21,79 @@ class AuthControllerApi {
   final Serializers _serializers;
 
   const AuthControllerApi(this._dio, this._serializers);
+
+  /// Логин через VK API
+  /// Возвращает URL для логина через VK API
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ResponseUrlDto] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ResponseUrlDto>> getVkLoginUrl({ 
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/auth/v1/provider/vk/public/login';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ResponseUrlDto? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ResponseUrlDto),
+      ) as ResponseUrlDto;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ResponseUrlDto>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// Логин через YANDEX CLOUD API
   /// Возвращает URL для логина через YANDEX CLOUD API
@@ -33,9 +106,9 @@ class AuthControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Returns a [Future] containing a [Response] with a [ResponseUrlDto] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<String>> getLoginUrl({ 
+  Future<Response<ResponseUrlDto>> getYandexLoginUrl({ 
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -64,11 +137,14 @@ class AuthControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    String? _responseData;
+    ResponseUrlDto? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : rawResponse as String;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ResponseUrlDto),
+      ) as ResponseUrlDto;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -80,7 +156,7 @@ class AuthControllerApi {
       );
     }
 
-    return Response<String>(
+    return Response<ResponseUrlDto>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -105,9 +181,9 @@ class AuthControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ResponseJwt] as data
+  /// Returns a [Future] containing a [Response] with a [ResponseJwtDto] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ResponseJwt>> mobileConfirm({ 
+  Future<Response<ResponseJwtDto>> mobileConfirm({ 
     required String mobile,
     required String secret,
     CancelToken? cancelToken,
@@ -144,14 +220,14 @@ class AuthControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ResponseJwt? _responseData;
+    ResponseJwtDto? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(ResponseJwt),
-      ) as ResponseJwt;
+        specifiedType: const FullType(ResponseJwtDto),
+      ) as ResponseJwtDto;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -163,7 +239,7 @@ class AuthControllerApi {
       );
     }
 
-    return Response<ResponseJwt>(
+    return Response<ResponseJwtDto>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -187,9 +263,9 @@ class AuthControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ResponseUrl] as data
+  /// Returns a [Future] containing a [Response] with a [ResponseUrlDto] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ResponseUrl>> mobileLogin({ 
+  Future<Response<ResponseUrlDto>> mobileLogin({ 
     required String mobile,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -224,14 +300,14 @@ class AuthControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ResponseUrl? _responseData;
+    ResponseUrlDto? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(ResponseUrl),
-      ) as ResponseUrl;
+        specifiedType: const FullType(ResponseUrlDto),
+      ) as ResponseUrlDto;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -243,7 +319,7 @@ class AuthControllerApi {
       );
     }
 
-    return Response<ResponseUrl>(
+    return Response<ResponseUrlDto>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -259,8 +335,7 @@ class AuthControllerApi {
   /// Ожидает на этом эндпоинте код подтерждения VK API, в ответ возвращает токен доступа
   ///
   /// Parameters:
-  /// * [code] 
-  /// * [cid] 
+  /// * [payload] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -268,11 +343,10 @@ class AuthControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ResponseJwt] as data
+  /// Returns a [Future] containing a [Response] with a [ResponseJwtDto] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ResponseJwt>> processVkCallback({ 
-    required String code,
-    required String cid,
+  Future<Response<ResponseJwtDto>> processVkCallback({ 
+    required String payload,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -294,8 +368,7 @@ class AuthControllerApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'code': encodeQueryParameter(_serializers, code, const FullType(String)),
-      r'cid': encodeQueryParameter(_serializers, cid, const FullType(String)),
+      r'payload': encodeQueryParameter(_serializers, payload, const FullType(String)),
     };
 
     final _response = await _dio.request<Object>(
@@ -307,14 +380,14 @@ class AuthControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ResponseJwt? _responseData;
+    ResponseJwtDto? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(ResponseJwt),
-      ) as ResponseJwt;
+        specifiedType: const FullType(ResponseJwtDto),
+      ) as ResponseJwtDto;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -326,7 +399,7 @@ class AuthControllerApi {
       );
     }
 
-    return Response<ResponseJwt>(
+    return Response<ResponseJwtDto>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -351,9 +424,9 @@ class AuthControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ResponseJwt] as data
+  /// Returns a [Future] containing a [Response] with a [ResponseJwtDto] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ResponseJwt>> processYandexCallback({ 
+  Future<Response<ResponseJwtDto>> processYandexCallback({ 
     required String code,
     required String cid,
     CancelToken? cancelToken,
@@ -390,14 +463,14 @@ class AuthControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ResponseJwt? _responseData;
+    ResponseJwtDto? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(ResponseJwt),
-      ) as ResponseJwt;
+        specifiedType: const FullType(ResponseJwtDto),
+      ) as ResponseJwtDto;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -409,7 +482,7 @@ class AuthControllerApi {
       );
     }
 
-    return Response<ResponseJwt>(
+    return Response<ResponseJwtDto>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -433,9 +506,9 @@ class AuthControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ResponseTokenStatus] as data
+  /// Returns a [Future] containing a [Response] with a [ResponseTokenStatusDto] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ResponseTokenStatus>> validateToken({ 
+  Future<Response<ResponseTokenStatusDto>> validateToken({ 
     required String token,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -470,14 +543,14 @@ class AuthControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ResponseTokenStatus? _responseData;
+    ResponseTokenStatusDto? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(ResponseTokenStatus),
-      ) as ResponseTokenStatus;
+        specifiedType: const FullType(ResponseTokenStatusDto),
+      ) as ResponseTokenStatusDto;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -489,80 +562,7 @@ class AuthControllerApi {
       );
     }
 
-    return Response<ResponseTokenStatus>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
-  }
-
-  /// Логин через VK API
-  /// Возвращает URL для логина через VK API
-  ///
-  /// Parameters:
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [ResponseUrl] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<ResponseUrl>> vkLogin({ 
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final _path = r'/api/auth/v1/provider/vk/public/login';
-    final _options = Options(
-      method: r'GET',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
-      validateStatus: validateStatus,
-    );
-
-    final _response = await _dio.request<Object>(
-      _path,
-      options: _options,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    ResponseUrl? _responseData;
-
-    try {
-      final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : _serializers.deserialize(
-        rawResponse,
-        specifiedType: const FullType(ResponseUrl),
-      ) as ResponseUrl;
-
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<ResponseUrl>(
+    return Response<ResponseTokenStatusDto>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

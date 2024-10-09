@@ -1,4 +1,6 @@
 import 'package:belgorod_shelter/src/core/models/result.dart';
+import 'package:belgorod_shelter/src/main/data/extensions/poi_dto_extensions.dart';
+import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shelters_api/shelters_api.dart';
 
@@ -8,11 +10,11 @@ class SheltersRepository {
 
   final PoiControllerApi sheltersApi;
 
-  Future<Result<String>> getShelters() async {
+  Future<Result<List<Shelter>>> getShelters() async {
     try {
       final res = await sheltersApi.getAllPoi();
-      // ignore: unused_local_variable
-      final data = res.data!;
+
+      final data = res.data!.map((s) => s.toShelter()).toList();
 
       return SuccessResult(data);
     } catch (e, s) {

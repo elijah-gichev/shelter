@@ -6,7 +6,7 @@ host="https://dsci.ru/v3/api-docs"
 
 echo "Generating Auth API for -> $host"
 
-#curl -L $host > ./auth.json
+curl -L $host > ./auth.json
 
 folder="packages/auth_api"
 fullDir="${PWD}/${folder}"

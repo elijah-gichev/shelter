@@ -9,10 +9,13 @@ import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
+import 'package:shelters_api/src/model/exception.dart';
 import 'package:shelters_api/src/model/geo_point.dart';
+import 'package:shelters_api/src/model/poi_dto.dart';
 import 'package:shelters_api/src/model/poi_request_dto.dart';
 import 'package:shelters_api/src/model/poi_type_dto.dart';
 import 'package:shelters_api/src/model/poi_types_geo_point_dto.dart';
+import 'package:shelters_api/src/model/supplier_dto.dart';
 
 class PoiControllerApi {
 
@@ -33,9 +36,9 @@ class PoiControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Returns a [Future] containing a [Response] with a [BuiltList<PoiDto>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<String>> getAllPoi({ 
+  Future<Response<BuiltList<PoiDto>>> getAllPoi({ 
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -64,11 +67,14 @@ class PoiControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    String? _responseData;
+    BuiltList<PoiDto>? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : rawResponse as String;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BuiltList, [FullType(PoiDto)]),
+      ) as BuiltList<PoiDto>;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -80,7 +86,7 @@ class PoiControllerApi {
       );
     }
 
-    return Response<String>(
+    return Response<BuiltList<PoiDto>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -105,9 +111,9 @@ class PoiControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Returns a [Future] containing a [Response] with a [BuiltList<PoiDto>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<String>> getAllPoiAfterDate({ 
+  Future<Response<BuiltList<PoiDto>>> getAllPoiAfterDate({ 
     required PoiRequestDto poiRequestDto,
     String? contentType,
     CancelToken? cancelToken,
@@ -159,11 +165,14 @@ class PoiControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    String? _responseData;
+    BuiltList<PoiDto>? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : rawResponse as String;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BuiltList, [FullType(PoiDto)]),
+      ) as BuiltList<PoiDto>;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -175,7 +184,7 @@ class PoiControllerApi {
       );
     }
 
-    return Response<String>(
+    return Response<BuiltList<PoiDto>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -200,9 +209,9 @@ class PoiControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Returns a [Future] containing a [Response] with a [BuiltList<PoiDto>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<String>> getAllPoiByType({ 
+  Future<Response<BuiltList<PoiDto>>> getAllPoiByType({ 
     required BuiltList<PoiTypeDto> poiTypeDto,
     String? contentType,
     CancelToken? cancelToken,
@@ -254,11 +263,14 @@ class PoiControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    String? _responseData;
+    BuiltList<PoiDto>? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : rawResponse as String;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BuiltList, [FullType(PoiDto)]),
+      ) as BuiltList<PoiDto>;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -270,7 +282,7 @@ class PoiControllerApi {
       );
     }
 
-    return Response<String>(
+    return Response<BuiltList<PoiDto>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -295,9 +307,9 @@ class PoiControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Returns a [Future] containing a [Response] with a [BuiltList<PoiDto>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<String>> getAllPoiByTypesNearby({ 
+  Future<Response<BuiltList<PoiDto>>> getAllPoiByTypesNearby({ 
     required PoiTypesGeoPointDto poiTypesGeoPointDto,
     String? contentType,
     CancelToken? cancelToken,
@@ -349,11 +361,14 @@ class PoiControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    String? _responseData;
+    BuiltList<PoiDto>? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : rawResponse as String;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BuiltList, [FullType(PoiDto)]),
+      ) as BuiltList<PoiDto>;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -365,7 +380,7 @@ class PoiControllerApi {
       );
     }
 
-    return Response<String>(
+    return Response<BuiltList<PoiDto>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -388,9 +403,9 @@ class PoiControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Returns a [Future] containing a [Response] with a [BuiltList<PoiTypeDto>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<String>> getAllPoiTypes({ 
+  Future<Response<BuiltList<PoiTypeDto>>> getAllPoiTypes({ 
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -419,11 +434,14 @@ class PoiControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    String? _responseData;
+    BuiltList<PoiTypeDto>? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : rawResponse as String;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BuiltList, [FullType(PoiTypeDto)]),
+      ) as BuiltList<PoiTypeDto>;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -435,7 +453,7 @@ class PoiControllerApi {
       );
     }
 
-    return Response<String>(
+    return Response<BuiltList<PoiTypeDto>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -458,9 +476,9 @@ class PoiControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Returns a [Future] containing a [Response] with a [BuiltList<PoiTypeDto>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<String>> getAllSuppliers({ 
+  Future<Response<BuiltList<PoiTypeDto>>> getAllSuppliers({ 
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -489,11 +507,14 @@ class PoiControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    String? _responseData;
+    BuiltList<PoiTypeDto>? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : rawResponse as String;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BuiltList, [FullType(PoiTypeDto)]),
+      ) as BuiltList<PoiTypeDto>;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -505,7 +526,7 @@ class PoiControllerApi {
       );
     }
 
-    return Response<String>(
+    return Response<BuiltList<PoiTypeDto>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -530,9 +551,9 @@ class PoiControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Returns a [Future] containing a [Response] with a [BuiltList<PoiDto>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<String>> getPoisNearBy({ 
+  Future<Response<BuiltList<PoiDto>>> getPoisNearBy({ 
     required GeoPoint geoPoint,
     String? contentType,
     CancelToken? cancelToken,
@@ -584,11 +605,14 @@ class PoiControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    String? _responseData;
+    BuiltList<PoiDto>? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : rawResponse as String;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BuiltList, [FullType(PoiDto)]),
+      ) as BuiltList<PoiDto>;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -600,7 +624,7 @@ class PoiControllerApi {
       );
     }
 
-    return Response<String>(
+    return Response<BuiltList<PoiDto>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

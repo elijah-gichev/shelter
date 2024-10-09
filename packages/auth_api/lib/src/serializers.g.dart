@@ -7,10 +7,10 @@ part of 'serializers.dart';
 // **************************************************************************
 
 Serializers _$serializers = (new Serializers().toBuilder()
-      ..add(ResponseError.serializer)
-      ..add(ResponseJwt.serializer)
-      ..add(ResponseTokenStatus.serializer)
-      ..add(ResponseUrl.serializer))
+      ..add(ResponseErrorDto.serializer)
+      ..add(ResponseJwtDto.serializer)
+      ..add(ResponseTokenStatusDto.serializer)
+      ..add(ResponseUrlDto.serializer))
     .build();
 
 // ignore_for_file: deprecated_member_use_from_same_package,type=lint

@@ -74,10 +74,13 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [Exception](doc/Exception.md)
  - [GeoPoint](doc/GeoPoint.md)
+ - [PoiDto](doc/PoiDto.md)
  - [PoiRequestDto](doc/PoiRequestDto.md)
  - [PoiTypeDto](doc/PoiTypeDto.md)
  - [PoiTypesGeoPointDto](doc/PoiTypesGeoPointDto.md)
+ - [SupplierDto](doc/SupplierDto.md)
 
 
 ## Documentation For Authorization

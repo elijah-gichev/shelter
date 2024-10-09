@@ -6,44 +6,44 @@
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
-part 'response_url.g.dart';
+part 'response_error_dto.g.dart';
 
-/// ResponseUrl
+/// ResponseErrorDto
 ///
 /// Properties:
-/// * [url] 
+/// * [error] 
 @BuiltValue()
-abstract class ResponseUrl implements Built<ResponseUrl, ResponseUrlBuilder> {
-  @BuiltValueField(wireName: r'url')
-  String? get url;
+abstract class ResponseErrorDto implements Built<ResponseErrorDto, ResponseErrorDtoBuilder> {
+  @BuiltValueField(wireName: r'error')
+  String? get error;
 
-  ResponseUrl._();
+  ResponseErrorDto._();
 
-  factory ResponseUrl([void updates(ResponseUrlBuilder b)]) = _$ResponseUrl;
+  factory ResponseErrorDto([void updates(ResponseErrorDtoBuilder b)]) = _$ResponseErrorDto;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(ResponseUrlBuilder b) => b;
+  static void _defaults(ResponseErrorDtoBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
-  static Serializer<ResponseUrl> get serializer => _$ResponseUrlSerializer();
+  static Serializer<ResponseErrorDto> get serializer => _$ResponseErrorDtoSerializer();
 }
 
-class _$ResponseUrlSerializer implements PrimitiveSerializer<ResponseUrl> {
+class _$ResponseErrorDtoSerializer implements PrimitiveSerializer<ResponseErrorDto> {
   @override
-  final Iterable<Type> types = const [ResponseUrl, _$ResponseUrl];
+  final Iterable<Type> types = const [ResponseErrorDto, _$ResponseErrorDto];
 
   @override
-  final String wireName = r'ResponseUrl';
+  final String wireName = r'ResponseErrorDto';
 
   Iterable<Object?> _serializeProperties(
     Serializers serializers,
-    ResponseUrl object, {
+    ResponseErrorDto object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    if (object.url != null) {
-      yield r'url';
+    if (object.error != null) {
+      yield r'error';
       yield serializers.serialize(
-        object.url,
+        object.error,
         specifiedType: const FullType(String),
       );
     }
@@ -52,7 +52,7 @@ class _$ResponseUrlSerializer implements PrimitiveSerializer<ResponseUrl> {
   @override
   Object serialize(
     Serializers serializers,
-    ResponseUrl object, {
+    ResponseErrorDto object, {
     FullType specifiedType = FullType.unspecified,
   }) {
     return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
@@ -63,19 +63,19 @@ class _$ResponseUrlSerializer implements PrimitiveSerializer<ResponseUrl> {
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
     required List<Object?> serializedList,
-    required ResponseUrlBuilder result,
+    required ResponseErrorDtoBuilder result,
     required List<Object?> unhandled,
   }) {
     for (var i = 0; i < serializedList.length; i += 2) {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
-        case r'url':
+        case r'error':
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(String),
           ) as String;
-          result.url = valueDes;
+          result.error = valueDes;
           break;
         default:
           unhandled.add(key);
@@ -86,12 +86,12 @@ class _$ResponseUrlSerializer implements PrimitiveSerializer<ResponseUrl> {
   }
 
   @override
-  ResponseUrl deserialize(
+  ResponseErrorDto deserialize(
     Serializers serializers,
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
   }) {
-    final result = ResponseUrlBuilder();
+    final result = ResponseErrorDtoBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
     final unhandled = <Object?>[];
     _deserializeProperties(

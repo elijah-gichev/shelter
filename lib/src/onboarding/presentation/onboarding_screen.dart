@@ -65,6 +65,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
+  void _finishOnboarding() {
+    context.router.navigate(const MainRoute());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -83,6 +87,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     flex: 2,
                     child: SwipeTo(
                       onLeftSwipe: (details) {
+                        if (onboardingState.currentIndex == onboardingState.onboardingSize - 1) {
+                          _finishOnboarding();
+                        }
+
                         onboardingState.nextIndex();
                       },
                       onRightSwipe: (details) {
@@ -114,9 +122,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             _buildPins(currentIndex),
                             SizedBox(height: 30.h),
                             GestureDetector(
-                              onTap: () {
-                                context.router.navigate(const MainRoute());
-                              },
+                              onTap: _finishOnboarding,
                               behavior: HitTestBehavior.translucent,
                               child: Text(
                                 loc.onboardingSkip,

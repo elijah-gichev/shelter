@@ -14,23 +14,33 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:shelters_api/src/date_serializer.dart';
 import 'package:shelters_api/src/model/date.dart';
 
+import 'package:shelters_api/src/model/exception.dart';
 import 'package:shelters_api/src/model/geo_point.dart';
+import 'package:shelters_api/src/model/poi_dto.dart';
 import 'package:shelters_api/src/model/poi_request_dto.dart';
 import 'package:shelters_api/src/model/poi_type_dto.dart';
 import 'package:shelters_api/src/model/poi_types_geo_point_dto.dart';
+import 'package:shelters_api/src/model/supplier_dto.dart';
 
 part 'serializers.g.dart';
 
 @SerializersFor([
+  Exception,
   GeoPoint,
+  PoiDto,
   PoiRequestDto,
   PoiTypeDto,
   PoiTypesGeoPointDto,
+  SupplierDto,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(PoiTypeDto)]),
         () => ListBuilder<PoiTypeDto>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(PoiDto)]),
+        () => ListBuilder<PoiDto>(),
       )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())

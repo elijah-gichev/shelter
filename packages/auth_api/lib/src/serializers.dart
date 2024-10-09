@@ -14,18 +14,18 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:auth_api/src/date_serializer.dart';
 import 'package:auth_api/src/model/date.dart';
 
-import 'package:auth_api/src/model/response_error.dart';
-import 'package:auth_api/src/model/response_jwt.dart';
-import 'package:auth_api/src/model/response_token_status.dart';
-import 'package:auth_api/src/model/response_url.dart';
+import 'package:auth_api/src/model/response_error_dto.dart';
+import 'package:auth_api/src/model/response_jwt_dto.dart';
+import 'package:auth_api/src/model/response_token_status_dto.dart';
+import 'package:auth_api/src/model/response_url_dto.dart';
 
 part 'serializers.g.dart';
 
 @SerializersFor([
-  ResponseError,
-  ResponseJwt,
-  ResponseTokenStatus,
-  ResponseUrl,
+  ResponseErrorDto,
+  ResponseJwtDto,
+  ResponseTokenStatusDto,
+  ResponseUrlDto,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..add(const OneOfSerializer())

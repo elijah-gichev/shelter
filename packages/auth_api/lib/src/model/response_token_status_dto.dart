@@ -6,45 +6,45 @@
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
-part 'response_jwt.g.dart';
+part 'response_token_status_dto.g.dart';
 
-/// ResponseJwt
+/// ResponseTokenStatusDto
 ///
 /// Properties:
-/// * [token] 
+/// * [status] 
 @BuiltValue()
-abstract class ResponseJwt implements Built<ResponseJwt, ResponseJwtBuilder> {
-  @BuiltValueField(wireName: r'token')
-  String? get token;
+abstract class ResponseTokenStatusDto implements Built<ResponseTokenStatusDto, ResponseTokenStatusDtoBuilder> {
+  @BuiltValueField(wireName: r'status')
+  bool? get status;
 
-  ResponseJwt._();
+  ResponseTokenStatusDto._();
 
-  factory ResponseJwt([void updates(ResponseJwtBuilder b)]) = _$ResponseJwt;
+  factory ResponseTokenStatusDto([void updates(ResponseTokenStatusDtoBuilder b)]) = _$ResponseTokenStatusDto;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(ResponseJwtBuilder b) => b;
+  static void _defaults(ResponseTokenStatusDtoBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
-  static Serializer<ResponseJwt> get serializer => _$ResponseJwtSerializer();
+  static Serializer<ResponseTokenStatusDto> get serializer => _$ResponseTokenStatusDtoSerializer();
 }
 
-class _$ResponseJwtSerializer implements PrimitiveSerializer<ResponseJwt> {
+class _$ResponseTokenStatusDtoSerializer implements PrimitiveSerializer<ResponseTokenStatusDto> {
   @override
-  final Iterable<Type> types = const [ResponseJwt, _$ResponseJwt];
+  final Iterable<Type> types = const [ResponseTokenStatusDto, _$ResponseTokenStatusDto];
 
   @override
-  final String wireName = r'ResponseJwt';
+  final String wireName = r'ResponseTokenStatusDto';
 
   Iterable<Object?> _serializeProperties(
     Serializers serializers,
-    ResponseJwt object, {
+    ResponseTokenStatusDto object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    if (object.token != null) {
-      yield r'token';
+    if (object.status != null) {
+      yield r'status';
       yield serializers.serialize(
-        object.token,
-        specifiedType: const FullType(String),
+        object.status,
+        specifiedType: const FullType(bool),
       );
     }
   }
@@ -52,7 +52,7 @@ class _$ResponseJwtSerializer implements PrimitiveSerializer<ResponseJwt> {
   @override
   Object serialize(
     Serializers serializers,
-    ResponseJwt object, {
+    ResponseTokenStatusDto object, {
     FullType specifiedType = FullType.unspecified,
   }) {
     return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
@@ -63,19 +63,19 @@ class _$ResponseJwtSerializer implements PrimitiveSerializer<ResponseJwt> {
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
     required List<Object?> serializedList,
-    required ResponseJwtBuilder result,
+    required ResponseTokenStatusDtoBuilder result,
     required List<Object?> unhandled,
   }) {
     for (var i = 0; i < serializedList.length; i += 2) {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
-        case r'token':
+        case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
-          result.token = valueDes;
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.status = valueDes;
           break;
         default:
           unhandled.add(key);
@@ -86,12 +86,12 @@ class _$ResponseJwtSerializer implements PrimitiveSerializer<ResponseJwt> {
   }
 
   @override
-  ResponseJwt deserialize(
+  ResponseTokenStatusDto deserialize(
     Serializers serializers,
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
   }) {
-    final result = ResponseJwtBuilder();
+    final result = ResponseTokenStatusDtoBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
     final unhandled = <Object?>[];
     _deserializeProperties(
