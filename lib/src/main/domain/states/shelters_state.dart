@@ -4,8 +4,10 @@ import 'dart:ui';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/models/execute_status.dart';
 import 'package:belgorod_shelter/src/core/models/result.dart';
+import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter_type.dart';
+import 'package:belgorod_shelter/src/main/domain/repositories/geo_repository.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/shelters_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
@@ -19,25 +21,51 @@ part 'shelters_state.g.dart';
 class SheltersState = _SheltersStateBase with _$SheltersState;
 
 abstract class _SheltersStateBase with Store {
-  _SheltersStateBase(this.sheltersRepository);
+  _SheltersStateBase(
+    this.sheltersRepository,
+    this.geoRepository,
+  );
 
   final SheltersRepository sheltersRepository;
 
-  // ignore: prefer_final_fields
-  //ObservableList<Shelter> _shelters = ObservableList();
+  final GeoRepository geoRepository;
 
   @observable
   // ignore: prefer_final_fields
-  ObservableList<MapObject<dynamic>> _mapObjects = ObservableList();
+  ObservableList<Shelter> _shelters = ObservableList();
+
+  @observable
+  ObservableList<MapObject<dynamic>> _visibleMapObjects = ObservableList();
 
   @observable
   ExecuteStatus _loadStatus = ExecuteStatus.undefined;
 
+  @observable
+  ExecuteStatus _visibleLoadStatus = ExecuteStatus.undefined;
+
   @computed
-  List<MapObject<dynamic>> get mapObjects => _mapObjects;
+  List<Shelter> get shelters => _shelters;
+
+  @computed
+  List<MapObject<dynamic>> get visibleMapObjects => _visibleMapObjects;
 
   @computed
   ExecuteStatus get loadStatus => _loadStatus;
+
+  @computed
+  ExecuteStatus get visibleLoadStatus => _visibleLoadStatus;
+
+  @computed
+  Point get cameraPoint {
+    final userPoint = geoRepository.currentPoint;
+
+    if (userPoint != null) {
+      final isBeyondBelgorod = Utils.isBeyondBelgorodRadius(point: userPoint);
+      return isBeyondBelgorod ? Utils.belgorodCenter : userPoint;
+    } else {
+      return Utils.belgorodCenter;
+    }
+  }
 
   final MapObjectId largeMapObjectId = const MapObjectId('large_clusterized_placemark_collection');
 
@@ -49,27 +77,7 @@ abstract class _SheltersStateBase with Store {
 
     switch (result) {
       case SuccessResult(:final value):
-        final cluster = ClusterizedPlacemarkCollection(
-          mapId: largeMapObjectId,
-          minZoom: 15,
-          radius: 30,
-          placemarks: value.map(_shelterToMapObject).toList(),
-          onClusterAdded: (self, cluster) async {
-            return cluster.copyWith(
-              appearance: cluster.appearance.copyWith(
-                opacity: 0.75,
-                icon: PlacemarkIcon.single(
-                  PlacemarkIconStyle(
-                    image: BitmapDescriptor.fromBytes(await _buildClusterAppearance(cluster)),
-                    scale: 1,
-                  ),
-                ),
-              ),
-            );
-          },
-        );
-
-        _mapObjects.add(cluster);
+        _shelters.addAll(value);
 
         _loadStatus = ExecuteStatus.success;
         return;
@@ -77,6 +85,70 @@ abstract class _SheltersStateBase with Store {
         _loadStatus = ExecuteStatus.failed;
         return;
     }
+  }
+
+  @action
+  Future<void> loadVisibleShelters({
+    required Point topLeft,
+    required Point bottomRight,
+  }) async {
+    if (_visibleLoadStatus.isLoading) {
+      return;
+    }
+
+    _visibleLoadStatus = ExecuteStatus.loading;
+
+    final placemarks = shelters
+        .where(
+          (s) => _isPointInRegion(
+            point: Point(latitude: s.latitude, longitude: s.longitude),
+            topLeft: topLeft,
+            bottomRight: bottomRight,
+          ),
+        )
+        .map(_shelterToMapObject);
+
+    final cluster = ClusterizedPlacemarkCollection(
+      mapId: largeMapObjectId,
+      minZoom: 15,
+      radius: 60,
+      placemarks: placemarks.toList(),
+      onClusterAdded: (self, cluster) async {
+        return cluster.copyWith(
+          appearance: cluster.appearance.copyWith(
+            opacity: 0.75,
+            icon: PlacemarkIcon.single(
+              PlacemarkIconStyle(
+                image: BitmapDescriptor.fromBytes(await _buildClusterAppearance(cluster)),
+                scale: 0.7,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+
+    _visibleMapObjects
+      ..clear()
+      ..add(cluster);
+
+    await Future.delayed(const Duration(milliseconds: 300));
+
+    _visibleLoadStatus = ExecuteStatus.success;
+  }
+
+  bool _isPointInRegion({
+    required Point point,
+    required Point topLeft,
+    required Point bottomRight,
+  }) {
+    final inLat = (point.latitude < topLeft.latitude && point.latitude > bottomRight.latitude) || (point.latitude > topLeft.latitude && point.latitude < bottomRight.latitude);
+    final inLng = (point.longitude < topLeft.longitude && point.longitude > bottomRight.longitude) || (point.longitude > topLeft.longitude && point.longitude < bottomRight.longitude);
+    if (inLat && inLng) {
+      return true;
+    }
+
+    return false;
   }
 
   Future<Uint8List> _buildClusterAppearance(Cluster cluster) async {
@@ -133,7 +205,7 @@ abstract class _SheltersStateBase with Store {
           image: BitmapDescriptor.fromAssetImage(
             icon.path,
           ),
-          scale: 3,
+          scale: 1.5,
         ),
       ),
       opacity: 1,

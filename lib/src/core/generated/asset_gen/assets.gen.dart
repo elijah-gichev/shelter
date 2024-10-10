@@ -50,10 +50,6 @@ class $AssetsPngGen {
   AssetGenImage get onboarding4Img =>
       const AssetGenImage('assets/png/onboarding4_img.png');
 
-  /// File path: assets/png/shelter_icon.png
-  AssetGenImage get shelterIcon =>
-      const AssetGenImage('assets/png/shelter_icon.png');
-
   /// File path: assets/png/vk_icon.png
   AssetGenImage get vkIcon => const AssetGenImage('assets/png/vk_icon.png');
 
@@ -70,7 +66,6 @@ class $AssetsPngGen {
         onboarding2Img,
         onboarding3Img,
         onboarding4Img,
-        shelterIcon,
         vkIcon,
         yandexIcon
       ];
