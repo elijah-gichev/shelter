@@ -32,10 +32,15 @@ abstract class _SheltersStateBase with Store {
 
   @observable
   // ignore: prefer_final_fields
-  ObservableList<Shelter> _shelters = ObservableList();
+  ObservableList<PlacemarkMapObject> _shelterPlacemarks = ObservableList();
 
   @observable
-  ObservableList<MapObject<dynamic>> _visibleMapObjects = ObservableList();
+  // ignore: prefer_final_fields
+  ObservableSet<PlacemarkMapObject> _visibleShelterPlacemarks = ObservableSet();
+
+  @observable
+  // ignore: prefer_final_fields
+  ClusterizedPlacemarkCollection? _cluster;
 
   @observable
   ExecuteStatus _loadStatus = ExecuteStatus.undefined;
@@ -44,10 +49,7 @@ abstract class _SheltersStateBase with Store {
   ExecuteStatus _visibleLoadStatus = ExecuteStatus.undefined;
 
   @computed
-  List<Shelter> get shelters => _shelters;
-
-  @computed
-  List<MapObject<dynamic>> get visibleMapObjects => _visibleMapObjects;
+  List<MapObject<dynamic>> get placemarks => _cluster != null ? [_cluster!] : [];
 
   @computed
   ExecuteStatus get loadStatus => _loadStatus;
@@ -67,7 +69,23 @@ abstract class _SheltersStateBase with Store {
     }
   }
 
-  final MapObjectId largeMapObjectId = const MapObjectId('large_clusterized_placemark_collection');
+  final _maxObjects = 2000;
+
+  final _maxObjectsBeforeDisplayInfinity = 1500;
+
+  final _largeMapObjectId = const MapObjectId('large_clusterized_placemark_collection');
+
+  final _moduleIcon = BitmapDescriptor.fromAssetImage(
+    AppAssets.png.modularShelterIcon.path,
+  );
+
+  final _autoIcon = BitmapDescriptor.fromAssetImage(
+    AppAssets.png.entranceShelterIcon.path,
+  );
+
+  final _vaultIcon = BitmapDescriptor.fromAssetImage(
+    AppAssets.png.basementShelterIcon.path,
+  );
 
   @action
   Future<void> loadShelters() async {
@@ -77,7 +95,7 @@ abstract class _SheltersStateBase with Store {
 
     switch (result) {
       case SuccessResult(:final value):
-        _shelters.addAll(value);
+        _shelterPlacemarks.addAll(value.map(_shelterToMapObject));
 
         _loadStatus = ExecuteStatus.success;
         return;
@@ -98,21 +116,29 @@ abstract class _SheltersStateBase with Store {
 
     _visibleLoadStatus = ExecuteStatus.loading;
 
-    final placemarks = shelters
-        .where(
+    _visibleShelterPlacemarks
+      ..removeWhere(
+        (s) => !_isPointInRegion(
+          point: Point(latitude: s.point.latitude, longitude: s.point.longitude),
+          topLeft: topLeft,
+          bottomRight: bottomRight,
+        ),
+      )
+      ..addAll(
+        _shelterPlacemarks.where(
           (s) => _isPointInRegion(
-            point: Point(latitude: s.latitude, longitude: s.longitude),
+            point: Point(latitude: s.point.latitude, longitude: s.point.longitude),
             topLeft: topLeft,
             bottomRight: bottomRight,
           ),
-        )
-        .map(_shelterToMapObject);
+        ),
+      );
 
-    final cluster = ClusterizedPlacemarkCollection(
-      mapId: largeMapObjectId,
+    _cluster = ClusterizedPlacemarkCollection(
+      mapId: _largeMapObjectId,
       minZoom: 15,
-      radius: 60,
-      placemarks: placemarks.toList(),
+      radius: 40,
+      placemarks: _visibleShelterPlacemarks.take(_maxObjects).toList(),
       onClusterAdded: (self, cluster) async {
         return cluster.copyWith(
           appearance: cluster.appearance.copyWith(
@@ -127,10 +153,6 @@ abstract class _SheltersStateBase with Store {
         );
       },
     );
-
-    _visibleMapObjects
-      ..clear()
-      ..add(cluster);
 
     await Future.delayed(const Duration(milliseconds: 300));
 
@@ -166,7 +188,7 @@ abstract class _SheltersStateBase with Store {
 
     final textPainter = TextPainter(
       text: TextSpan(
-        text: cluster.size.toString(),
+        text: cluster.size > _maxObjectsBeforeDisplayInfinity ? '∞' : cluster.size.toString(),
         style: const TextStyle(color: Colors.black, fontSize: 50),
       ),
       textDirection: TextDirection.ltr,
@@ -188,10 +210,10 @@ abstract class _SheltersStateBase with Store {
   }
 
   PlacemarkMapObject _shelterToMapObject(Shelter shelter) {
-    final icon = switch (shelter.type) {
-      ShelterType.module => AppAssets.png.modularShelterIcon,
-      ShelterType.auto => AppAssets.png.entranceShelterIcon,
-      ShelterType.vault => AppAssets.png.basementShelterIcon,
+    final image = switch (shelter.type) {
+      ShelterType.module => _moduleIcon,
+      ShelterType.auto => _autoIcon,
+      ShelterType.vault => _vaultIcon,
     };
 
     return PlacemarkMapObject(
@@ -202,10 +224,8 @@ abstract class _SheltersStateBase with Store {
       ),
       icon: PlacemarkIcon.single(
         PlacemarkIconStyle(
-          image: BitmapDescriptor.fromAssetImage(
-            icon.path,
-          ),
-          scale: 1.5,
+          image: image,
+          scale: 2,
         ),
       ),
       opacity: 1,

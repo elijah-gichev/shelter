@@ -9,21 +9,13 @@ part of 'shelters_state.dart';
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
 mixin _$SheltersState on _SheltersStateBase, Store {
-  Computed<List<Shelter>>? _$sheltersComputed;
+  Computed<List<MapObject<dynamic>>>? _$placemarksComputed;
 
   @override
-  List<Shelter> get shelters =>
-      (_$sheltersComputed ??= Computed<List<Shelter>>(() => super.shelters,
-              name: '_SheltersStateBase.shelters'))
-          .value;
-  Computed<List<MapObject<dynamic>>>? _$visibleMapObjectsComputed;
-
-  @override
-  List<MapObject<dynamic>> get visibleMapObjects =>
-      (_$visibleMapObjectsComputed ??= Computed<List<MapObject<dynamic>>>(
-              () => super.visibleMapObjects,
-              name: '_SheltersStateBase.visibleMapObjects'))
-          .value;
+  List<MapObject<dynamic>> get placemarks => (_$placemarksComputed ??=
+          Computed<List<MapObject<dynamic>>>(() => super.placemarks,
+              name: '_SheltersStateBase.placemarks'))
+      .value;
   Computed<ExecuteStatus>? _$loadStatusComputed;
 
   @override
@@ -46,35 +38,52 @@ mixin _$SheltersState on _SheltersStateBase, Store {
               name: '_SheltersStateBase.cameraPoint'))
           .value;
 
-  late final _$_sheltersAtom =
-      Atom(name: '_SheltersStateBase._shelters', context: context);
+  late final _$_shelterPlacemarksAtom =
+      Atom(name: '_SheltersStateBase._shelterPlacemarks', context: context);
 
   @override
-  ObservableList<Shelter> get _shelters {
-    _$_sheltersAtom.reportRead();
-    return super._shelters;
+  ObservableList<PlacemarkMapObject> get _shelterPlacemarks {
+    _$_shelterPlacemarksAtom.reportRead();
+    return super._shelterPlacemarks;
   }
 
   @override
-  set _shelters(ObservableList<Shelter> value) {
-    _$_sheltersAtom.reportWrite(value, super._shelters, () {
-      super._shelters = value;
+  set _shelterPlacemarks(ObservableList<PlacemarkMapObject> value) {
+    _$_shelterPlacemarksAtom.reportWrite(value, super._shelterPlacemarks, () {
+      super._shelterPlacemarks = value;
     });
   }
 
-  late final _$_visibleMapObjectsAtom =
-      Atom(name: '_SheltersStateBase._visibleMapObjects', context: context);
+  late final _$_visibleShelterPlacemarksAtom = Atom(
+      name: '_SheltersStateBase._visibleShelterPlacemarks', context: context);
 
   @override
-  ObservableList<MapObject<dynamic>> get _visibleMapObjects {
-    _$_visibleMapObjectsAtom.reportRead();
-    return super._visibleMapObjects;
+  ObservableSet<PlacemarkMapObject> get _visibleShelterPlacemarks {
+    _$_visibleShelterPlacemarksAtom.reportRead();
+    return super._visibleShelterPlacemarks;
   }
 
   @override
-  set _visibleMapObjects(ObservableList<MapObject<dynamic>> value) {
-    _$_visibleMapObjectsAtom.reportWrite(value, super._visibleMapObjects, () {
-      super._visibleMapObjects = value;
+  set _visibleShelterPlacemarks(ObservableSet<PlacemarkMapObject> value) {
+    _$_visibleShelterPlacemarksAtom
+        .reportWrite(value, super._visibleShelterPlacemarks, () {
+      super._visibleShelterPlacemarks = value;
+    });
+  }
+
+  late final _$_clusterAtom =
+      Atom(name: '_SheltersStateBase._cluster', context: context);
+
+  @override
+  ClusterizedPlacemarkCollection? get _cluster {
+    _$_clusterAtom.reportRead();
+    return super._cluster;
+  }
+
+  @override
+  set _cluster(ClusterizedPlacemarkCollection? value) {
+    _$_clusterAtom.reportWrite(value, super._cluster, () {
+      super._cluster = value;
     });
   }
 
@@ -131,8 +140,7 @@ mixin _$SheltersState on _SheltersStateBase, Store {
   @override
   String toString() {
     return '''
-shelters: ${shelters},
-visibleMapObjects: ${visibleMapObjects},
+placemarks: ${placemarks},
 loadStatus: ${loadStatus},
 visibleLoadStatus: ${visibleLoadStatus},
 cameraPoint: ${cameraPoint}
