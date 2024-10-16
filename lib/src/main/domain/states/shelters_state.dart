@@ -73,6 +73,8 @@ abstract class _SheltersStateBase with Store {
 
   final _maxObjectsBeforeDisplayInfinity = 1500;
 
+  final _clusterizationZoomLevel = 13;
+
   final _largeMapObjectId = const MapObjectId('large_clusterized_placemark_collection');
 
   final _moduleIcon = BitmapDescriptor.fromAssetImage(
@@ -136,7 +138,7 @@ abstract class _SheltersStateBase with Store {
 
     _cluster = ClusterizedPlacemarkCollection(
       mapId: _largeMapObjectId,
-      minZoom: 15,
+      minZoom: _clusterizationZoomLevel,
       radius: 40,
       placemarks: _visibleShelterPlacemarks.take(_maxObjects).toList(),
       onClusterAdded: (self, cluster) async {
@@ -225,7 +227,7 @@ abstract class _SheltersStateBase with Store {
       icon: PlacemarkIcon.single(
         PlacemarkIconStyle(
           image: image,
-          scale: 2,
+          scale: 1.5,
         ),
       ),
       opacity: 1,

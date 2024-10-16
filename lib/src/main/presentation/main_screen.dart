@@ -49,12 +49,14 @@ class _MainScreenState extends State<MainScreen> {
                 );
               },
               onCameraPositionChanged: (cameraPosition, reason, finished) async {
-                final region = await controller.getFocusRegion();
+                if (finished) {
+                  final region = await controller.getFocusRegion();
 
-                await sheltersState.loadVisibleShelters(
-                  topLeft: region.topLeft,
-                  bottomRight: region.bottomRight,
-                );
+                  await sheltersState.loadVisibleShelters(
+                    topLeft: region.topLeft,
+                    bottomRight: region.bottomRight,
+                  );
+                }
               },
               mapObjects: sheltersState.placemarks,
             );

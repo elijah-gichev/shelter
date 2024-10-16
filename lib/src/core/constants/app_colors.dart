@@ -14,4 +14,6 @@ abstract class AppColors {
   static const whiteColor = Color(0xffFFFFFF);
 
   static const inactiveColor = Color(0xffB1BDCB);
+
+  static const redColor = Color(0xffFC3F1D);
 }

@@ -53,9 +53,15 @@ class _LoginScreenState extends State<LoginScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SocialButton(
-            icon: AppAssets.png.yandexIcon.image(
+            icon: Container(
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.redColor,
+                borderRadius: BorderRadius.circular(12),
+              ),
               width: 20,
               height: 20,
+              child: AppAssets.svg.yandexIcon.svg(),
             ),
             title: loc.loginYandex,
             onTap: () {
@@ -64,9 +70,15 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           const SizedBox(height: 10),
           SocialButton(
-            icon: AppAssets.png.vkIcon.image(
+            icon: Container(
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.lightBlueColor,
+                borderRadius: BorderRadius.circular(6),
+              ),
               width: 20,
               height: 20,
+              child: AppAssets.svg.vkIcon.svg(),
             ),
             title: loc.loginVk,
             onTap: () {

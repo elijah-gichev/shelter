@@ -39,7 +39,7 @@ class GeoRepository {
   Future<Point?> _fetchCurrentLocation(bool isUserLocationPermissionsAllowed) async {
     Point? point;
     if (isUserLocationPermissionsAllowed) {
-      final position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.low, timeLimit: const Duration(seconds: 2));
+      final position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.low, timeLimit: const Duration(seconds: 5));
       point = Point(latitude: position.latitude, longitude: position.longitude);
     }
 
