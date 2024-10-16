@@ -7,7 +7,6 @@ class Shelter {
     required this.longitude,
     required this.description,
     required this.address,
-    required this.isActive,
     required this.type,
   });
 
@@ -21,8 +20,6 @@ class Shelter {
 
   final String address;
 
-  final bool isActive;
-
   final ShelterType type;
 
   @override
@@ -30,18 +27,12 @@ class Shelter {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is Shelter &&
-        other.id == id &&
-        other.latitude == latitude &&
-        other.longitude == longitude &&
-        other.description == description &&
-        other.address == address &&
-        other.isActive == isActive;
+    return other is Shelter && other.id == id && other.latitude == latitude && other.longitude == longitude && other.description == description && other.address == address;
   }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
   int get hashCode {
-    return id.hashCode ^ latitude.hashCode ^ longitude.hashCode ^ description.hashCode ^ address.hashCode ^ isActive.hashCode;
+    return id.hashCode ^ latitude.hashCode ^ longitude.hashCode ^ description.hashCode ^ address.hashCode;
   }
 }

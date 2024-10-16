@@ -10,7 +10,6 @@ extension PoiDtoExtensions on PoiDto {
       description: description!,
       latitude: lat!.toDouble(),
       longitude: lon!.toDouble(),
-      isActive: active!,
       type: poiType!.toType(),
     );
   }

@@ -5,10 +5,12 @@ import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/models/execute_status.dart';
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
+import 'package:belgorod_shelter/src/main/data/storage/shelters_storage.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter_type.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/geo_repository.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/shelters_repository.dart';
+import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mobx/mobx.dart';
@@ -24,11 +26,17 @@ abstract class _SheltersStateBase with Store {
   _SheltersStateBase(
     this.sheltersRepository,
     this.geoRepository,
+    this.sheltersStorage,
+    this.settingsState,
   );
 
   final SheltersRepository sheltersRepository;
 
   final GeoRepository geoRepository;
+
+  final SheltersStorage sheltersStorage;
+
+  final SettingsState settingsState;
 
   @observable
   // ignore: prefer_final_fields
@@ -93,17 +101,37 @@ abstract class _SheltersStateBase with Store {
   Future<void> loadShelters() async {
     _loadStatus = ExecuteStatus.loading;
 
-    final result = await sheltersRepository.getShelters();
+    final loadFromMemory = settingsState.isOfflineMode;
 
-    switch (result) {
-      case SuccessResult(:final value):
-        _shelterPlacemarks.addAll(value.map(_shelterToMapObject));
+    if (loadFromMemory) {
+      final exists = await sheltersStorage.exists;
+
+      if (!exists) {
+        _loadStatus = ExecuteStatus.failed;
+        return;
+      } else {
+        final savedShelters = await sheltersStorage.getSavedShelters();
+
+        _shelterPlacemarks.addAll(savedShelters.map(_shelterToMapObject));
 
         _loadStatus = ExecuteStatus.success;
         return;
-      case FailedResult():
-        _loadStatus = ExecuteStatus.failed;
-        return;
+      }
+    } else {
+      final result = await sheltersRepository.getShelters();
+
+      switch (result) {
+        case SuccessResult(:final value):
+          await sheltersStorage.saveShelters(value);
+
+          _shelterPlacemarks.addAll(value.map(_shelterToMapObject));
+
+          _loadStatus = ExecuteStatus.success;
+          return;
+        case FailedResult():
+          _loadStatus = ExecuteStatus.failed;
+          return;
+      }
     }
   }
 

@@ -1,0 +1,53 @@
+import 'package:belgorod_shelter/src/main/data/database/database.dart';
+import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
+import 'package:injectable/injectable.dart';
+
+@singleton
+class SheltersStorage {
+  SheltersStorage(this.appDatabase);
+
+  final AppDatabase appDatabase;
+
+  Future<bool> get exists => appDatabase.managers.sheltersTable.exists();
+
+  Future<void> saveShelters(Iterable<Shelter> shelters) async {
+    await clear();
+    await appDatabase.batch((batch) {
+      batch.insertAll(
+        appDatabase.sheltersTable,
+        shelters.map(_shelterToCompanion),
+      );
+    });
+  }
+
+  Future<Iterable<Shelter>> getSavedShelters() async {
+    final allItems = await appDatabase.select(appDatabase.sheltersTable).get();
+    return allItems.map(_sheltersTableDataToShelter);
+  }
+
+  Future<void> clear() {
+    return appDatabase.delete(appDatabase.sheltersTable).go();
+  }
+
+  Shelter _sheltersTableDataToShelter(SheltersTableData sheltersTableData) {
+    return Shelter(
+      id: sheltersTableData.id,
+      address: sheltersTableData.address,
+      description: sheltersTableData.description,
+      latitude: sheltersTableData.latitude,
+      longitude: sheltersTableData.longitude,
+      type: sheltersTableData.type,
+    );
+  }
+
+  SheltersTableCompanion _shelterToCompanion(Shelter shelter) {
+    return SheltersTableCompanion.insert(
+      id: shelter.id,
+      latitude: shelter.latitude,
+      longitude: shelter.longitude,
+      type: shelter.type,
+      address: shelter.address,
+      description: shelter.description,
+    );
+  }
+}
