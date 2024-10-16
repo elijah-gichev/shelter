@@ -29,13 +29,35 @@ class $AssetsPngGen {
   AssetGenImage get basementShelterIcon =>
       const AssetGenImage('assets/png/basement_shelter_icon.png');
 
+  /// File path: assets/png/danger_img.png
+  AssetGenImage get dangerImg =>
+      const AssetGenImage('assets/png/danger_img.png');
+
   /// File path: assets/png/entrance_shelter_icon.png
   AssetGenImage get entranceShelterIcon =>
       const AssetGenImage('assets/png/entrance_shelter_icon.png');
 
+  /// File path: assets/png/filter_icon.png
+  AssetGenImage get filterIcon =>
+      const AssetGenImage('assets/png/filter_icon.png');
+
+  /// File path: assets/png/geo_icon.png
+  AssetGenImage get geoIcon => const AssetGenImage('assets/png/geo_icon.png');
+
+  /// File path: assets/png/menu_icon.png
+  AssetGenImage get menuIcon => const AssetGenImage('assets/png/menu_icon.png');
+
+  /// File path: assets/png/minus_icon.png
+  AssetGenImage get minusIcon =>
+      const AssetGenImage('assets/png/minus_icon.png');
+
   /// File path: assets/png/modular_shelter_icon.png
   AssetGenImage get modularShelterIcon =>
       const AssetGenImage('assets/png/modular_shelter_icon.png');
+
+  /// File path: assets/png/no_danger_img.png
+  AssetGenImage get noDangerImg =>
+      const AssetGenImage('assets/png/no_danger_img.png');
 
   /// File path: assets/png/onboarding1_img.png
   AssetGenImage get onboarding1Img =>
@@ -53,6 +75,9 @@ class $AssetsPngGen {
   AssetGenImage get onboarding4Img =>
       const AssetGenImage('assets/png/onboarding4_img.png');
 
+  /// File path: assets/png/plus_icon.png
+  AssetGenImage get plusIcon => const AssetGenImage('assets/png/plus_icon.png');
+
   /// File path: assets/png/vk_icon.png
   AssetGenImage get vkIcon => const AssetGenImage('assets/png/vk_icon.png');
 
@@ -63,12 +88,19 @@ class $AssetsPngGen {
   /// List of all assets
   List<AssetGenImage> get values => [
         basementShelterIcon,
+        dangerImg,
         entranceShelterIcon,
+        filterIcon,
+        geoIcon,
+        menuIcon,
+        minusIcon,
         modularShelterIcon,
+        noDangerImg,
         onboarding1Img,
         onboarding2Img,
         onboarding3Img,
         onboarding4Img,
+        plusIcon,
         vkIcon,
         yandexIcon
       ];
@@ -77,6 +109,10 @@ class $AssetsPngGen {
 class $AssetsSvgGen {
   const $AssetsSvgGen();
 
+  /// File path: assets/svg/notification_icon.svg
+  SvgGenImage get notificationIcon =>
+      const SvgGenImage('assets/svg/notification_icon.svg');
+
   /// File path: assets/svg/vk_icon.svg
   SvgGenImage get vkIcon => const SvgGenImage('assets/svg/vk_icon.svg');
 
@@ -84,7 +120,7 @@ class $AssetsSvgGen {
   SvgGenImage get yandexIcon => const SvgGenImage('assets/svg/yandex_icon.svg');
 
   /// List of all assets
-  List<SvgGenImage> get values => [vkIcon, yandexIcon];
+  List<SvgGenImage> get values => [notificationIcon, vkIcon, yandexIcon];
 }
 
 class AppAssets {

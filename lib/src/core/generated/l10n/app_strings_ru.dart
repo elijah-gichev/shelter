@@ -65,4 +65,10 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get incorrectCode => 'Некорректный код';
+
+  @override
+  String get on => 'Включено';
+
+  @override
+  String get off => 'Отключено';
 }

@@ -212,6 +212,18 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Некорректный код'**
   String get incorrectCode;
+
+  /// No description provided for @on.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включено'**
+  String get on;
+
+  /// No description provided for @off.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отключено'**
+  String get off;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

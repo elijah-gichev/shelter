@@ -18,8 +18,10 @@ import 'package:shelters_api/shelters_api.dart' as _i332;
 import '../../auth/data/storage/token_storage.dart' as _i612;
 import '../../auth/domain/repositories/auth_repository.dart' as _i937;
 import '../../auth/domain/states/auth_state.dart' as _i210;
+import '../../main/data/storage/notifications_storage.dart' as _i868;
 import '../../main/domain/repositories/geo_repository.dart' as _i849;
 import '../../main/domain/repositories/shelters_repository.dart' as _i717;
+import '../../main/domain/states/settings_state.dart' as _i1026;
 import '../../main/domain/states/shelters_state.dart' as _i5;
 import '../../onboarding/data/storage/launch_storage.dart' as _i715;
 import '../../onboarding/domain/states/onboarding_state.dart' as _i108;
@@ -57,6 +59,8 @@ extension GetItInjectableX on _i174.GetIt {
         ));
     gh.singleton<_i612.TokenStorage>(
         () => _i612.TokenStorage(prefs: gh<_i460.SharedPreferences>()));
+    gh.singleton<_i868.NotificationsStorage>(
+        () => _i868.NotificationsStorage(prefs: gh<_i460.SharedPreferences>()));
     gh.singleton<_i108.OnboardingState>(
         () => _i108.OnboardingState(gh<_i715.LaunchStorage>()));
     gh.singleton<_i210.AuthState>(() => _i210.AuthState(
@@ -67,6 +71,8 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i717.SheltersRepository>(),
           gh<_i849.GeoRepository>(),
         ));
+    gh.singleton<_i1026.SettingsState>(() => _i1026.SettingsState(
+        notificationsStorage: gh<_i868.NotificationsStorage>()));
     return this;
   }
 }
