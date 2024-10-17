@@ -13,7 +13,7 @@ class $SheltersTableTable extends SheltersTable
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
       'id', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
+      type: DriftSqlType.int, requiredDuringInsert: false);
   static const VerificationMeta _latitudeMeta =
       const VerificationMeta('latitude');
   @override
@@ -59,8 +59,6 @@ class $SheltersTableTable extends SheltersTable
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    } else if (isInserting) {
-      context.missing(_idMeta);
     }
     if (data.containsKey('latitude')) {
       context.handle(_latitudeMeta,
@@ -93,7 +91,7 @@ class $SheltersTableTable extends SheltersTable
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => const {};
+  Set<GeneratedColumn> get $primaryKey => {id};
   @override
   SheltersTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -253,7 +251,6 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
   final Value<String> description;
   final Value<String> address;
   final Value<ShelterType> type;
-  final Value<int> rowid;
   const SheltersTableCompanion({
     this.id = const Value.absent(),
     this.latitude = const Value.absent(),
@@ -261,18 +258,15 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
     this.description = const Value.absent(),
     this.address = const Value.absent(),
     this.type = const Value.absent(),
-    this.rowid = const Value.absent(),
   });
   SheltersTableCompanion.insert({
-    required int id,
+    this.id = const Value.absent(),
     required double latitude,
     required double longitude,
     required String description,
     required String address,
     required ShelterType type,
-    this.rowid = const Value.absent(),
-  })  : id = Value(id),
-        latitude = Value(latitude),
+  })  : latitude = Value(latitude),
         longitude = Value(longitude),
         description = Value(description),
         address = Value(address),
@@ -284,7 +278,6 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
     Expression<String>? description,
     Expression<String>? address,
     Expression<int>? type,
-    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -293,7 +286,6 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       if (description != null) 'description': description,
       if (address != null) 'address': address,
       if (type != null) 'type': type,
-      if (rowid != null) 'rowid': rowid,
     });
   }
 
@@ -303,8 +295,7 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       Value<double>? longitude,
       Value<String>? description,
       Value<String>? address,
-      Value<ShelterType>? type,
-      Value<int>? rowid}) {
+      Value<ShelterType>? type}) {
     return SheltersTableCompanion(
       id: id ?? this.id,
       latitude: latitude ?? this.latitude,
@@ -312,7 +303,6 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       description: description ?? this.description,
       address: address ?? this.address,
       type: type ?? this.type,
-      rowid: rowid ?? this.rowid,
     );
   }
 
@@ -338,9 +328,6 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       map['type'] =
           Variable<int>($SheltersTableTable.$convertertype.toSql(type.value));
     }
-    if (rowid.present) {
-      map['rowid'] = Variable<int>(rowid.value);
-    }
     return map;
   }
 
@@ -352,8 +339,7 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
           ..write('longitude: $longitude, ')
           ..write('description: $description, ')
           ..write('address: $address, ')
-          ..write('type: $type, ')
-          ..write('rowid: $rowid')
+          ..write('type: $type')
           ..write(')'))
         .toString();
   }
@@ -372,13 +358,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
 typedef $$SheltersTableTableCreateCompanionBuilder = SheltersTableCompanion
     Function({
-  required int id,
+  Value<int> id,
   required double latitude,
   required double longitude,
   required String description,
   required String address,
   required ShelterType type,
-  Value<int> rowid,
 });
 typedef $$SheltersTableTableUpdateCompanionBuilder = SheltersTableCompanion
     Function({
@@ -388,7 +373,6 @@ typedef $$SheltersTableTableUpdateCompanionBuilder = SheltersTableCompanion
   Value<String> description,
   Value<String> address,
   Value<ShelterType> type,
-  Value<int> rowid,
 });
 
 class $$SheltersTableTableFilterComposer
@@ -509,7 +493,6 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             Value<String> description = const Value.absent(),
             Value<String> address = const Value.absent(),
             Value<ShelterType> type = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
           }) =>
               SheltersTableCompanion(
             id: id,
@@ -518,16 +501,14 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             description: description,
             address: address,
             type: type,
-            rowid: rowid,
           ),
           createCompanionCallback: ({
-            required int id,
+            Value<int> id = const Value.absent(),
             required double latitude,
             required double longitude,
             required String description,
             required String address,
             required ShelterType type,
-            Value<int> rowid = const Value.absent(),
           }) =>
               SheltersTableCompanion.insert(
             id: id,
@@ -536,7 +517,6 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             description: description,
             address: address,
             type: type,
-            rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))

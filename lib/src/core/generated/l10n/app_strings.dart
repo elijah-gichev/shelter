@@ -240,8 +240,26 @@ abstract class AppStrings {
   /// No description provided for @basementShelter.
   ///
   /// In ru, this message translates to:
-  /// **'Подвальные помещения'**
+  /// **'Подвалы и переходы'**
   String get basementShelter;
+
+  /// No description provided for @mapLoadingMessage1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновляю данные'**
+  String get mapLoadingMessage1;
+
+  /// No description provided for @mapLoadingMessage2.
+  ///
+  /// In ru, this message translates to:
+  /// **'Наношу укрытия на карту'**
+  String get mapLoadingMessage2;
+
+  /// No description provided for @mapLoadingMessage3.
+  ///
+  /// In ru, this message translates to:
+  /// **'Осталось недолго'**
+  String get mapLoadingMessage3;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

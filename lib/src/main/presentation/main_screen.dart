@@ -3,6 +3,7 @@ import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/filter_bottom_sheet.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/map_button.dart';
+import 'package:belgorod_shelter/src/main/presentation/widgets/map_loader.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/right_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -116,7 +117,7 @@ class _MainScreenState extends State<MainScreen> {
           }
 
           return const Center(
-            child: CircularProgressIndicator(),
+            child: MapLoader(),
           );
         },
       ),

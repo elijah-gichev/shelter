@@ -59,9 +59,7 @@ class _RightMenuState extends State<RightMenu> {
                     scale: 0.8,
                     child: CupertinoSwitch(
                       value: isOffline,
-                      onChanged: (value) async {
-                        await settingsState.setIsOfflineMode(isOfflineMode: value);
-                      },
+                      onChanged: null,
                       activeColor: Colors.white,
                       trackColor: Colors.white,
                       thumbColor: AppColors.greenColor,

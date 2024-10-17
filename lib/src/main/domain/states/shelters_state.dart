@@ -5,12 +5,13 @@ import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/models/execute_status.dart';
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
+import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
+import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:belgorod_shelter/src/main/data/storage/shelters_storage.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter_type.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/geo_repository.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/shelters_repository.dart';
-import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mobx/mobx.dart';
@@ -27,7 +28,8 @@ abstract class _SheltersStateBase with Store {
     this.sheltersRepository,
     this.geoRepository,
     this.sheltersStorage,
-    this.settingsState,
+    this.settingsStorage,
+    this.connectionService,
   );
 
   final SheltersRepository sheltersRepository;
@@ -36,7 +38,9 @@ abstract class _SheltersStateBase with Store {
 
   final SheltersStorage sheltersStorage;
 
-  final SettingsState settingsState;
+  final SettingsStorage settingsStorage;
+
+  final ConnectionService connectionService;
 
   @observable
   // ignore: prefer_final_fields
@@ -62,9 +66,9 @@ abstract class _SheltersStateBase with Store {
   @observable
   // ignore: prefer_final_fields
   ObservableSet<ShelterType> _activeShelterTypes = ObservableSet.of([
-    ShelterType.auto,
+    //ShelterType.auto,
     ShelterType.module,
-    ShelterType.vault,
+    //ShelterType.vault,
   ]);
 
   @observable
@@ -148,33 +152,47 @@ abstract class _SheltersStateBase with Store {
   Future<void> loadShelters() async {
     _loadStatus = ExecuteStatus.loading;
 
-    final loadFromMemory = settingsState.isOfflineMode;
-    if (loadFromMemory) {
-      final exists = await sheltersStorage.exists;
+    final hasConnection = await connectionService.isConnected();
+    if (hasConnection) {
+      await _loadOnlineShelters();
+    } else {
+      await _loadOfflineShelters();
+    }
+  }
 
-      if (!exists) {
-        _loadStatus = ExecuteStatus.failed;
-        return;
-      } else {
-        final savedShelters = await sheltersStorage.getSavedShelters();
+  Future<void> _loadOnlineShelters() async {
+    final alreadySaved = await sheltersStorage.exists;
+    final lastUpdatedDate = settingsStorage.getUpdateDate();
+    if (alreadySaved && lastUpdatedDate != null) {
+      final result = await sheltersRepository.getUpdatedShelters(lastUpdatedDate);
 
-        _shelters.addAll(savedShelters);
+      switch (result) {
+        case SuccessResult(:final value):
+          if (value.isNotEmpty) {
+            await sheltersStorage.saveAndUpdateShelters(value);
+          }
 
-        _shelterPlacemarks.addAll(savedShelters.map(_shelterToMapObject));
+          await settingsStorage.setUpdateDate(date: DateTime.now());
 
-        _loadStatus = ExecuteStatus.success;
-        return;
+          await _loadOfflineShelters();
+
+          return;
+        case FailedResult():
+          _loadStatus = ExecuteStatus.failed;
+          return;
       }
     } else {
       final result = await sheltersRepository.getShelters();
 
       switch (result) {
         case SuccessResult(:final value):
+          await settingsStorage.setUpdateDate(date: DateTime.now());
+
           await sheltersStorage.saveShelters(value);
 
           _shelters.addAll(value);
 
-          _shelterPlacemarks.addAll(value.map(_shelterToMapObject));
+          _shelterPlacemarks.addAll(value.where((s) => _activeShelterTypes.contains(s.type)).map(_shelterToMapObject));
 
           _loadStatus = ExecuteStatus.success;
           return;
@@ -182,6 +200,24 @@ abstract class _SheltersStateBase with Store {
           _loadStatus = ExecuteStatus.failed;
           return;
       }
+    }
+  }
+
+  Future<void> _loadOfflineShelters() async {
+    final alreadySaved = await sheltersStorage.exists;
+
+    if (!alreadySaved) {
+      _loadStatus = ExecuteStatus.failed;
+      return;
+    } else {
+      final savedShelters = await sheltersStorage.getSavedShelters();
+
+      _shelters.addAll(savedShelters);
+
+      _shelterPlacemarks.addAll(savedShelters.where((s) => _activeShelterTypes.contains(s.type)).map(_shelterToMapObject));
+
+      _loadStatus = ExecuteStatus.success;
+      return;
     }
   }
 

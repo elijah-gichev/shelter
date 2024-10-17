@@ -1,5 +1,6 @@
 import 'package:belgorod_shelter/src/main/data/database/database.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
+import 'package:drift/drift.dart';
 import 'package:injectable/injectable.dart';
 
 @singleton
@@ -14,6 +15,15 @@ class SheltersStorage {
     await clear();
     await appDatabase.batch((batch) {
       batch.insertAll(
+        appDatabase.sheltersTable,
+        shelters.map(_shelterToCompanion),
+      );
+    });
+  }
+
+  Future<void> saveAndUpdateShelters(Iterable<Shelter> shelters) async {
+    await appDatabase.batch((batch) {
+      batch.insertAllOnConflictUpdate(
         appDatabase.sheltersTable,
         shelters.map(_shelterToCompanion),
       );
@@ -42,7 +52,7 @@ class SheltersStorage {
 
   SheltersTableCompanion _shelterToCompanion(Shelter shelter) {
     return SheltersTableCompanion.insert(
-      id: shelter.id,
+      id: Value(shelter.id),
       latitude: shelter.latitude,
       longitude: shelter.longitude,
       type: shelter.type,

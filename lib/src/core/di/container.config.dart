@@ -9,6 +9,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auth_api/auth_api.dart' as _i56;
+import 'package:connectivity_plus/connectivity_plus.dart' as _i895;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:messages_api/messages_api.dart' as _i1;
@@ -19,7 +20,8 @@ import '../../auth/data/storage/token_storage.dart' as _i612;
 import '../../auth/domain/repositories/auth_repository.dart' as _i937;
 import '../../auth/domain/states/auth_state.dart' as _i210;
 import '../../main/data/database/database.dart' as _i817;
-import '../../main/data/storage/notifications_storage.dart' as _i868;
+import '../../main/data/services/connection_service.dart' as _i215;
+import '../../main/data/storage/settings_storage.dart' as _i744;
 import '../../main/data/storage/shelters_storage.dart' as _i591;
 import '../../main/domain/repositories/geo_repository.dart' as _i849;
 import '../../main/domain/repositories/shelters_repository.dart' as _i717;
@@ -51,7 +53,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1.MessageControllerApi>(() => registerModule.messagesApi);
     gh.singleton<_i817.AppDatabase>(() => _i817.AppDatabase());
     gh.singleton<_i849.GeoRepository>(() => _i849.GeoRepository());
+    gh.lazySingleton<_i895.Connectivity>(() => registerModule.connectivity);
     gh.lazySingleton<_i59.DioClient>(() => registerModule.dioClient);
+    gh.singleton<_i215.ConnectionService>(
+        () => _i215.ConnectionService(gh<_i895.Connectivity>()));
     gh.singleton<_i591.SheltersStorage>(
         () => _i591.SheltersStorage(gh<_i817.AppDatabase>()));
     gh.singleton<_i717.SheltersRepository>(
@@ -64,21 +69,24 @@ extension GetItInjectableX on _i174.GetIt {
         ));
     gh.singleton<_i612.TokenStorage>(
         () => _i612.TokenStorage(prefs: gh<_i460.SharedPreferences>()));
-    gh.singleton<_i868.NotificationsStorage>(
-        () => _i868.NotificationsStorage(prefs: gh<_i460.SharedPreferences>()));
+    gh.singleton<_i744.SettingsStorage>(
+        () => _i744.SettingsStorage(prefs: gh<_i460.SharedPreferences>()));
     gh.singleton<_i108.OnboardingState>(
         () => _i108.OnboardingState(gh<_i715.LaunchStorage>()));
+    gh.singleton<_i5.SheltersState>(() => _i5.SheltersState(
+          gh<_i717.SheltersRepository>(),
+          gh<_i849.GeoRepository>(),
+          gh<_i591.SheltersStorage>(),
+          gh<_i744.SettingsStorage>(),
+          gh<_i215.ConnectionService>(),
+        ));
     gh.singleton<_i210.AuthState>(() => _i210.AuthState(
           authRepository: gh<_i937.AuthRepository>(),
           tokenStorage: gh<_i612.TokenStorage>(),
         ));
     gh.singleton<_i1026.SettingsState>(() => _i1026.SettingsState(
-        notificationsStorage: gh<_i868.NotificationsStorage>()));
-    gh.singleton<_i5.SheltersState>(() => _i5.SheltersState(
-          gh<_i717.SheltersRepository>(),
-          gh<_i849.GeoRepository>(),
-          gh<_i591.SheltersStorage>(),
-          gh<_i1026.SettingsState>(),
+          settingsStorage: gh<_i744.SettingsStorage>(),
+          connectionService: gh<_i215.ConnectionService>(),
         ));
     return this;
   }

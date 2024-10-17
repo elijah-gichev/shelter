@@ -30,19 +30,19 @@ mixin _$SheltersState on _SheltersStateBase, Store {
       (_$loadStatusComputed ??= Computed<ExecuteStatus>(() => super.loadStatus,
               name: '_SheltersStateBase.loadStatus'))
           .value;
-  Computed<Set<ShelterType>>? _$activeShelterTypesComputed;
-
-  @override
-  Set<ShelterType> get activeShelterTypes => (_$activeShelterTypesComputed ??=
-          Computed<Set<ShelterType>>(() => super.activeShelterTypes,
-              name: '_SheltersStateBase.activeShelterTypes'))
-      .value;
   Computed<ExecuteStatus>? _$visibleLoadStatusComputed;
 
   @override
   ExecuteStatus get visibleLoadStatus => (_$visibleLoadStatusComputed ??=
           Computed<ExecuteStatus>(() => super.visibleLoadStatus,
               name: '_SheltersStateBase.visibleLoadStatus'))
+      .value;
+  Computed<Set<ShelterType>>? _$activeShelterTypesComputed;
+
+  @override
+  Set<ShelterType> get activeShelterTypes => (_$activeShelterTypesComputed ??=
+          Computed<Set<ShelterType>>(() => super.activeShelterTypes,
+              name: '_SheltersStateBase.activeShelterTypes'))
       .value;
   Computed<Point>? _$cameraPointComputed;
 
@@ -133,6 +133,22 @@ mixin _$SheltersState on _SheltersStateBase, Store {
     });
   }
 
+  late final _$_visibleLoadStatusAtom =
+      Atom(name: '_SheltersStateBase._visibleLoadStatus', context: context);
+
+  @override
+  ExecuteStatus get _visibleLoadStatus {
+    _$_visibleLoadStatusAtom.reportRead();
+    return super._visibleLoadStatus;
+  }
+
+  @override
+  set _visibleLoadStatus(ExecuteStatus value) {
+    _$_visibleLoadStatusAtom.reportWrite(value, super._visibleLoadStatus, () {
+      super._visibleLoadStatus = value;
+    });
+  }
+
   late final _$_activeShelterTypesAtom =
       Atom(name: '_SheltersStateBase._activeShelterTypes', context: context);
 
@@ -181,22 +197,6 @@ mixin _$SheltersState on _SheltersStateBase, Store {
     });
   }
 
-  late final _$_visibleLoadStatusAtom =
-      Atom(name: '_SheltersStateBase._visibleLoadStatus', context: context);
-
-  @override
-  ExecuteStatus get _visibleLoadStatus {
-    _$_visibleLoadStatusAtom.reportRead();
-    return super._visibleLoadStatus;
-  }
-
-  @override
-  set _visibleLoadStatus(ExecuteStatus value) {
-    _$_visibleLoadStatusAtom.reportWrite(value, super._visibleLoadStatus, () {
-      super._visibleLoadStatus = value;
-    });
-  }
-
   late final _$reloadActiveSheltersAsyncAction =
       AsyncAction('_SheltersStateBase.reloadActiveShelters', context: context);
 
@@ -241,8 +241,8 @@ mixin _$SheltersState on _SheltersStateBase, Store {
 placemarks: ${placemarks},
 shelters: ${shelters},
 loadStatus: ${loadStatus},
-activeShelterTypes: ${activeShelterTypes},
 visibleLoadStatus: ${visibleLoadStatus},
+activeShelterTypes: ${activeShelterTypes},
 cameraPoint: ${cameraPoint}
     ''';
   }

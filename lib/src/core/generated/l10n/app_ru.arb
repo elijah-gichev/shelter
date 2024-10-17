@@ -23,5 +23,9 @@
   "off": "Отключено",
   "modularShelter": "Модульные укрытия",
   "entranceShelter": "Подъезды",
-  "basementShelter": "Подвальные помещения"
+  "basementShelter": "Подвалы и переходы",
+
+  "mapLoadingMessage1": "Обновляю данные",
+  "mapLoadingMessage2": "Наношу укрытия на карту",
+  "mapLoadingMessage3": "Осталось недолго"
 }

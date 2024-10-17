@@ -41,23 +41,6 @@ mixin _$SettingsState on _SettingsStateBase, Store {
     return _$initAsyncAction.run(() => super.init());
   }
 
-  late final _$setIsOfflineModeAsyncAction =
-      AsyncAction('_SettingsStateBase.setIsOfflineMode', context: context);
-
-  @override
-  Future<void> setIsOfflineMode({required bool isOfflineMode}) {
-    return _$setIsOfflineModeAsyncAction
-        .run(() => super.setIsOfflineMode(isOfflineMode: isOfflineMode));
-  }
-
-  late final _$clearAsyncAction =
-      AsyncAction('_SettingsStateBase.clear', context: context);
-
-  @override
-  Future<void> clear() {
-    return _$clearAsyncAction.run(() => super.clear());
-  }
-
   @override
   String toString() {
     return '''

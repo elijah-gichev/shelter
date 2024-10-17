@@ -12,6 +12,9 @@ class SheltersTable extends Table {
   TextColumn get description => text()();
   TextColumn get address => text()();
   IntColumn get type => intEnum<ShelterType>()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }
 
 @singleton
