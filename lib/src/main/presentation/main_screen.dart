@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
+import 'package:belgorod_shelter/src/main/presentation/widgets/filter_bottom_sheet.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/map_button.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/right_menu.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +29,30 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   Widget _buildMenuButton(BuildContext context) {
+    return MapButton(
+      icon: AppAssets.png.menuIcon.image(
+        width: 30,
+        height: 30,
+      ),
+      onTap: () {
+        Scaffold.of(context).openEndDrawer();
+      },
+    );
+  }
+
+  Widget _buildFilterButton() {
+    return MapButton(
+      icon: AppAssets.png.filterIcon.image(
+        width: 30,
+        height: 30,
+      ),
+      onTap: () {
+        FilterBottomSheet.show(context);
+      },
+    );
+  }
+
+  Widget _buildButtons(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
         top: 60,
@@ -35,14 +60,12 @@ class _MainScreenState extends State<MainScreen> {
       ),
       child: Align(
         alignment: Alignment.topRight,
-        child: MapButton(
-          icon: AppAssets.png.menuIcon.image(
-            width: 30,
-            height: 30,
-          ),
-          onTap: () {
-            Scaffold.of(context).openEndDrawer();
-          },
+        child: Column(
+          children: [
+            _buildMenuButton(context),
+            const SizedBox(height: 10),
+            _buildFilterButton(),
+          ],
         ),
       ),
     );
@@ -87,7 +110,7 @@ class _MainScreenState extends State<MainScreen> {
                   },
                   mapObjects: sheltersState.placemarks,
                 ),
-                _buildMenuButton(context),
+                _buildButtons(context),
               ],
             );
           }

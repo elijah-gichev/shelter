@@ -20,5 +20,8 @@
   "incorrectPhone": "Некорректный номер телефона",
   "incorrectCode": "Некорректный код",
   "on": "Включено",
-  "off": "Отключено"
+  "off": "Отключено",
+  "modularShelter": "Модульные укрытия",
+  "entranceShelter": "Подъезды",
+  "basementShelter": "Подвальные помещения"
 }

@@ -11,6 +11,8 @@ abstract class AppColors {
 
   static const blueColor = Color(0xff0077FF);
 
+  static const textBlueColor = Color(0xff4582C7);
+
   static const lightBlueColor = Color(0xff69A1E1);
 
   static const whiteColor = Color(0xffFFFFFF);

@@ -71,4 +71,13 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get off => 'Отключено';
+
+  @override
+  String get modularShelter => 'Модульные укрытия';
+
+  @override
+  String get entranceShelter => 'Подъезды';
+
+  @override
+  String get basementShelter => 'Подвальные помещения';
 }

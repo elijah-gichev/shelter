@@ -40,6 +40,10 @@ abstract class _SheltersStateBase with Store {
 
   @observable
   // ignore: prefer_final_fields
+  ObservableList<Shelter> _shelters = ObservableList();
+
+  @observable
+  // ignore: prefer_final_fields
   ObservableList<PlacemarkMapObject> _shelterPlacemarks = ObservableList();
 
   @observable
@@ -47,7 +51,6 @@ abstract class _SheltersStateBase with Store {
   ObservableSet<PlacemarkMapObject> _visibleShelterPlacemarks = ObservableSet();
 
   @observable
-  // ignore: prefer_final_fields
   ClusterizedPlacemarkCollection? _cluster;
 
   @observable
@@ -56,14 +59,34 @@ abstract class _SheltersStateBase with Store {
   @observable
   ExecuteStatus _visibleLoadStatus = ExecuteStatus.undefined;
 
+  @observable
+  // ignore: prefer_final_fields
+  ObservableSet<ShelterType> _activeShelterTypes = ObservableSet.of([
+    ShelterType.auto,
+    ShelterType.module,
+    ShelterType.vault,
+  ]);
+
+  @observable
+  Point? _lastTopLeft;
+
+  @observable
+  Point? _lastBottomRight;
+
   @computed
   List<MapObject<dynamic>> get placemarks => _cluster != null ? [_cluster!] : [];
+
+  @computed
+  List<Shelter> get shelters => _shelters;
 
   @computed
   ExecuteStatus get loadStatus => _loadStatus;
 
   @computed
   ExecuteStatus get visibleLoadStatus => _visibleLoadStatus;
+
+  @computed
+  Set<ShelterType> get activeShelterTypes => _activeShelterTypes;
 
   @computed
   Point get cameraPoint {
@@ -98,11 +121,34 @@ abstract class _SheltersStateBase with Store {
   );
 
   @action
+  Future<void> reloadActiveShelters() async {
+    if (_shelters.isNotEmpty) {
+      _shelterPlacemarks
+        ..clear()
+        ..addAll(_shelters.where((s) => _activeShelterTypes.contains(s.type)).map(_shelterToMapObject));
+
+      _visibleShelterPlacemarks.removeWhere(
+        (s) => !_shelterPlacemarks.contains(s),
+      );
+
+      final lastTopLeft = _lastTopLeft;
+      final lastBottomRight = _lastBottomRight;
+      if (lastTopLeft != null && lastBottomRight != null) {
+        await loadVisibleShelters(
+          topLeft: lastTopLeft,
+          bottomRight: lastBottomRight,
+        );
+      }
+
+      return;
+    }
+  }
+
+  @action
   Future<void> loadShelters() async {
     _loadStatus = ExecuteStatus.loading;
 
     final loadFromMemory = settingsState.isOfflineMode;
-
     if (loadFromMemory) {
       final exists = await sheltersStorage.exists;
 
@@ -111,6 +157,8 @@ abstract class _SheltersStateBase with Store {
         return;
       } else {
         final savedShelters = await sheltersStorage.getSavedShelters();
+
+        _shelters.addAll(savedShelters);
 
         _shelterPlacemarks.addAll(savedShelters.map(_shelterToMapObject));
 
@@ -123,6 +171,8 @@ abstract class _SheltersStateBase with Store {
       switch (result) {
         case SuccessResult(:final value):
           await sheltersStorage.saveShelters(value);
+
+          _shelters.addAll(value);
 
           _shelterPlacemarks.addAll(value.map(_shelterToMapObject));
 
@@ -143,6 +193,9 @@ abstract class _SheltersStateBase with Store {
     if (_visibleLoadStatus.isLoading) {
       return;
     }
+
+    _lastTopLeft = topLeft;
+    _lastBottomRight = bottomRight;
 
     _visibleLoadStatus = ExecuteStatus.loading;
 
@@ -187,6 +240,18 @@ abstract class _SheltersStateBase with Store {
     await Future.delayed(const Duration(milliseconds: 300));
 
     _visibleLoadStatus = ExecuteStatus.success;
+  }
+
+  @action
+  Future<void> toggleFilterShelterType({
+    required ShelterType shelterType,
+    required bool isOn,
+  }) async {
+    if (isOn) {
+      _activeShelterTypes.add(shelterType);
+    } else {
+      _activeShelterTypes.remove(shelterType);
+    }
   }
 
   bool _isPointInRegion({

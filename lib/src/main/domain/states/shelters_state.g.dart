@@ -16,6 +16,13 @@ mixin _$SheltersState on _SheltersStateBase, Store {
           Computed<List<MapObject<dynamic>>>(() => super.placemarks,
               name: '_SheltersStateBase.placemarks'))
       .value;
+  Computed<List<Shelter>>? _$sheltersComputed;
+
+  @override
+  List<Shelter> get shelters =>
+      (_$sheltersComputed ??= Computed<List<Shelter>>(() => super.shelters,
+              name: '_SheltersStateBase.shelters'))
+          .value;
   Computed<ExecuteStatus>? _$loadStatusComputed;
 
   @override
@@ -23,6 +30,13 @@ mixin _$SheltersState on _SheltersStateBase, Store {
       (_$loadStatusComputed ??= Computed<ExecuteStatus>(() => super.loadStatus,
               name: '_SheltersStateBase.loadStatus'))
           .value;
+  Computed<Set<ShelterType>>? _$activeShelterTypesComputed;
+
+  @override
+  Set<ShelterType> get activeShelterTypes => (_$activeShelterTypesComputed ??=
+          Computed<Set<ShelterType>>(() => super.activeShelterTypes,
+              name: '_SheltersStateBase.activeShelterTypes'))
+      .value;
   Computed<ExecuteStatus>? _$visibleLoadStatusComputed;
 
   @override
@@ -37,6 +51,22 @@ mixin _$SheltersState on _SheltersStateBase, Store {
       (_$cameraPointComputed ??= Computed<Point>(() => super.cameraPoint,
               name: '_SheltersStateBase.cameraPoint'))
           .value;
+
+  late final _$_sheltersAtom =
+      Atom(name: '_SheltersStateBase._shelters', context: context);
+
+  @override
+  ObservableList<Shelter> get _shelters {
+    _$_sheltersAtom.reportRead();
+    return super._shelters;
+  }
+
+  @override
+  set _shelters(ObservableList<Shelter> value) {
+    _$_sheltersAtom.reportWrite(value, super._shelters, () {
+      super._shelters = value;
+    });
+  }
 
   late final _$_shelterPlacemarksAtom =
       Atom(name: '_SheltersStateBase._shelterPlacemarks', context: context);
@@ -103,6 +133,54 @@ mixin _$SheltersState on _SheltersStateBase, Store {
     });
   }
 
+  late final _$_activeShelterTypesAtom =
+      Atom(name: '_SheltersStateBase._activeShelterTypes', context: context);
+
+  @override
+  ObservableSet<ShelterType> get _activeShelterTypes {
+    _$_activeShelterTypesAtom.reportRead();
+    return super._activeShelterTypes;
+  }
+
+  @override
+  set _activeShelterTypes(ObservableSet<ShelterType> value) {
+    _$_activeShelterTypesAtom.reportWrite(value, super._activeShelterTypes, () {
+      super._activeShelterTypes = value;
+    });
+  }
+
+  late final _$_lastTopLeftAtom =
+      Atom(name: '_SheltersStateBase._lastTopLeft', context: context);
+
+  @override
+  Point? get _lastTopLeft {
+    _$_lastTopLeftAtom.reportRead();
+    return super._lastTopLeft;
+  }
+
+  @override
+  set _lastTopLeft(Point? value) {
+    _$_lastTopLeftAtom.reportWrite(value, super._lastTopLeft, () {
+      super._lastTopLeft = value;
+    });
+  }
+
+  late final _$_lastBottomRightAtom =
+      Atom(name: '_SheltersStateBase._lastBottomRight', context: context);
+
+  @override
+  Point? get _lastBottomRight {
+    _$_lastBottomRightAtom.reportRead();
+    return super._lastBottomRight;
+  }
+
+  @override
+  set _lastBottomRight(Point? value) {
+    _$_lastBottomRightAtom.reportWrite(value, super._lastBottomRight, () {
+      super._lastBottomRight = value;
+    });
+  }
+
   late final _$_visibleLoadStatusAtom =
       Atom(name: '_SheltersStateBase._visibleLoadStatus', context: context);
 
@@ -117,6 +195,15 @@ mixin _$SheltersState on _SheltersStateBase, Store {
     _$_visibleLoadStatusAtom.reportWrite(value, super._visibleLoadStatus, () {
       super._visibleLoadStatus = value;
     });
+  }
+
+  late final _$reloadActiveSheltersAsyncAction =
+      AsyncAction('_SheltersStateBase.reloadActiveShelters', context: context);
+
+  @override
+  Future<void> reloadActiveShelters() {
+    return _$reloadActiveSheltersAsyncAction
+        .run(() => super.reloadActiveShelters());
   }
 
   late final _$loadSheltersAsyncAction =
@@ -137,11 +224,24 @@ mixin _$SheltersState on _SheltersStateBase, Store {
         super.loadVisibleShelters(topLeft: topLeft, bottomRight: bottomRight));
   }
 
+  late final _$toggleFilterShelterTypeAsyncAction = AsyncAction(
+      '_SheltersStateBase.toggleFilterShelterType',
+      context: context);
+
+  @override
+  Future<void> toggleFilterShelterType(
+      {required ShelterType shelterType, required bool isOn}) {
+    return _$toggleFilterShelterTypeAsyncAction.run(() =>
+        super.toggleFilterShelterType(shelterType: shelterType, isOn: isOn));
+  }
+
   @override
   String toString() {
     return '''
 placemarks: ${placemarks},
+shelters: ${shelters},
 loadStatus: ${loadStatus},
+activeShelterTypes: ${activeShelterTypes},
 visibleLoadStatus: ${visibleLoadStatus},
 cameraPoint: ${cameraPoint}
     ''';

@@ -224,6 +224,24 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Отключено'**
   String get off;
+
+  /// No description provided for @modularShelter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Модульные укрытия'**
+  String get modularShelter;
+
+  /// No description provided for @entranceShelter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подъезды'**
+  String get entranceShelter;
+
+  /// No description provided for @basementShelter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подвальные помещения'**
+  String get basementShelter;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {
