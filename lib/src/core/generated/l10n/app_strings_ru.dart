@@ -89,4 +89,7 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get mapLoadingMessage3 => 'Осталось недолго';
+
+  @override
+  String get buildRoute => 'Построить маршрут';
 }

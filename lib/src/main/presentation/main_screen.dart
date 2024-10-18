@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
+import 'package:belgorod_shelter/src/main/presentation/mixins/yandex_map_mixin.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/filter_bottom_sheet.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/map_button.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/map_loader.dart';
@@ -18,14 +19,14 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _MainScreenState extends State<MainScreen> with YandexMapMixin {
   late final SheltersState sheltersState = context.read();
 
   late final YandexMapController controller;
 
   @override
   void initState() {
-    sheltersState.loadShelters();
+    sheltersState.loadShelters(shelterPlacemarkBuilder);
     super.initState();
   }
 
@@ -48,7 +49,12 @@ class _MainScreenState extends State<MainScreen> {
         height: 30,
       ),
       onTap: () {
-        FilterBottomSheet.show(context);
+        FilterBottomSheet.show(
+          context,
+          onBack: () async {
+            await sheltersState.reloadActiveShelters(shelterPlacemarkBuilder);
+          },
+        );
       },
     );
   }

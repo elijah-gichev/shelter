@@ -9,15 +9,20 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:provider/provider.dart';
 
 class FilterBottomSheet extends StatelessWidget {
-  const FilterBottomSheet({super.key});
+  const FilterBottomSheet({required this.onBack, super.key});
 
-  static void show(BuildContext context) {
+  final VoidCallback onBack;
+
+  static void show(
+    BuildContext context, {
+    required VoidCallback onBack,
+  }) {
     showModalBottomSheet(
       useSafeArea: true,
       barrierColor: Colors.black.withOpacity(0.15),
       backgroundColor: Colors.transparent,
       context: context,
-      builder: (context) => const FilterBottomSheet(),
+      builder: (context) => FilterBottomSheet(onBack: onBack),
     );
   }
 
@@ -65,7 +70,7 @@ class FilterBottomSheet extends StatelessWidget {
 
     return PopScope(
       onPopInvokedWithResult: (canPop, res) async {
-        await state.reloadActiveShelters();
+        onBack.call();
       },
       child: Container(
         decoration: const BoxDecoration(

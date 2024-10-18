@@ -260,6 +260,12 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Осталось недолго'**
   String get mapLoadingMessage3;
+
+  /// No description provided for @buildRoute.
+  ///
+  /// In ru, this message translates to:
+  /// **'Построить маршрут'**
+  String get buildRoute;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

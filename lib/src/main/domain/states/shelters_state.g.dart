@@ -201,17 +201,19 @@ mixin _$SheltersState on _SheltersStateBase, Store {
       AsyncAction('_SheltersStateBase.reloadActiveShelters', context: context);
 
   @override
-  Future<void> reloadActiveShelters() {
+  Future<void> reloadActiveShelters(
+      ShelterPlacemarkBuilder shelterPlacemarkBuilder) {
     return _$reloadActiveSheltersAsyncAction
-        .run(() => super.reloadActiveShelters());
+        .run(() => super.reloadActiveShelters(shelterPlacemarkBuilder));
   }
 
   late final _$loadSheltersAsyncAction =
       AsyncAction('_SheltersStateBase.loadShelters', context: context);
 
   @override
-  Future<void> loadShelters() {
-    return _$loadSheltersAsyncAction.run(() => super.loadShelters());
+  Future<void> loadShelters(ShelterPlacemarkBuilder shelterPlacemarkBuilder) {
+    return _$loadSheltersAsyncAction
+        .run(() => super.loadShelters(shelterPlacemarkBuilder));
   }
 
   late final _$loadVisibleSheltersAsyncAction =

@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/models/execute_status.dart';
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
@@ -112,24 +111,12 @@ abstract class _SheltersStateBase with Store {
 
   final _largeMapObjectId = const MapObjectId('large_clusterized_placemark_collection');
 
-  final _moduleIcon = BitmapDescriptor.fromAssetImage(
-    AppAssets.png.modularShelterIcon.path,
-  );
-
-  final _autoIcon = BitmapDescriptor.fromAssetImage(
-    AppAssets.png.entranceShelterIcon.path,
-  );
-
-  final _vaultIcon = BitmapDescriptor.fromAssetImage(
-    AppAssets.png.basementShelterIcon.path,
-  );
-
   @action
-  Future<void> reloadActiveShelters() async {
+  Future<void> reloadActiveShelters(ShelterPlacemarkBuilder shelterPlacemarkBuilder) async {
     if (_shelters.isNotEmpty) {
       _shelterPlacemarks
         ..clear()
-        ..addAll(_shelters.where((s) => _activeShelterTypes.contains(s.type)).map(_shelterToMapObject));
+        ..addAll(_shelters.where((s) => _activeShelterTypes.contains(s.type)).map(shelterPlacemarkBuilder));
 
       _visibleShelterPlacemarks.removeWhere(
         (s) => !_shelterPlacemarks.contains(s),
@@ -149,18 +136,18 @@ abstract class _SheltersStateBase with Store {
   }
 
   @action
-  Future<void> loadShelters() async {
+  Future<void> loadShelters(ShelterPlacemarkBuilder shelterPlacemarkBuilder) async {
     _loadStatus = ExecuteStatus.loading;
 
     final hasConnection = await connectionService.isConnected();
     if (hasConnection) {
-      await _loadOnlineShelters();
+      await _loadOnlineShelters(shelterPlacemarkBuilder);
     } else {
-      await _loadOfflineShelters();
+      await _loadOfflineShelters(shelterPlacemarkBuilder);
     }
   }
 
-  Future<void> _loadOnlineShelters() async {
+  Future<void> _loadOnlineShelters(ShelterPlacemarkBuilder shelterPlacemarkBuilder) async {
     final alreadySaved = await sheltersStorage.exists;
     final lastUpdatedDate = settingsStorage.getUpdateDate();
     if (alreadySaved && lastUpdatedDate != null) {
@@ -174,7 +161,7 @@ abstract class _SheltersStateBase with Store {
 
           await settingsStorage.setUpdateDate(date: DateTime.now());
 
-          await _loadOfflineShelters();
+          await _loadOfflineShelters(shelterPlacemarkBuilder);
 
           return;
         case FailedResult():
@@ -192,7 +179,7 @@ abstract class _SheltersStateBase with Store {
 
           _shelters.addAll(value);
 
-          _shelterPlacemarks.addAll(value.where((s) => _activeShelterTypes.contains(s.type)).map(_shelterToMapObject));
+          _shelterPlacemarks.addAll(value.where((s) => _activeShelterTypes.contains(s.type)).map(shelterPlacemarkBuilder));
 
           _loadStatus = ExecuteStatus.success;
           return;
@@ -203,7 +190,7 @@ abstract class _SheltersStateBase with Store {
     }
   }
 
-  Future<void> _loadOfflineShelters() async {
+  Future<void> _loadOfflineShelters(ShelterPlacemarkBuilder shelterPlacemarkBuilder) async {
     final alreadySaved = await sheltersStorage.exists;
 
     if (!alreadySaved) {
@@ -214,7 +201,7 @@ abstract class _SheltersStateBase with Store {
 
       _shelters.addAll(savedShelters);
 
-      _shelterPlacemarks.addAll(savedShelters.where((s) => _activeShelterTypes.contains(s.type)).map(_shelterToMapObject));
+      _shelterPlacemarks.addAll(savedShelters.where((s) => _activeShelterTypes.contains(s.type)).map(shelterPlacemarkBuilder));
 
       _loadStatus = ExecuteStatus.success;
       return;
@@ -339,27 +326,6 @@ abstract class _SheltersStateBase with Store {
 
     return pngBytes!.buffer.asUint8List();
   }
-
-  PlacemarkMapObject _shelterToMapObject(Shelter shelter) {
-    final image = switch (shelter.type) {
-      ShelterType.module => _moduleIcon,
-      ShelterType.auto => _autoIcon,
-      ShelterType.vault => _vaultIcon,
-    };
-
-    return PlacemarkMapObject(
-      mapId: MapObjectId('point ${shelter.hashCode}'),
-      point: Point(
-        latitude: shelter.latitude,
-        longitude: shelter.longitude,
-      ),
-      icon: PlacemarkIcon.single(
-        PlacemarkIconStyle(
-          image: image,
-          scale: 1.5,
-        ),
-      ),
-      opacity: 1,
-    );
-  }
 }
+
+typedef ShelterPlacemarkBuilder = PlacemarkMapObject Function(Shelter shelter);
