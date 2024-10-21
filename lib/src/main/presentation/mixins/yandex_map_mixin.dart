@@ -18,6 +18,8 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
     AppAssets.png.basementShelterIcon.path,
   );
 
+  bool _isInfoBottomSheetOpened = false;
+
   PlacemarkMapObject shelterPlacemarkBuilder(Shelter shelter) {
     final image = switch (shelter.type) {
       ShelterType.module => _moduleIcon,
@@ -38,8 +40,22 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
         ),
       ),
       opacity: 1,
-      onTap: (mapObject, point) {
-        ShelterInfoBottomSheet.show(context, shelter: shelter);
+      onTap: (mapObject, point) async {
+        if (_isInfoBottomSheetOpened) {
+          return;
+        }
+
+        _isInfoBottomSheetOpened = true;
+
+        await ShelterInfoBottomSheet.show(
+          context,
+          shelter: shelter,
+          onBack: () {
+            setState(() {
+              _isInfoBottomSheetOpened = false;
+            });
+          },
+        );
       },
     );
   }

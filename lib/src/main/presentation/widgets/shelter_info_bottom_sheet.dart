@@ -7,81 +7,92 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 class ShelterInfoBottomSheet extends StatelessWidget {
   const ShelterInfoBottomSheet({
     required this.shelter,
+    required this.onBack,
     super.key,
   });
 
   final Shelter shelter;
 
-  static void show(
+  final VoidCallback onBack;
+
+  static Future<void> show(
     BuildContext context, {
     required Shelter shelter,
-  }) {
-    showModalBottomSheet(
-      useSafeArea: true,
-      barrierColor: Colors.black.withOpacity(0.15),
-      backgroundColor: Colors.transparent,
-      context: context,
-      builder: (context) => ShelterInfoBottomSheet(shelter: shelter),
-    );
-  }
+    required VoidCallback onBack,
+  }) =>
+      showModalBottomSheet(
+        useSafeArea: true,
+        barrierColor: Colors.black.withOpacity(0.15),
+        backgroundColor: Colors.transparent,
+        context: context,
+        builder: (context) => ShelterInfoBottomSheet(
+          shelter: shelter,
+          onBack: onBack,
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
     final loc = AppStrings.of(context);
 
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(16),
-          topRight: Radius.circular(16),
+    return PopScope(
+      onPopInvokedWithResult: (canPop, res) async {
+        onBack.call();
+      },
+      child: Container(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(16),
+            topRight: Radius.circular(16),
+          ),
         ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.only(
-          top: 16,
-          left: 16,
-          right: 16,
-        ),
-        child: Observer(
-          builder: (context) {
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  shelter.description,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.black,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  shelter.address,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w400,
-                    color: Colors.black,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.only(bottom: 20),
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      backgroundColor: AppColors.lightBlueColor,
+        child: Padding(
+          padding: const EdgeInsets.only(
+            top: 16,
+            left: 16,
+            right: 16,
+          ),
+          child: Observer(
+            builder: (context) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    shelter.description,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.black,
                     ),
-                    onPressed: () {},
-                    child: Text(loc.buildRoute),
                   ),
-                ),
-              ],
-            );
-          },
+                  const SizedBox(height: 5),
+                  Text(
+                    shelter.address,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        backgroundColor: AppColors.lightBlueColor,
+                      ),
+                      onPressed: () {},
+                      child: Text(loc.buildRoute),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
