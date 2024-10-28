@@ -16,6 +16,13 @@ mixin _$SheltersState on _SheltersStateBase, Store {
           Computed<List<MapObject<dynamic>>>(() => super.placemarks,
               name: '_SheltersStateBase.placemarks'))
       .value;
+  Computed<bool>? _$hasRouteComputed;
+
+  @override
+  bool get hasRoute =>
+      (_$hasRouteComputed ??= Computed<bool>(() => super.hasRoute,
+              name: '_SheltersStateBase.hasRoute'))
+          .value;
   Computed<List<Shelter>>? _$sheltersComputed;
 
   @override
@@ -117,6 +124,39 @@ mixin _$SheltersState on _SheltersStateBase, Store {
     });
   }
 
+  late final _$_routeAtom =
+      Atom(name: '_SheltersStateBase._route', context: context);
+
+  @override
+  ObservableList<MapObject<dynamic>> get _route {
+    _$_routeAtom.reportRead();
+    return super._route;
+  }
+
+  @override
+  set _route(ObservableList<MapObject<dynamic>> value) {
+    _$_routeAtom.reportWrite(value, super._route, () {
+      super._route = value;
+    });
+  }
+
+  late final _$_placemarksNearRouteAtom =
+      Atom(name: '_SheltersStateBase._placemarksNearRoute', context: context);
+
+  @override
+  ObservableList<PlacemarkMapObject> get _placemarksNearRoute {
+    _$_placemarksNearRouteAtom.reportRead();
+    return super._placemarksNearRoute;
+  }
+
+  @override
+  set _placemarksNearRoute(ObservableList<PlacemarkMapObject> value) {
+    _$_placemarksNearRouteAtom.reportWrite(value, super._placemarksNearRoute,
+        () {
+      super._placemarksNearRoute = value;
+    });
+  }
+
   late final _$_loadStatusAtom =
       Atom(name: '_SheltersStateBase._loadStatus', context: context);
 
@@ -201,19 +241,17 @@ mixin _$SheltersState on _SheltersStateBase, Store {
       AsyncAction('_SheltersStateBase.reloadActiveShelters', context: context);
 
   @override
-  Future<void> reloadActiveShelters(
-      ShelterPlacemarkBuilder shelterPlacemarkBuilder) {
+  Future<void> reloadActiveShelters() {
     return _$reloadActiveSheltersAsyncAction
-        .run(() => super.reloadActiveShelters(shelterPlacemarkBuilder));
+        .run(() => super.reloadActiveShelters());
   }
 
   late final _$loadSheltersAsyncAction =
       AsyncAction('_SheltersStateBase.loadShelters', context: context);
 
   @override
-  Future<void> loadShelters(ShelterPlacemarkBuilder shelterPlacemarkBuilder) {
-    return _$loadSheltersAsyncAction
-        .run(() => super.loadShelters(shelterPlacemarkBuilder));
+  Future<void> loadShelters() {
+    return _$loadSheltersAsyncAction.run(() => super.loadShelters());
   }
 
   late final _$loadVisibleSheltersAsyncAction =
@@ -237,10 +275,28 @@ mixin _$SheltersState on _SheltersStateBase, Store {
         super.toggleFilterShelterType(shelterType: shelterType, isOn: isOn));
   }
 
+  late final _$buildRouteAsyncAction =
+      AsyncAction('_SheltersStateBase.buildRoute', context: context);
+
+  @override
+  Future<void> buildRoute({required Point fromPoint, required Point toPoint}) {
+    return _$buildRouteAsyncAction
+        .run(() => super.buildRoute(fromPoint: fromPoint, toPoint: toPoint));
+  }
+
+  late final _$clearRouteAsyncAction =
+      AsyncAction('_SheltersStateBase.clearRoute', context: context);
+
+  @override
+  Future<void> clearRoute() {
+    return _$clearRouteAsyncAction.run(() => super.clearRoute());
+  }
+
   @override
   String toString() {
     return '''
 placemarks: ${placemarks},
+hasRoute: ${hasRoute},
 shelters: ${shelters},
 loadStatus: ${loadStatus},
 visibleLoadStatus: ${visibleLoadStatus},

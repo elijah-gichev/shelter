@@ -21,5 +21,7 @@ abstract class AppColors {
 
   static const redColor = Color(0xffFC3F1D);
 
+  static const nearRouteRedColor = Color(0xffFD2020);
+
   static const greenColor = Color(0xff4CA04F);
 }

@@ -8,6 +8,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
   const ShelterInfoBottomSheet({
     required this.shelter,
     required this.onBack,
+    required this.onBuildRoute,
     super.key,
   });
 
@@ -15,10 +16,13 @@ class ShelterInfoBottomSheet extends StatelessWidget {
 
   final VoidCallback onBack;
 
+  final VoidCallback onBuildRoute;
+
   static Future<void> show(
     BuildContext context, {
     required Shelter shelter,
     required VoidCallback onBack,
+    required VoidCallback onBuildRoute,
   }) =>
       showModalBottomSheet(
         useSafeArea: true,
@@ -28,6 +32,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
         builder: (context) => ShelterInfoBottomSheet(
           shelter: shelter,
           onBack: onBack,
+          onBuildRoute: onBuildRoute,
         ),
       );
 
@@ -77,6 +82,24 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 20),
+                  Text(
+                    shelter.supplierName,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    shelter.supplierPhone,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.only(bottom: 20),
@@ -85,7 +108,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         backgroundColor: AppColors.lightBlueColor,
                       ),
-                      onPressed: () {},
+                      onPressed: onBuildRoute,
                       child: Text(loc.buildRoute),
                     ),
                   ),

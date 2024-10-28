@@ -28,5 +28,9 @@
   "mapLoadingMessage1": "Обновляю данные",
   "mapLoadingMessage2": "Наношу укрытия на карту",
   "mapLoadingMessage3": "Осталось недолго",
-  "buildRoute": "Построить маршрут"
+  "buildRoute": "Построить маршрут",
+  "resetRoute": "Сбросить маршрут",
+  "route": "Маршрут",
+  "from": "Откуда",
+  "to": "Куда"
 }

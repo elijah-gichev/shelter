@@ -92,4 +92,16 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get buildRoute => 'Построить маршрут';
+
+  @override
+  String get resetRoute => 'Сбросить маршрут';
+
+  @override
+  String get route => 'Маршрут';
+
+  @override
+  String get from => 'Откуда';
+
+  @override
+  String get to => 'Куда';
 }

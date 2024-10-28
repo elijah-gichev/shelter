@@ -266,6 +266,30 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Построить маршрут'**
   String get buildRoute;
+
+  /// No description provided for @resetRoute.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сбросить маршрут'**
+  String get resetRoute;
+
+  /// No description provided for @route.
+  ///
+  /// In ru, this message translates to:
+  /// **'Маршрут'**
+  String get route;
+
+  /// No description provided for @from.
+  ///
+  /// In ru, this message translates to:
+  /// **'Откуда'**
+  String get from;
+
+  /// No description provided for @to.
+  ///
+  /// In ru, this message translates to:
+  /// **'Куда'**
+  String get to;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

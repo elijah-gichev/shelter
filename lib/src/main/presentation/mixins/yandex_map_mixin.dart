@@ -1,8 +1,11 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter_type.dart';
+import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/shelter_info_bottom_sheet.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:yandex_mapkit/yandex_mapkit.dart';
 
 mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
@@ -18,7 +21,17 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
     AppAssets.png.basementShelterIcon.path,
   );
 
+  final _meIcon = BitmapDescriptor.fromAssetImage(
+    AppAssets.png.meMapImage.path,
+  );
+
+  final _targetIcon = BitmapDescriptor.fromAssetImage(
+    AppAssets.png.targetMapImage.path,
+  );
+
   bool _isInfoBottomSheetOpened = false;
+
+  late final SheltersState sheltersState = context.read();
 
   PlacemarkMapObject shelterPlacemarkBuilder(Shelter shelter) {
     final image = switch (shelter.type) {
@@ -27,12 +40,14 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
       ShelterType.vault => _vaultIcon,
     };
 
+    final targetPoint = Point(
+      latitude: shelter.latitude,
+      longitude: shelter.longitude,
+    );
+
     return PlacemarkMapObject(
       mapId: MapObjectId('point ${shelter.hashCode}'),
-      point: Point(
-        latitude: shelter.latitude,
-        longitude: shelter.longitude,
-      ),
+      point: targetPoint,
       icon: PlacemarkIcon.single(
         PlacemarkIconStyle(
           image: image,
@@ -41,7 +56,7 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
       ),
       opacity: 1,
       onTap: (mapObject, point) async {
-        if (_isInfoBottomSheetOpened) {
+        if (_isInfoBottomSheetOpened || sheltersState.hasRoute) {
           return;
         }
 
@@ -55,8 +70,44 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
               _isInfoBottomSheetOpened = false;
             });
           },
+          onBuildRoute: () {
+            sheltersState.buildRoute(
+              fromPoint: sheltersState.cameraPoint,
+              toPoint: targetPoint,
+            );
+
+            context.router.maybePop();
+          },
         );
       },
+    );
+  }
+
+  PlacemarkMapObject mePlacemarkBuilder(Point point) {
+    return PlacemarkMapObject(
+      mapId: const MapObjectId('me'),
+      point: point,
+      icon: PlacemarkIcon.single(
+        PlacemarkIconStyle(
+          image: _meIcon,
+          scale: 1.5,
+        ),
+      ),
+      opacity: 1,
+    );
+  }
+
+  PlacemarkMapObject targetPlacemarkBuilder(Point point) {
+    return PlacemarkMapObject(
+      mapId: const MapObjectId('target'),
+      point: point,
+      icon: PlacemarkIcon.single(
+        PlacemarkIconStyle(
+          image: _targetIcon,
+          scale: 1.5,
+        ),
+      ),
+      opacity: 1,
     );
   }
 }

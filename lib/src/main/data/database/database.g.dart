@@ -44,9 +44,33 @@ class $SheltersTableTable extends SheltersTable
       GeneratedColumn<int>('type', aliasedName, false,
               type: DriftSqlType.int, requiredDuringInsert: true)
           .withConverter<ShelterType>($SheltersTableTable.$convertertype);
+  static const VerificationMeta _supplierNameMeta =
+      const VerificationMeta('supplierName');
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, latitude, longitude, description, address, type];
+  late final GeneratedColumn<String> supplierName = GeneratedColumn<String>(
+      'supplier_name', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(''));
+  static const VerificationMeta _supplierPhoneMeta =
+      const VerificationMeta('supplierPhone');
+  @override
+  late final GeneratedColumn<String> supplierPhone = GeneratedColumn<String>(
+      'supplier_phone', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(''));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        latitude,
+        longitude,
+        description,
+        address,
+        type,
+        supplierName,
+        supplierPhone
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -87,6 +111,18 @@ class $SheltersTableTable extends SheltersTable
       context.missing(_addressMeta);
     }
     context.handle(_typeMeta, const VerificationResult.success());
+    if (data.containsKey('supplier_name')) {
+      context.handle(
+          _supplierNameMeta,
+          supplierName.isAcceptableOrUnknown(
+              data['supplier_name']!, _supplierNameMeta));
+    }
+    if (data.containsKey('supplier_phone')) {
+      context.handle(
+          _supplierPhoneMeta,
+          supplierPhone.isAcceptableOrUnknown(
+              data['supplier_phone']!, _supplierPhoneMeta));
+    }
     return context;
   }
 
@@ -109,6 +145,10 @@ class $SheltersTableTable extends SheltersTable
       type: $SheltersTableTable.$convertertype.fromSql(attachedDatabase
           .typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}type'])!),
+      supplierName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}supplier_name'])!,
+      supplierPhone: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}supplier_phone'])!,
     );
   }
 
@@ -129,13 +169,17 @@ class SheltersTableData extends DataClass
   final String description;
   final String address;
   final ShelterType type;
+  final String supplierName;
+  final String supplierPhone;
   const SheltersTableData(
       {required this.id,
       required this.latitude,
       required this.longitude,
       required this.description,
       required this.address,
-      required this.type});
+      required this.type,
+      required this.supplierName,
+      required this.supplierPhone});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -148,6 +192,8 @@ class SheltersTableData extends DataClass
       map['type'] =
           Variable<int>($SheltersTableTable.$convertertype.toSql(type));
     }
+    map['supplier_name'] = Variable<String>(supplierName);
+    map['supplier_phone'] = Variable<String>(supplierPhone);
     return map;
   }
 
@@ -159,6 +205,8 @@ class SheltersTableData extends DataClass
       description: Value(description),
       address: Value(address),
       type: Value(type),
+      supplierName: Value(supplierName),
+      supplierPhone: Value(supplierPhone),
     );
   }
 
@@ -173,6 +221,8 @@ class SheltersTableData extends DataClass
       address: serializer.fromJson<String>(json['address']),
       type: $SheltersTableTable.$convertertype
           .fromJson(serializer.fromJson<int>(json['type'])),
+      supplierName: serializer.fromJson<String>(json['supplierName']),
+      supplierPhone: serializer.fromJson<String>(json['supplierPhone']),
     );
   }
   @override
@@ -186,6 +236,8 @@ class SheltersTableData extends DataClass
       'address': serializer.toJson<String>(address),
       'type': serializer
           .toJson<int>($SheltersTableTable.$convertertype.toJson(type)),
+      'supplierName': serializer.toJson<String>(supplierName),
+      'supplierPhone': serializer.toJson<String>(supplierPhone),
     };
   }
 
@@ -195,7 +247,9 @@ class SheltersTableData extends DataClass
           double? longitude,
           String? description,
           String? address,
-          ShelterType? type}) =>
+          ShelterType? type,
+          String? supplierName,
+          String? supplierPhone}) =>
       SheltersTableData(
         id: id ?? this.id,
         latitude: latitude ?? this.latitude,
@@ -203,6 +257,8 @@ class SheltersTableData extends DataClass
         description: description ?? this.description,
         address: address ?? this.address,
         type: type ?? this.type,
+        supplierName: supplierName ?? this.supplierName,
+        supplierPhone: supplierPhone ?? this.supplierPhone,
       );
   SheltersTableData copyWithCompanion(SheltersTableCompanion data) {
     return SheltersTableData(
@@ -213,6 +269,12 @@ class SheltersTableData extends DataClass
           data.description.present ? data.description.value : this.description,
       address: data.address.present ? data.address.value : this.address,
       type: data.type.present ? data.type.value : this.type,
+      supplierName: data.supplierName.present
+          ? data.supplierName.value
+          : this.supplierName,
+      supplierPhone: data.supplierPhone.present
+          ? data.supplierPhone.value
+          : this.supplierPhone,
     );
   }
 
@@ -224,14 +286,16 @@ class SheltersTableData extends DataClass
           ..write('longitude: $longitude, ')
           ..write('description: $description, ')
           ..write('address: $address, ')
-          ..write('type: $type')
+          ..write('type: $type, ')
+          ..write('supplierName: $supplierName, ')
+          ..write('supplierPhone: $supplierPhone')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, latitude, longitude, description, address, type);
+  int get hashCode => Object.hash(id, latitude, longitude, description, address,
+      type, supplierName, supplierPhone);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -241,7 +305,9 @@ class SheltersTableData extends DataClass
           other.longitude == this.longitude &&
           other.description == this.description &&
           other.address == this.address &&
-          other.type == this.type);
+          other.type == this.type &&
+          other.supplierName == this.supplierName &&
+          other.supplierPhone == this.supplierPhone);
 }
 
 class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
@@ -251,6 +317,8 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
   final Value<String> description;
   final Value<String> address;
   final Value<ShelterType> type;
+  final Value<String> supplierName;
+  final Value<String> supplierPhone;
   const SheltersTableCompanion({
     this.id = const Value.absent(),
     this.latitude = const Value.absent(),
@@ -258,6 +326,8 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
     this.description = const Value.absent(),
     this.address = const Value.absent(),
     this.type = const Value.absent(),
+    this.supplierName = const Value.absent(),
+    this.supplierPhone = const Value.absent(),
   });
   SheltersTableCompanion.insert({
     this.id = const Value.absent(),
@@ -266,6 +336,8 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
     required String description,
     required String address,
     required ShelterType type,
+    this.supplierName = const Value.absent(),
+    this.supplierPhone = const Value.absent(),
   })  : latitude = Value(latitude),
         longitude = Value(longitude),
         description = Value(description),
@@ -278,6 +350,8 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
     Expression<String>? description,
     Expression<String>? address,
     Expression<int>? type,
+    Expression<String>? supplierName,
+    Expression<String>? supplierPhone,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -286,6 +360,8 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       if (description != null) 'description': description,
       if (address != null) 'address': address,
       if (type != null) 'type': type,
+      if (supplierName != null) 'supplier_name': supplierName,
+      if (supplierPhone != null) 'supplier_phone': supplierPhone,
     });
   }
 
@@ -295,7 +371,9 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       Value<double>? longitude,
       Value<String>? description,
       Value<String>? address,
-      Value<ShelterType>? type}) {
+      Value<ShelterType>? type,
+      Value<String>? supplierName,
+      Value<String>? supplierPhone}) {
     return SheltersTableCompanion(
       id: id ?? this.id,
       latitude: latitude ?? this.latitude,
@@ -303,6 +381,8 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       description: description ?? this.description,
       address: address ?? this.address,
       type: type ?? this.type,
+      supplierName: supplierName ?? this.supplierName,
+      supplierPhone: supplierPhone ?? this.supplierPhone,
     );
   }
 
@@ -328,6 +408,12 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       map['type'] =
           Variable<int>($SheltersTableTable.$convertertype.toSql(type.value));
     }
+    if (supplierName.present) {
+      map['supplier_name'] = Variable<String>(supplierName.value);
+    }
+    if (supplierPhone.present) {
+      map['supplier_phone'] = Variable<String>(supplierPhone.value);
+    }
     return map;
   }
 
@@ -339,7 +425,9 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
           ..write('longitude: $longitude, ')
           ..write('description: $description, ')
           ..write('address: $address, ')
-          ..write('type: $type')
+          ..write('type: $type, ')
+          ..write('supplierName: $supplierName, ')
+          ..write('supplierPhone: $supplierPhone')
           ..write(')'))
         .toString();
   }
@@ -364,6 +452,8 @@ typedef $$SheltersTableTableCreateCompanionBuilder = SheltersTableCompanion
   required String description,
   required String address,
   required ShelterType type,
+  Value<String> supplierName,
+  Value<String> supplierPhone,
 });
 typedef $$SheltersTableTableUpdateCompanionBuilder = SheltersTableCompanion
     Function({
@@ -373,6 +463,8 @@ typedef $$SheltersTableTableUpdateCompanionBuilder = SheltersTableCompanion
   Value<String> description,
   Value<String> address,
   Value<ShelterType> type,
+  Value<String> supplierName,
+  Value<String> supplierPhone,
 });
 
 class $$SheltersTableTableFilterComposer
@@ -403,6 +495,12 @@ class $$SheltersTableTableFilterComposer
       $composableBuilder(
           column: $table.type,
           builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<String> get supplierName => $composableBuilder(
+      column: $table.supplierName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get supplierPhone => $composableBuilder(
+      column: $table.supplierPhone, builder: (column) => ColumnFilters(column));
 }
 
 class $$SheltersTableTableOrderingComposer
@@ -431,6 +529,14 @@ class $$SheltersTableTableOrderingComposer
 
   ColumnOrderings<int> get type => $composableBuilder(
       column: $table.type, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get supplierName => $composableBuilder(
+      column: $table.supplierName,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get supplierPhone => $composableBuilder(
+      column: $table.supplierPhone,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$SheltersTableTableAnnotationComposer
@@ -459,6 +565,12 @@ class $$SheltersTableTableAnnotationComposer
 
   GeneratedColumnWithTypeConverter<ShelterType, int> get type =>
       $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get supplierName => $composableBuilder(
+      column: $table.supplierName, builder: (column) => column);
+
+  GeneratedColumn<String> get supplierPhone => $composableBuilder(
+      column: $table.supplierPhone, builder: (column) => column);
 }
 
 class $$SheltersTableTableTableManager extends RootTableManager<
@@ -493,6 +605,8 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             Value<String> description = const Value.absent(),
             Value<String> address = const Value.absent(),
             Value<ShelterType> type = const Value.absent(),
+            Value<String> supplierName = const Value.absent(),
+            Value<String> supplierPhone = const Value.absent(),
           }) =>
               SheltersTableCompanion(
             id: id,
@@ -501,6 +615,8 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             description: description,
             address: address,
             type: type,
+            supplierName: supplierName,
+            supplierPhone: supplierPhone,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
@@ -509,6 +625,8 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             required String description,
             required String address,
             required ShelterType type,
+            Value<String> supplierName = const Value.absent(),
+            Value<String> supplierPhone = const Value.absent(),
           }) =>
               SheltersTableCompanion.insert(
             id: id,
@@ -517,6 +635,8 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             description: description,
             address: address,
             type: type,
+            supplierName: supplierName,
+            supplierPhone: supplierPhone,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))

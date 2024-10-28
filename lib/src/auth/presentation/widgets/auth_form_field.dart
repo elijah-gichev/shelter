@@ -7,9 +7,9 @@ class AuthFormField extends StatelessWidget {
   const AuthFormField({
     required this.textController,
     required this.hintText,
-    required this.inputFormatters,
     required this.onReset,
     required this.hasSuffixIcon,
+    this.inputFormatters,
     this.errorText,
     this.keyboardType,
     super.key,
@@ -21,7 +21,7 @@ class AuthFormField extends StatelessWidget {
 
   final String? errorText;
 
-  final List<TextInputFormatter> inputFormatters;
+  final List<TextInputFormatter>? inputFormatters;
 
   final bool hasSuffixIcon;
 

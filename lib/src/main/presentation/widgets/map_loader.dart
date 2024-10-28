@@ -19,7 +19,7 @@ class _MapLoaderState extends State<MapLoader> {
   late final loc = AppStrings.of(context);
 
   final _textStyle = const TextStyle(
-    color: AppColors.greenColor,
+    color: AppColors.textGreyColor,
     fontSize: 16,
     fontWeight: FontWeight.w800,
   );
@@ -57,7 +57,7 @@ class _MapLoaderState extends State<MapLoader> {
   TextSpan _buildDot(bool draw) {
     return TextSpan(
       text: '.',
-      style: _textStyle.copyWith(color: draw ? AppColors.greenColor : Colors.white),
+      style: _textStyle.copyWith(color: draw ? AppColors.textGreyColor : Colors.white),
     );
   }
 

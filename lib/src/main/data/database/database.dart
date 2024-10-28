@@ -12,6 +12,8 @@ class SheltersTable extends Table {
   TextColumn get description => text()();
   TextColumn get address => text()();
   IntColumn get type => intEnum<ShelterType>()();
+  TextColumn get supplierName => text().withDefault(const Constant(''))();
+  TextColumn get supplierPhone => text().withDefault(const Constant(''))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -26,7 +28,22 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration {
+    return MigrationStrategy(
+      onCreate: (m) async {
+        await m.createAll();
+      },
+      onUpgrade: (m, from, to) async {
+        if (from < 2) {
+          await m.addColumn(sheltersTable, sheltersTable.supplierName);
+          await m.addColumn(sheltersTable, sheltersTable.supplierPhone);
+        }
+      },
+    );
+  }
 
   static QueryExecutor _openConnection() {
     // driftDatabase from package:drift_flutter stores the database in

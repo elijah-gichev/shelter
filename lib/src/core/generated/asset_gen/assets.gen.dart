@@ -25,6 +25,10 @@ class $AssetsCaGen {
 class $AssetsPngGen {
   const $AssetsPngGen();
 
+  /// File path: assets/png/address_geo_icon.png
+  AssetGenImage get addressGeoIcon =>
+      const AssetGenImage('assets/png/address_geo_icon.png');
+
   /// File path: assets/png/basement_shelter_icon.png
   AssetGenImage get basementShelterIcon =>
       const AssetGenImage('assets/png/basement_shelter_icon.png');
@@ -43,6 +47,10 @@ class $AssetsPngGen {
 
   /// File path: assets/png/geo_icon.png
   AssetGenImage get geoIcon => const AssetGenImage('assets/png/geo_icon.png');
+
+  /// File path: assets/png/me_map_image.png
+  AssetGenImage get meMapImage =>
+      const AssetGenImage('assets/png/me_map_image.png');
 
   /// File path: assets/png/menu_icon.png
   AssetGenImage get menuIcon => const AssetGenImage('assets/png/menu_icon.png');
@@ -78,6 +86,10 @@ class $AssetsPngGen {
   /// File path: assets/png/plus_icon.png
   AssetGenImage get plusIcon => const AssetGenImage('assets/png/plus_icon.png');
 
+  /// File path: assets/png/target_map_image.png
+  AssetGenImage get targetMapImage =>
+      const AssetGenImage('assets/png/target_map_image.png');
+
   /// File path: assets/png/vk_icon.png
   AssetGenImage get vkIcon => const AssetGenImage('assets/png/vk_icon.png');
 
@@ -87,11 +99,13 @@ class $AssetsPngGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+        addressGeoIcon,
         basementShelterIcon,
         dangerImg,
         entranceShelterIcon,
         filterIcon,
         geoIcon,
+        meMapImage,
         menuIcon,
         minusIcon,
         modularShelterIcon,
@@ -101,6 +115,7 @@ class $AssetsPngGen {
         onboarding3Img,
         onboarding4Img,
         plusIcon,
+        targetMapImage,
         vkIcon,
         yandexIcon
       ];

@@ -47,6 +47,8 @@ class SheltersStorage {
       latitude: sheltersTableData.latitude,
       longitude: sheltersTableData.longitude,
       type: sheltersTableData.type,
+      supplierName: sheltersTableData.supplierName,
+      supplierPhone: sheltersTableData.supplierPhone,
     );
   }
 
@@ -58,6 +60,8 @@ class SheltersStorage {
       type: shelter.type,
       address: shelter.address,
       description: shelter.description,
+      supplierName: Value(shelter.supplierName),
+      supplierPhone: Value(shelter.supplierPhone),
     );
   }
 }
