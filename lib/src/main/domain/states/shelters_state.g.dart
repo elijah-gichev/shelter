@@ -128,13 +128,13 @@ mixin _$SheltersState on _SheltersStateBase, Store {
       Atom(name: '_SheltersStateBase._route', context: context);
 
   @override
-  ObservableList<MapObject<dynamic>> get _route {
+  ObservableList<PolylineMapObject> get _route {
     _$_routeAtom.reportRead();
     return super._route;
   }
 
   @override
-  set _route(ObservableList<MapObject<dynamic>> value) {
+  set _route(ObservableList<PolylineMapObject> value) {
     _$_routeAtom.reportWrite(value, super._route, () {
       super._route = value;
     });
@@ -237,6 +237,22 @@ mixin _$SheltersState on _SheltersStateBase, Store {
     });
   }
 
+  late final _$_currentZoomAtom =
+      Atom(name: '_SheltersStateBase._currentZoom', context: context);
+
+  @override
+  double? get _currentZoom {
+    _$_currentZoomAtom.reportRead();
+    return super._currentZoom;
+  }
+
+  @override
+  set _currentZoom(double? value) {
+    _$_currentZoomAtom.reportWrite(value, super._currentZoom, () {
+      super._currentZoom = value;
+    });
+  }
+
   late final _$reloadActiveSheltersAsyncAction =
       AsyncAction('_SheltersStateBase.reloadActiveShelters', context: context);
 
@@ -259,9 +275,11 @@ mixin _$SheltersState on _SheltersStateBase, Store {
 
   @override
   Future<void> loadVisibleShelters(
-      {required Point topLeft, required Point bottomRight}) {
-    return _$loadVisibleSheltersAsyncAction.run(() =>
-        super.loadVisibleShelters(topLeft: topLeft, bottomRight: bottomRight));
+      {required Point topLeft,
+      required Point bottomRight,
+      required double? currentZoom}) {
+    return _$loadVisibleSheltersAsyncAction.run(() => super.loadVisibleShelters(
+        topLeft: topLeft, bottomRight: bottomRight, currentZoom: currentZoom));
   }
 
   late final _$toggleFilterShelterTypeAsyncAction = AsyncAction(

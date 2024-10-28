@@ -220,6 +220,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                       await sheltersState.loadVisibleShelters(
                         topLeft: region.topLeft,
                         bottomRight: region.bottomRight,
+                        currentZoom: cameraPosition.zoom,
                       );
                     }
                   },

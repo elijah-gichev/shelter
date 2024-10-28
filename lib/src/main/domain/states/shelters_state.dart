@@ -68,11 +68,19 @@ abstract class _SheltersStateBase with Store {
 
   @observable
   // ignore: prefer_final_fields
-  ObservableList<MapObject<dynamic>> _route = ObservableList();
+  ObservableList<PolylineMapObject> _route = ObservableList();
 
   @observable
   // ignore: prefer_final_fields
   ObservableList<PlacemarkMapObject> _placemarksNearRoute = ObservableList();
+
+  @observable
+  // ignore: prefer_final_fields
+  PlacemarkMapObject? _mePlacemark;
+
+  @observable
+  // ignore: prefer_final_fields
+  PlacemarkMapObject? _targetPlacemark;
 
   @observable
   ExecuteStatus _loadStatus = ExecuteStatus.undefined;
@@ -92,14 +100,17 @@ abstract class _SheltersStateBase with Store {
   @observable
   Point? _lastBottomRight;
 
+  @observable
+  double? _currentZoom;
+
   @computed
   List<MapObject<dynamic>> get placemarks {
-    if (_cluster != null) {
-      return [_cluster!, ..._route];
+    if (_cluster != null && _currentZoom != null && _currentZoom! >= _clusterizationZoomLevel) {
+      return [..._visibleShelterPlacemarks.take(_maxObjects), ..._route];
     }
 
     if (_cluster != null) {
-      return [_cluster!];
+      return [_cluster!, ..._route];
     }
 
     return [];
@@ -167,7 +178,10 @@ abstract class _SheltersStateBase with Store {
         await loadVisibleShelters(
           topLeft: lastTopLeft,
           bottomRight: lastBottomRight,
+          currentZoom: _currentZoom,
         );
+
+        await _drawPlacemarksNearRoute();
       }
 
       return;
@@ -251,6 +265,7 @@ abstract class _SheltersStateBase with Store {
   Future<void> loadVisibleShelters({
     required Point topLeft,
     required Point bottomRight,
+    required double? currentZoom,
   }) async {
     if (_visibleLoadStatus.isLoading) {
       return;
@@ -258,10 +273,13 @@ abstract class _SheltersStateBase with Store {
 
     _lastTopLeft = topLeft;
     _lastBottomRight = bottomRight;
+    _currentZoom = currentZoom;
 
     _visibleLoadStatus = ExecuteStatus.loading;
 
-    bool isNotPlacemarksNearRoute(PlacemarkMapObject s) => _placemarksNearRoute.firstWhereOrNull((s2) => s2.mapId == s.mapId) == null;
+    _mePlacemark = mePlacemarkBuilder!.call(cameraPoint);
+
+    bool isPlacemarksNearRoute(PlacemarkMapObject s) => _placemarksNearRoute.firstWhereOrNull((s2) => s2.mapId == s.mapId) != null;
 
     bool isPointInRegion(Point p) => _isPointInRegion(
           point: p,
@@ -271,16 +289,14 @@ abstract class _SheltersStateBase with Store {
 
     _visibleShelterPlacemarks
       ..removeWhere(
-        (s) => !isPointInRegion(s.point) && isNotPlacemarksNearRoute(s),
+        (s) => !isPointInRegion(s.point) && !isPlacemarksNearRoute(s),
       )
       ..addAll(
-        _shelterPlacemarks
-            .where(
-              (s) => isPointInRegion(s.point),
-            )
-            .where(isNotPlacemarksNearRoute),
+        _shelterPlacemarks.where(
+          (s) => isPointInRegion(s.point) && !isPlacemarksNearRoute(s),
+        ),
       )
-      ..add(mePlacemarkBuilder!.call(cameraPoint));
+      ..add(_mePlacemark!);
 
     _buildCluster();
 
@@ -329,8 +345,6 @@ abstract class _SheltersStateBase with Store {
 
     final drivingSessionResult = await resultWithSession.$2;
 
-    final routePoints = drivingSessionResult.routes?.firstOrNull?.geometry.points;
-
     drivingSessionResult.routes?.asMap().forEach(
       (i, route) {
         _route.add(
@@ -346,12 +360,7 @@ abstract class _SheltersStateBase with Store {
       },
     );
 
-    if (routePoints != null) {
-      await _drawPlacemarksNearRoute(
-        routePoints: routePoints,
-        toPoint: toPoint,
-      );
-    }
+    await _drawPlacemarksNearRoute();
 
     _visibleLoadStatus = ExecuteStatus.success;
   }
@@ -360,6 +369,7 @@ abstract class _SheltersStateBase with Store {
   Future<void> clearRoute() async {
     _route.clear();
     _placemarksNearRoute.clear();
+    _visibleShelterPlacemarks.remove(_targetPlacemark!);
 
     final lastTopLeft = _lastTopLeft;
     final lastBottomRight = _lastBottomRight;
@@ -367,14 +377,47 @@ abstract class _SheltersStateBase with Store {
       await loadVisibleShelters(
         topLeft: lastTopLeft,
         bottomRight: lastBottomRight,
+        currentZoom: _currentZoom,
       );
     }
   }
 
-  Future<void> _drawPlacemarksNearRoute({
-    required List<Point> routePoints,
-    required Point toPoint,
-  }) async {
+  Future<void> _drawPlacemarksNearRoute() async {
+    final routePoints = _route.firstOrNull?.polyline.points;
+
+    if (routePoints == null) {
+      return;
+    }
+
+    _placemarksNearRoute.clear();
+
+    // _fillPlacemarksNearRouteV1(routePoints);
+
+    _fillPlacemarksNearRouteV2(routePoints);
+
+    final imageByteData = await _buildNearRoutePlacemark();
+
+    _targetPlacemark = targetPlacemarkBuilder!.call(routePoints.last);
+
+    _visibleShelterPlacemarks
+      ..removeAll(_placemarksNearRoute)
+      ..addAll(
+        _placemarksNearRoute.map(
+          (p) => p.copyWith(
+            icon: PlacemarkIcon.single(
+              PlacemarkIconStyle(
+                image: BitmapDescriptor.fromBytes(imageByteData),
+              ),
+            ),
+          ),
+        ),
+      )
+      ..add(_targetPlacemark!);
+
+    _buildCluster();
+  }
+
+  void _fillPlacemarksNearRouteV1(List<Point> routePoints) {
     double minLat = double.maxFinite;
     double maxLat = -double.maxFinite;
     double minLng = double.maxFinite;
@@ -396,25 +439,29 @@ abstract class _SheltersStateBase with Store {
         _placemarksNearRoute.add(p);
       }
     }
+  }
 
-    final imageByteData = await _buildNearRoutePlacemark();
+  void _fillPlacemarksNearRouteV2(List<Point> routePoints) {
+    const delta = 0.001;
 
-    _visibleShelterPlacemarks
-      ..removeAll(_placemarksNearRoute)
-      ..addAll(
-        _placemarksNearRoute.map(
-          (p) => p.copyWith(
-            icon: PlacemarkIcon.single(
-              PlacemarkIconStyle(
-                image: BitmapDescriptor.fromBytes(imageByteData),
-              ),
-            ),
-          ),
-        ),
-      )
-      ..add(targetPlacemarkBuilder!.call(toPoint));
+    final uniquePlacemarks = <PlacemarkMapObject>{};
 
-    _buildCluster();
+    for (final point in routePoints) {
+      final topLeft = Point(latitude: point.latitude - delta, longitude: point.longitude + delta);
+      final bottomRight = Point(latitude: point.latitude + delta, longitude: point.longitude - delta);
+
+      for (final p in _shelterPlacemarks) {
+        if (_isPointInRegion(
+          point: p.point,
+          topLeft: topLeft,
+          bottomRight: bottomRight,
+        )) {
+          uniquePlacemarks.add(p);
+        }
+      }
+    }
+
+    _placemarksNearRoute.addAll(uniquePlacemarks);
   }
 
   bool _isPointInRegion({

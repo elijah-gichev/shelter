@@ -11,8 +11,8 @@ extension PoiDtoExtensions on PoiDto {
       latitude: lat!.toDouble(),
       longitude: lon!.toDouble(),
       type: poiType!.toType(),
-      supplierName: supplier!.name!,
-      supplierPhone: supplier!.mobile!,
+      supplierName: supplier?.name ?? '',
+      supplierPhone: supplier?.mobile ?? '',
     );
   }
 }
