@@ -71,6 +71,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       color: Colors.black,
                     ),
+                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 5),
                   Text(
@@ -80,6 +81,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                       fontWeight: FontWeight.w400,
                       color: Colors.black,
                     ),
+                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
                   Text(
@@ -89,6 +91,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                       fontWeight: FontWeight.w400,
                       color: Colors.black,
                     ),
+                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
                   Text(
@@ -98,6 +101,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                       fontWeight: FontWeight.w400,
                       color: Colors.black,
                     ),
+                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
                   Container(

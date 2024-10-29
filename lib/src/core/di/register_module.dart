@@ -5,6 +5,7 @@ import 'package:injectable/injectable.dart';
 import 'package:messages_api/messages_api.dart' as messages_api;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shelters_api/shelters_api.dart' as shelters_api;
+import 'package:yandex_geocoder/yandex_geocoder.dart';
 
 @module
 abstract class RegisterModule {
@@ -16,6 +17,9 @@ abstract class RegisterModule {
 
   @lazySingleton
   DioClient get dioClient => _dioClient;
+
+  @lazySingleton
+  YandexGeocoder get geocoder => YandexGeocoder(apiKey: 'dc7b49ae-204e-446e-a0f2-89608095f72a');
 
   // Data
   auth_api.AuthControllerApi get authApi => auth_api.AuthControllerApi(_dioClient.dio, auth_api.standardSerializers);

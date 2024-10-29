@@ -9,6 +9,7 @@ import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
 import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:belgorod_shelter/src/main/data/storage/shelters_storage.dart';
+import 'package:belgorod_shelter/src/main/domain/models/point_with_address.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter_type.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/geo_repository.dart';
@@ -107,6 +108,12 @@ abstract class _SheltersStateBase with Store {
   @observable
   double? _currentZoom;
 
+  @observable
+  PointWithAddress? _fromRoutePoint;
+
+  @observable
+  PointWithAddress? _toRoutePoint;
+
   @computed
   List<MapObject<dynamic>> get placemarks {
     if (_cluster != null && _currentZoom != null && _currentZoom! >= _clusterizationZoomLevel) {
@@ -119,6 +126,12 @@ abstract class _SheltersStateBase with Store {
 
     return [];
   }
+
+  @computed
+  PointWithAddress? get fromRoutePoint => _fromRoutePoint;
+
+  @computed
+  PointWithAddress? get toRoutePoint => _toRoutePoint;
 
   @computed
   bool get hasRoute => _route.isNotEmpty;
@@ -322,9 +335,54 @@ abstract class _SheltersStateBase with Store {
   }
 
   @action
+  Future<void> buildSearchRoute({
+    required String fromAddress,
+    required String toAddress,
+  }) async {
+    if (_visibleLoadStatus.isLoading) {
+      return;
+    }
+
+    _visibleLoadStatus = ExecuteStatus.loading;
+
+    final fromPointResult = await geoRepository.getYandexPointFromAddress(fromAddress);
+    final toPointResult = await geoRepository.getYandexPointFromAddress(toAddress);
+
+    Point? fromPoint;
+    Point? toPoint;
+
+    switch (fromPointResult) {
+      case SuccessResult<Point>(:final value):
+        fromPoint = value;
+        break;
+      case FailedResult<Point>():
+        _visibleLoadStatus = ExecuteStatus.failed;
+        return;
+    }
+
+    switch (toPointResult) {
+      case SuccessResult<Point>(:final value):
+        toPoint = value;
+        break;
+      case FailedResult<Point>():
+        _visibleLoadStatus = ExecuteStatus.failed;
+        return;
+    }
+
+    await buildRoute(
+      fromPoint: fromPoint,
+      toPoint: toPoint,
+      fromAddress: fromAddress,
+      toAddress: toAddress,
+    );
+  }
+
+  @action
   Future<void> buildRoute({
     required Point fromPoint,
     required Point toPoint,
+    String? fromAddress,
+    String? toAddress,
   }) async {
     if (_visibleLoadStatus.isLoading) {
       return;
@@ -366,19 +424,35 @@ abstract class _SheltersStateBase with Store {
 
     await _drawPlacemarksNearRoute();
 
-    // final addressSessionResult = await YandexSearch.searchByPoint(
-    //   point: toPoint,
-    //   zoom: _currentZoom?.toInt(),
-    //   searchOptions: const SearchOptions(
-    //     searchType: SearchType.geo,
-    //     geometry: false,
-    //     resultPageSize: 1,
-    //   ),
-    // );
+    if (fromAddress != null) {
+      _fromRoutePoint = PointWithAddress(point: fromPoint, address: fromAddress);
+    } else {
+      final addressResult = await geoRepository.getYandexAddressFromPoint(fromPoint);
 
-    // final res = await addressSessionResult.$2;
+      switch (addressResult) {
+        case SuccessResult<String>(:final value):
+          _fromRoutePoint = PointWithAddress(point: fromPoint, address: value);
+          break;
+        case FailedResult<String>():
+          _fromRoutePoint = PointWithAddress(point: fromPoint, address: null);
+          break;
+      }
+    }
 
-    // final address = res.items?.first;
+    if (toAddress != null) {
+      _toRoutePoint = PointWithAddress(point: toPoint, address: toAddress);
+    } else {
+      final addressResult = await geoRepository.getYandexAddressFromPoint(toPoint);
+
+      switch (addressResult) {
+        case SuccessResult<String>(:final value):
+          _toRoutePoint = PointWithAddress(point: toPoint, address: value);
+          break;
+        case FailedResult<String>():
+          _toRoutePoint = PointWithAddress(point: toPoint, address: null);
+          break;
+      }
+    }
 
     _visibleLoadStatus = ExecuteStatus.success;
   }
@@ -435,31 +509,6 @@ abstract class _SheltersStateBase with Store {
       ..add(_targetPlacemark!);
 
     _buildCluster();
-  }
-
-  // ignore: unused_element
-  void _fillPlacemarksNearRouteV1(List<Point> routePoints) {
-    double minLat = double.maxFinite;
-    double maxLat = -double.maxFinite;
-    double minLng = double.maxFinite;
-    double maxLng = -double.maxFinite;
-
-    for (final point in routePoints) {
-      minLat = math.min(minLat, point.latitude);
-      maxLat = math.max(maxLat, point.latitude);
-      minLng = math.min(minLng, point.longitude);
-      maxLng = math.max(maxLng, point.longitude);
-    }
-
-    for (final p in _visibleShelterPlacemarks) {
-      if (_isPointInRegion(
-        point: Point(latitude: p.point.latitude, longitude: p.point.longitude),
-        topLeft: Point(latitude: minLat, longitude: minLng),
-        bottomRight: Point(latitude: maxLat, longitude: maxLng),
-      )) {
-        _placemarksNearRoute.add(p);
-      }
-    }
   }
 
   Future<void> _fillPlacemarksNearRouteV2(List<Point> routePoints) async {

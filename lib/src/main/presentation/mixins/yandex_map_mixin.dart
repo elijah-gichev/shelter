@@ -56,7 +56,7 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
       ),
       opacity: 1,
       onTap: (mapObject, point) async {
-        if (_isInfoBottomSheetOpened || sheltersState.hasRoute) {
+        if (_isInfoBottomSheetOpened) {
           return;
         }
 
@@ -74,6 +74,7 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
             sheltersState.buildRoute(
               fromPoint: sheltersState.cameraPoint,
               toPoint: targetPoint,
+              toAddress: shelter.address,
             );
 
             context.router.maybePop();

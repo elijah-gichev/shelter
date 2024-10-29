@@ -1,30 +1,27 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
+import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/address_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:provider/provider.dart';
 
 class BuildRouteBottomSheet extends StatefulWidget {
   const BuildRouteBottomSheet({
-    required this.onBuildRoute,
     super.key,
   });
 
-  final VoidCallback onBuildRoute;
-
   static Future<void> show(
-    BuildContext context, {
-    required VoidCallback onBuildRoute,
-  }) =>
+    BuildContext context,
+  ) =>
       showModalBottomSheet(
         useSafeArea: true,
         barrierColor: Colors.black.withOpacity(0.15),
         backgroundColor: Colors.transparent,
         isScrollControlled: true,
         context: context,
-        builder: (context) => BuildRouteBottomSheet(
-          onBuildRoute: onBuildRoute,
-        ),
+        builder: (context) => const BuildRouteBottomSheet(),
       );
 
   @override
@@ -36,11 +33,27 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
 
   late final TextEditingController toAddressController;
 
+  late final SheltersState sheltersState = context.read();
+
   @override
   void initState() {
     fromAddressController = TextEditingController();
     toAddressController = TextEditingController();
     super.initState();
+  }
+
+  Future<void> _onBuildRoute() async {
+    final fromAddress = fromAddressController.text;
+    final toAddress = toAddressController.text;
+
+    await sheltersState.buildSearchRoute(
+      fromAddress: fromAddress,
+      toAddress: toAddress,
+    );
+
+    if (mounted) {
+      await context.router.maybePop();
+    }
   }
 
   @override
@@ -64,6 +77,7 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
         ),
         child: Observer(
           builder: (context) {
+            final isLoading = sheltersState.visibleLoadStatus.isLoading;
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,7 +101,7 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       backgroundColor: AppColors.lightBlueColor,
                     ),
-                    onPressed: widget.onBuildRoute,
+                    onPressed: isLoading ? null : _onBuildRoute,
                     child: Text(loc.buildRoute),
                   ),
                 ),

@@ -15,6 +15,7 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:messages_api/messages_api.dart' as _i1;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 import 'package:shelters_api/shelters_api.dart' as _i332;
+import 'package:yandex_geocoder/yandex_geocoder.dart' as _i611;
 
 import '../../auth/data/storage/token_storage.dart' as _i612;
 import '../../auth/domain/repositories/auth_repository.dart' as _i937;
@@ -52,15 +53,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i332.PoiControllerApi>(() => registerModule.sheltersApi);
     gh.factory<_i1.MessageControllerApi>(() => registerModule.messagesApi);
     gh.singleton<_i817.AppDatabase>(() => _i817.AppDatabase());
-    gh.singleton<_i849.GeoRepository>(() => _i849.GeoRepository());
     gh.lazySingleton<_i895.Connectivity>(() => registerModule.connectivity);
     gh.lazySingleton<_i59.DioClient>(() => registerModule.dioClient);
+    gh.lazySingleton<_i611.YandexGeocoder>(() => registerModule.geocoder);
     gh.singleton<_i215.ConnectionService>(
         () => _i215.ConnectionService(gh<_i895.Connectivity>()));
     gh.singleton<_i591.SheltersStorage>(
         () => _i591.SheltersStorage(gh<_i817.AppDatabase>()));
     gh.singleton<_i717.SheltersRepository>(
         () => _i717.SheltersRepository(gh<_i332.PoiControllerApi>()));
+    gh.singleton<_i849.GeoRepository>(
+        () => _i849.GeoRepository(gh<_i611.YandexGeocoder>()));
     gh.singleton<_i715.LaunchStorage>(
         () => _i715.LaunchStorage(gh<_i460.SharedPreferences>()));
     gh.singleton<_i937.AuthRepository>(() => _i937.AuthRepository(
