@@ -76,6 +76,10 @@ abstract class _SheltersStateBase with Store {
 
   @observable
   // ignore: prefer_final_fields
+  ObservableList<PlacemarkMapObject> _areaPlacemarksNearRoute = ObservableList();
+
+  @observable
+  // ignore: prefer_final_fields
   PlacemarkMapObject? _mePlacemark;
 
   @observable
@@ -362,6 +366,20 @@ abstract class _SheltersStateBase with Store {
 
     await _drawPlacemarksNearRoute();
 
+    // final addressSessionResult = await YandexSearch.searchByPoint(
+    //   point: toPoint,
+    //   zoom: _currentZoom?.toInt(),
+    //   searchOptions: const SearchOptions(
+    //     searchType: SearchType.geo,
+    //     geometry: false,
+    //     resultPageSize: 1,
+    //   ),
+    // );
+
+    // final res = await addressSessionResult.$2;
+
+    // final address = res.items?.first;
+
     _visibleLoadStatus = ExecuteStatus.success;
   }
 
@@ -370,6 +388,9 @@ abstract class _SheltersStateBase with Store {
     _route.clear();
     _placemarksNearRoute.clear();
     _visibleShelterPlacemarks.remove(_targetPlacemark!);
+
+    _visibleShelterPlacemarks.removeAll(_areaPlacemarksNearRoute);
+    _areaPlacemarksNearRoute.clear();
 
     final lastTopLeft = _lastTopLeft;
     final lastBottomRight = _lastBottomRight;
@@ -391,9 +412,7 @@ abstract class _SheltersStateBase with Store {
 
     _placemarksNearRoute.clear();
 
-    // _fillPlacemarksNearRouteV1(routePoints);
-
-    _fillPlacemarksNearRouteV2(routePoints);
+    await _fillPlacemarksNearRouteV2(routePoints);
 
     final imageByteData = await _buildNearRoutePlacemark();
 
@@ -412,11 +431,13 @@ abstract class _SheltersStateBase with Store {
           ),
         ),
       )
+      ..addAll(_areaPlacemarksNearRoute)
       ..add(_targetPlacemark!);
 
     _buildCluster();
   }
 
+  // ignore: unused_element
   void _fillPlacemarksNearRouteV1(List<Point> routePoints) {
     double minLat = double.maxFinite;
     double maxLat = -double.maxFinite;
@@ -441,14 +462,34 @@ abstract class _SheltersStateBase with Store {
     }
   }
 
-  void _fillPlacemarksNearRouteV2(List<Point> routePoints) {
-    const delta = 0.001;
+  Future<void> _fillPlacemarksNearRouteV2(List<Point> routePoints) async {
+    final delta = _calcDeltaDistance(routePoints);
+
+    final imageByteData = await _buildDotPlacemark();
 
     final uniquePlacemarks = <PlacemarkMapObject>{};
+
+    PlacemarkMapObject buildAreaPlacemark(Point point) {
+      return PlacemarkMapObject(
+        mapId: MapObjectId('${point.latitude} ${point.longitude}'),
+        point: point,
+        icon: PlacemarkIcon.single(
+          PlacemarkIconStyle(
+            image: BitmapDescriptor.fromBytes(imageByteData),
+          ),
+        ),
+        opacity: 1,
+      );
+    }
 
     for (final point in routePoints) {
       final topLeft = Point(latitude: point.latitude - delta, longitude: point.longitude + delta);
       final bottomRight = Point(latitude: point.latitude + delta, longitude: point.longitude - delta);
+
+      _areaPlacemarksNearRoute.addAll([
+        buildAreaPlacemark(topLeft),
+        buildAreaPlacemark(bottomRight),
+      ]);
 
       for (final p in _shelterPlacemarks) {
         if (_isPointInRegion(
@@ -464,6 +505,21 @@ abstract class _SheltersStateBase with Store {
     _placemarksNearRoute.addAll(uniquePlacemarks);
   }
 
+  double _calcDeltaDistance(List<Point> routePoints) {
+    const defaultDelta = 0.001;
+
+    double maxLatDelta = 0;
+    double maxLngDelta = 0;
+    for (int i = 0; i < routePoints.length - 1; i++) {
+      final currentPoint = routePoints[i];
+      final nextPoint = routePoints[i + 1];
+      maxLatDelta = math.max(maxLatDelta, (nextPoint.latitude - currentPoint.latitude).abs());
+      maxLngDelta = math.max(maxLngDelta, (nextPoint.longitude - currentPoint.longitude).abs());
+    }
+
+    return math.max(math.max(maxLatDelta, maxLngDelta), defaultDelta);
+  }
+
   bool _isPointInRegion({
     required Point point,
     required Point topLeft,
@@ -476,6 +532,24 @@ abstract class _SheltersStateBase with Store {
     }
 
     return false;
+  }
+
+  Future<Uint8List> _buildDotPlacemark() async {
+    final recorder = PictureRecorder();
+    final canvas = Canvas(recorder);
+    const h = 25.0;
+    const w = 25.0;
+    const size = Size(h, w);
+    final fillPaint = Paint()
+      ..color = Colors.black
+      ..style = PaintingStyle.fill;
+
+    canvas.drawRect(Rect.fromCenter(center: const Offset(0, 0), width: h, height: w), fillPaint);
+
+    final image = await recorder.endRecording().toImage(size.width.toInt(), size.height.toInt());
+    final pngBytes = await image.toByteData(format: ImageByteFormat.png);
+
+    return pngBytes!.buffer.asUint8List();
   }
 
   Future<Uint8List> _buildNearRoutePlacemark() async {
