@@ -19,7 +19,7 @@ abstract class RegisterModule {
   DioClient get dioClient => _dioClient;
 
   @lazySingleton
-  YandexGeocoder get geocoder => YandexGeocoder(apiKey: 'dc7b49ae-204e-446e-a0f2-89608095f72a');
+  YandexGeocoder get geocoder => YandexGeocoder(apiKey: '920c39bb-35a0-403e-b80c-2e23248dd015');
 
   // Data
   auth_api.AuthControllerApi get authApi => auth_api.AuthControllerApi(_dioClient.dio, auth_api.standardSerializers);
