@@ -7,6 +7,7 @@ import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/authentication_guard.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/onboarding_guard.dart';
+import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/geo_repository.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
@@ -38,7 +39,14 @@ class _AppState extends State<App> {
   @override
   void initState() {
     I<GeoRepository>().initialize();
+
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    I<ConnectionService>().close();
+    super.dispose();
   }
 
   @override

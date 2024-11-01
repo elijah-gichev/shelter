@@ -68,46 +68,48 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
           topRight: Radius.circular(16),
         ),
       ),
-      child: Padding(
-        padding: EdgeInsets.only(
-          top: 16,
-          left: 16,
-          right: 16,
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-        ),
-        child: Observer(
-          builder: (context) {
-            final isLoading = sheltersState.visibleLoadStatus.isLoading;
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AddressFormField(
-                  textController: fromAddressController,
-                  hintText: loc.from,
-                  onSuffixTap: () {},
-                ),
-                const SizedBox(height: 10),
-                AddressFormField(
-                  textController: toAddressController,
-                  hintText: loc.to,
-                ),
-                const SizedBox(height: 20),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.only(bottom: 20),
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      backgroundColor: AppColors.lightBlueColor,
-                    ),
-                    onPressed: isLoading ? null : _onBuildRoute,
-                    child: Text(loc.buildRoute),
+      child: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.only(
+            top: 16,
+            left: 16,
+            right: 16,
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: Observer(
+            builder: (context) {
+              final isLoading = sheltersState.visibleLoadStatus.isLoading;
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AddressFormField(
+                    textController: fromAddressController,
+                    hintText: loc.from,
+                    onSuffixTap: () {},
                   ),
-                ),
-              ],
-            );
-          },
+                  const SizedBox(height: 10),
+                  AddressFormField(
+                    textController: toAddressController,
+                    hintText: loc.to,
+                  ),
+                  const SizedBox(height: 20),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        backgroundColor: AppColors.lightBlueColor,
+                      ),
+                      onPressed: isLoading ? null : _onBuildRoute,
+                      child: Text(loc.buildRoute),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

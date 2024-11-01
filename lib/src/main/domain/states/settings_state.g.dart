@@ -41,6 +41,31 @@ mixin _$SettingsState on _SettingsStateBase, Store {
     return _$initAsyncAction.run(() => super.init());
   }
 
+  late final _$_SettingsStateBaseActionController =
+      ActionController(name: '_SettingsStateBase', context: context);
+
+  @override
+  void clear() {
+    final _$actionInfo = _$_SettingsStateBaseActionController.startAction(
+        name: '_SettingsStateBase.clear');
+    try {
+      return super.clear();
+    } finally {
+      _$_SettingsStateBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void _setIsOfflineMode(bool isConnected) {
+    final _$actionInfo = _$_SettingsStateBaseActionController.startAction(
+        name: '_SettingsStateBase._setIsOfflineMode');
+    try {
+      return super._setIsOfflineMode(isConnected);
+    } finally {
+      _$_SettingsStateBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''

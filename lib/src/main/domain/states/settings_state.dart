@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
 import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:injectable/injectable.dart';
@@ -18,6 +20,8 @@ abstract class _SettingsStateBase with Store {
 
   final ConnectionService connectionService;
 
+  late final StreamSubscription<bool> _hasConnectionSubscription;
+
   @observable
   bool _isOfflineMode = false;
 
@@ -26,17 +30,20 @@ abstract class _SettingsStateBase with Store {
 
   @action
   Future<void> init() async {
-    _isOfflineMode = await connectionService.isConnected();
+    final isConnected = await connectionService.isConnected();
+    _setIsOfflineMode(isConnected);
+
+    _hasConnectionSubscription = connectionService.hasConnectionStream.listen(_setIsOfflineMode);
   }
 
-  // @action
-  // Future<void> setIsOfflineMode({required bool isOfflineMode}) async {
-  //   _isOfflineMode = isOfflineMode;
-  //   await notificationsStorage.setIsOfflineMode(isOfflineMode: isOfflineMode);
-  // }
+  @action
+  void clear() {
+    connectionService.close();
+    _hasConnectionSubscription.cancel();
+  }
 
-  // @action
-  // Future<void> clear() async {
-  //   await notificationsStorage.clear();
-  // }
+  @action
+  void _setIsOfflineMode(bool isConnected) {
+    _isOfflineMode = !isConnected;
+  }
 }

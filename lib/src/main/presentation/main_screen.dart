@@ -3,6 +3,7 @@ import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:belgorod_shelter/src/core/utils/snackbar.dart';
+import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/mixins/yandex_map_mixin.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/build_route_bottom_sheet.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/current_route_info.dart';
@@ -13,6 +14,7 @@ import 'package:belgorod_shelter/src/main/presentation/widgets/right_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mobx/mobx.dart';
+import 'package:provider/provider.dart';
 import 'package:yandex_mapkit/yandex_mapkit.dart';
 
 @RoutePage()
@@ -25,6 +27,8 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> with YandexMapMixin {
   late final YandexMapController controller;
+
+  late final SettingsState settingsState = context.read();
 
   late final loc = AppStrings.of(context);
 
@@ -89,21 +93,23 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
   }
 
   Widget _buildRouteButton() {
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            backgroundColor: AppColors.lightBlueColor,
-          ),
-          onPressed: () {
-            BuildRouteBottomSheet.show(context);
-          },
-          child: Text(
-            loc.buildRoute,
+    return SafeArea(
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              backgroundColor: AppColors.lightBlueColor,
+            ),
+            onPressed: () {
+              BuildRouteBottomSheet.show(context);
+            },
+            child: Text(
+              loc.buildRoute,
+            ),
           ),
         ),
       ),
@@ -131,6 +137,9 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
         body: Observer(
           builder: (context) {
             final hasRoute = sheltersState.hasRoute;
+
+            final isOfflineMode = settingsState.isOfflineMode;
+
             if (sheltersState.loadStatus.isSuccess) {
               return Stack(
                 children: [
@@ -166,7 +175,8 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                     mapObjects: sheltersState.placemarks,
                   ),
                   _buildButtons(context),
-                  if (hasRoute) const CurrentRouteInfo() else _buildRouteButton(),
+                  if (!isOfflineMode)
+                    if (hasRoute) const CurrentRouteInfo() else _buildRouteButton(),
                 ],
               );
             }
