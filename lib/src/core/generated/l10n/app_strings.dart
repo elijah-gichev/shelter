@@ -290,6 +290,78 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Куда'**
   String get to;
+
+  /// No description provided for @notificationAboutRocketWarning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оповещения\nо ракетной\nопасности'**
+  String get notificationAboutRocketWarning;
+
+  /// No description provided for @reminderAboutRocketWarning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Памятка\nо действиях\nпри ракетной\nопасности'**
+  String get reminderAboutRocketWarning;
+
+  /// No description provided for @writeToSupport.
+  ///
+  /// In ru, this message translates to:
+  /// **'Написать в техподдержку'**
+  String get writeToSupport;
+
+  /// No description provided for @licenseAgreement.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лицензионное соглашение'**
+  String get licenseAgreement;
+
+  /// No description provided for @termsProcessingPersonalData.
+  ///
+  /// In ru, this message translates to:
+  /// **'Условия обработки персональных данных'**
+  String get termsProcessingPersonalData;
+
+  /// No description provided for @yourAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваш аккаунт'**
+  String get yourAccount;
+
+  /// No description provided for @offlineMode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оффлайн режим'**
+  String get offlineMode;
+
+  /// No description provided for @buildRouteNotAvailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'В данном режиме построение машрутов не доступно'**
+  String get buildRouteNotAvailable;
+
+  /// No description provided for @exit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти'**
+  String get exit;
+
+  /// No description provided for @areYouSureToExit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уверены, что хотите выйти?'**
+  String get areYouSureToExit;
+
+  /// No description provided for @yesExit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Да, выйти'**
+  String get yesExit;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отменить'**
+  String get cancel;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

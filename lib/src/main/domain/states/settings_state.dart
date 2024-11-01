@@ -20,26 +20,43 @@ abstract class _SettingsStateBase with Store {
 
   final ConnectionService connectionService;
 
-  late final StreamSubscription<bool> _hasConnectionSubscription;
+  StreamSubscription<bool>? _hasConnectionSubscription;
 
   @observable
   bool _isOfflineMode = false;
 
+  @observable
+  bool _isNotificationOn = false;
+
   @computed
   bool get isOfflineMode => _isOfflineMode;
 
+  @computed
+  bool get isNotificationOn => _isNotificationOn;
+
+  @computed
+  String? get phone => settingsStorage.getPhone();
+
   @action
   Future<void> init() async {
-    final isConnected = await connectionService.isConnected();
-    _setIsOfflineMode(isConnected);
+    _isNotificationOn = settingsStorage.getIsNotificationOnMode();
+
+    _setIsOfflineMode(await connectionService.isConnected());
 
     _hasConnectionSubscription = connectionService.hasConnectionStream.listen(_setIsOfflineMode);
   }
 
   @action
+  Future<void> switchNotificationOn(bool isOn) async {
+    await settingsStorage.setIsNotificationOn(isNotificationOn: isOn);
+
+    _isNotificationOn = isOn;
+  }
+
+  @action
   void clear() {
     connectionService.close();
-    _hasConnectionSubscription.cancel();
+    _hasConnectionSubscription?.cancel();
   }
 
   @action

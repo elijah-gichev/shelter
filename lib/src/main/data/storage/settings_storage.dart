@@ -7,26 +7,28 @@ class SettingsStorage {
   const SettingsStorage({
     required this.prefs,
   });
-  static const _offlineModeKey = 'offline_mode';
+  static const _notificationOnKey = 'notification_on';
 
   static const _updateDateKey = 'update_date';
+
+  static const _phoneKey = 'phone';
 
   static final _updateDateFormat = DateFormat('yyyy-MM-dd');
 
   final SharedPreferences prefs;
 
-  bool getIsOfflineMode() {
-    final isOfflineMode = prefs.getBool(_offlineModeKey);
+  bool getIsNotificationOnMode() {
+    final isNotificationOn = prefs.getBool(_notificationOnKey);
 
-    return isOfflineMode ?? false;
+    return isNotificationOn ?? false;
   }
 
-  Future<void> setIsOfflineMode({
-    required bool isOfflineMode,
+  Future<void> setIsNotificationOn({
+    required bool isNotificationOn,
   }) async {
     await prefs.setBool(
-      _offlineModeKey,
-      isOfflineMode,
+      _notificationOnKey,
+      isNotificationOn,
     );
   }
 
@@ -49,7 +51,24 @@ class SettingsStorage {
     );
   }
 
-  Future<void> clear() => prefs.remove(
-        _offlineModeKey,
-      );
+  String? getPhone() {
+    final phone = prefs.getString(_phoneKey);
+
+    return phone;
+  }
+
+  Future<void> setPhone({
+    required String phone,
+  }) async {
+    await prefs.setString(
+      _phoneKey,
+      phone,
+    );
+  }
+
+  Future<void> clear() async {
+    await prefs.remove(_notificationOnKey);
+    await prefs.remove(_updateDateKey);
+    await prefs.remove(_phoneKey);
+  }
 }

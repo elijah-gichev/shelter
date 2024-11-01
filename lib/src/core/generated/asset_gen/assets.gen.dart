@@ -67,6 +67,10 @@ class $AssetsPngGen {
   AssetGenImage get noDangerImg =>
       const AssetGenImage('assets/png/no_danger_img.png');
 
+  /// File path: assets/png/notification_danger_img.png
+  AssetGenImage get notificationDangerImg =>
+      const AssetGenImage('assets/png/notification_danger_img.png');
+
   /// File path: assets/png/onboarding1_img.png
   AssetGenImage get onboarding1Img =>
       const AssetGenImage('assets/png/onboarding1_img.png');
@@ -110,6 +114,7 @@ class $AssetsPngGen {
         minusIcon,
         modularShelterIcon,
         noDangerImg,
+        notificationDangerImg,
         onboarding1Img,
         onboarding2Img,
         onboarding3Img,

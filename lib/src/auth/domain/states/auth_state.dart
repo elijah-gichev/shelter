@@ -5,6 +5,7 @@ import 'package:belgorod_shelter/src/core/models/execute_status.dart';
 import 'package:belgorod_shelter/src/core/models/input_value.dart';
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
+import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mobx/mobx.dart';
 
@@ -22,11 +23,14 @@ abstract class _AuthStateBase with Store {
   _AuthStateBase({
     required this.authRepository,
     required this.tokenStorage,
+    required this.settingsStorage,
   });
 
   final AuthRepository authRepository;
 
   final TokenStorage tokenStorage;
+
+  final SettingsStorage settingsStorage;
 
   @observable
   InputValue<String?> _phone = const InputValue(null);
@@ -196,6 +200,7 @@ abstract class _AuthStateBase with Store {
     switch (result) {
       case SuccessResult():
         await tokenStorage.updateJWT(jwtToken: result.value);
+        await settingsStorage.setPhone(phone: phone);
         _confirmationStatus = ExecuteStatus.success;
         return;
       case FailedResult():
@@ -255,6 +260,13 @@ abstract class _AuthStateBase with Store {
         _socialLoginStatus = ExecuteStatus.failed;
         return;
     }
+  }
+
+  @action
+  Future<void> logout() async {
+    await tokenStorage.clear();
+
+    await settingsStorage.clear();
   }
 
   @action

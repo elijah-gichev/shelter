@@ -32,5 +32,17 @@
   "resetRoute": "Сбросить маршрут",
   "route": "Маршрут",
   "from": "Откуда",
-  "to": "Куда"
+  "to": "Куда",
+  "notificationAboutRocketWarning": "Оповещения\nо ракетной\nопасности",
+  "reminderAboutRocketWarning": "Памятка\nо действиях\nпри ракетной\nопасности",
+  "writeToSupport": "Написать в техподдержку",
+  "licenseAgreement": "Лицензионное соглашение",
+  "termsProcessingPersonalData": "Условия обработки персональных данных",
+  "yourAccount": "Ваш аккаунт",
+  "offlineMode": "Оффлайн режим",
+  "buildRouteNotAvailable": "В данном режиме построение машрутов не доступно",
+  "exit": "Выйти",
+  "areYouSureToExit": "Уверены, что хотите выйти?",
+  "yesExit": "Да, выйти",
+  "cancel": "Отменить"
 }

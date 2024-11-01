@@ -104,4 +104,40 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get to => 'Куда';
+
+  @override
+  String get notificationAboutRocketWarning => 'Оповещения\nо ракетной\nопасности';
+
+  @override
+  String get reminderAboutRocketWarning => 'Памятка\nо действиях\nпри ракетной\nопасности';
+
+  @override
+  String get writeToSupport => 'Написать в техподдержку';
+
+  @override
+  String get licenseAgreement => 'Лицензионное соглашение';
+
+  @override
+  String get termsProcessingPersonalData => 'Условия обработки персональных данных';
+
+  @override
+  String get yourAccount => 'Ваш аккаунт';
+
+  @override
+  String get offlineMode => 'Оффлайн режим';
+
+  @override
+  String get buildRouteNotAvailable => 'В данном режиме построение машрутов не доступно';
+
+  @override
+  String get exit => 'Выйти';
+
+  @override
+  String get areYouSureToExit => 'Уверены, что хотите выйти?';
+
+  @override
+  String get yesExit => 'Да, выйти';
+
+  @override
+  String get cancel => 'Отменить';
 }

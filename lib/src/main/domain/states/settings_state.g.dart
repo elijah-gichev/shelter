@@ -16,6 +16,19 @@ mixin _$SettingsState on _SettingsStateBase, Store {
       (_$isOfflineModeComputed ??= Computed<bool>(() => super.isOfflineMode,
               name: '_SettingsStateBase.isOfflineMode'))
           .value;
+  Computed<bool>? _$isNotificationOnComputed;
+
+  @override
+  bool get isNotificationOn => (_$isNotificationOnComputed ??= Computed<bool>(
+          () => super.isNotificationOn,
+          name: '_SettingsStateBase.isNotificationOn'))
+      .value;
+  Computed<String?>? _$phoneComputed;
+
+  @override
+  String? get phone => (_$phoneComputed ??= Computed<String?>(() => super.phone,
+          name: '_SettingsStateBase.phone'))
+      .value;
 
   late final _$_isOfflineModeAtom =
       Atom(name: '_SettingsStateBase._isOfflineMode', context: context);
@@ -33,12 +46,37 @@ mixin _$SettingsState on _SettingsStateBase, Store {
     });
   }
 
+  late final _$_isNotificationOnAtom =
+      Atom(name: '_SettingsStateBase._isNotificationOn', context: context);
+
+  @override
+  bool get _isNotificationOn {
+    _$_isNotificationOnAtom.reportRead();
+    return super._isNotificationOn;
+  }
+
+  @override
+  set _isNotificationOn(bool value) {
+    _$_isNotificationOnAtom.reportWrite(value, super._isNotificationOn, () {
+      super._isNotificationOn = value;
+    });
+  }
+
   late final _$initAsyncAction =
       AsyncAction('_SettingsStateBase.init', context: context);
 
   @override
   Future<void> init() {
     return _$initAsyncAction.run(() => super.init());
+  }
+
+  late final _$switchNotificationOnAsyncAction =
+      AsyncAction('_SettingsStateBase.switchNotificationOn', context: context);
+
+  @override
+  Future<void> switchNotificationOn(bool isOn) {
+    return _$switchNotificationOnAsyncAction
+        .run(() => super.switchNotificationOn(isOn));
   }
 
   late final _$_SettingsStateBaseActionController =
@@ -69,7 +107,9 @@ mixin _$SettingsState on _SettingsStateBase, Store {
   @override
   String toString() {
     return '''
-isOfflineMode: ${isOfflineMode}
+isOfflineMode: ${isOfflineMode},
+isNotificationOn: ${isNotificationOn},
+phone: ${phone}
     ''';
   }
 }
