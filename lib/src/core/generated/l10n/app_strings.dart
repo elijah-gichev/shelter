@@ -336,8 +336,14 @@ abstract class AppStrings {
   /// No description provided for @buildRouteNotAvailable.
   ///
   /// In ru, this message translates to:
-  /// **'В данном режиме построение машрутов не доступно'**
+  /// **'Построение машрутов не доступно'**
   String get buildRouteNotAvailable;
+
+  /// No description provided for @notificationsNotAvailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Получение оповещений не доступно'**
+  String get notificationsNotAvailable;
 
   /// No description provided for @exit.
   ///

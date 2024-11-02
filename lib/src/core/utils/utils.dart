@@ -9,6 +9,11 @@ mixin Utils {
 
   static const belgorodCenter = Point(latitude: 50.595382, longitude: 36.587177);
 
+  static const belgorodAreaBounding = BoundingBox(
+    northEast: Point(latitude: 51.602084, longitude: 37.657348),
+    southWest: Point(latitude: 50.294005, longitude: 35.877562),
+  );
+
   static bool isBeyondBelgorodRadius({
     required Point point,
   }) {

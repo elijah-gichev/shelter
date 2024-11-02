@@ -488,7 +488,7 @@ abstract class _SheltersStateBase with Store {
 
     await _fillPlacemarksNearRouteV2(routePoints);
 
-    final imageByteData = await _buildNearRoutePlacemark();
+    final imageByteData = await _getNearRouteImage();
 
     _targetPlacemark = targetPlacemarkBuilder!.call(routePoints.last);
 
@@ -514,7 +514,7 @@ abstract class _SheltersStateBase with Store {
   Future<void> _fillPlacemarksNearRouteV2(List<Point> routePoints) async {
     final delta = _calcDeltaDistance(routePoints);
 
-    final imageByteData = await _buildDotPlacemark();
+    final imageByteData = await _getDotImage();
 
     final uniquePlacemarks = <PlacemarkMapObject>{};
 
@@ -583,7 +583,29 @@ abstract class _SheltersStateBase with Store {
     return false;
   }
 
-  Future<Uint8List> _buildDotPlacemark() async {
+  void _buildCluster() {
+    _cluster = ClusterizedPlacemarkCollection(
+      mapId: _largeMapObjectId,
+      minZoom: _clusterizationZoomLevel,
+      radius: 40,
+      placemarks: _visibleShelterPlacemarks.take(_maxObjects).toList(),
+      onClusterAdded: (self, cluster) async {
+        return cluster.copyWith(
+          appearance: cluster.appearance.copyWith(
+            opacity: 0.75,
+            icon: PlacemarkIcon.single(
+              PlacemarkIconStyle(
+                image: BitmapDescriptor.fromBytes(await _getClusterImage(cluster)),
+                scale: 0.7,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<Uint8List> _getDotImage() async {
     final recorder = PictureRecorder();
     final canvas = Canvas(recorder);
     const h = 25.0;
@@ -601,7 +623,7 @@ abstract class _SheltersStateBase with Store {
     return pngBytes!.buffer.asUint8List();
   }
 
-  Future<Uint8List> _buildNearRoutePlacemark() async {
+  Future<Uint8List> _getNearRouteImage() async {
     final recorder = PictureRecorder();
     final canvas = Canvas(recorder);
     const size = Size(100, 100);
@@ -621,29 +643,7 @@ abstract class _SheltersStateBase with Store {
     return pngBytes!.buffer.asUint8List();
   }
 
-  void _buildCluster() {
-    _cluster = ClusterizedPlacemarkCollection(
-      mapId: _largeMapObjectId,
-      minZoom: _clusterizationZoomLevel,
-      radius: 40,
-      placemarks: _visibleShelterPlacemarks.take(_maxObjects).toList(),
-      onClusterAdded: (self, cluster) async {
-        return cluster.copyWith(
-          appearance: cluster.appearance.copyWith(
-            opacity: 0.75,
-            icon: PlacemarkIcon.single(
-              PlacemarkIconStyle(
-                image: BitmapDescriptor.fromBytes(await _buildClusterAppearance(cluster)),
-                scale: 0.7,
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Future<Uint8List> _buildClusterAppearance(Cluster cluster) async {
+  Future<Uint8List> _getClusterImage(Cluster cluster) async {
     final recorder = PictureRecorder();
     final canvas = Canvas(recorder);
     const size = Size(200, 200);

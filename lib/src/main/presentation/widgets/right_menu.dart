@@ -56,6 +56,15 @@ class _RightMenuState extends State<RightMenu> {
             ),
           ),
           const SizedBox(height: 10),
+          Text(
+            loc.notificationsNotAvailable,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 10),
         ],
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
+import 'package:belgorod_shelter/src/main/domain/states/fill_address_state.dart';
 import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/address_form_field.dart';
 import 'package:flutter/material.dart';
@@ -29,26 +30,48 @@ class BuildRouteBottomSheet extends StatefulWidget {
 }
 
 class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
-  late final TextEditingController fromAddressController;
+  late final SearchController fromAddressController;
 
-  late final TextEditingController toAddressController;
+  late final SearchController toAddressController;
 
   late final SheltersState sheltersState = context.read();
 
+  late final FillAddressState fillAddressState = context.read();
+
   @override
   void initState() {
-    fromAddressController = TextEditingController();
-    toAddressController = TextEditingController();
+    fromAddressController = SearchController();
+    toAddressController = SearchController();
+
+    fromAddressController.addListener(() {
+      final text = fromAddressController.text;
+      fillAddressState.suggestFromAddress(text);
+    });
+
+    toAddressController.addListener(() {
+      final text = toAddressController.text;
+      fillAddressState.suggestToAddress(text);
+    });
+
     super.initState();
   }
 
   Future<void> _onBuildRoute() async {
-    final fromAddress = fromAddressController.text;
-    final toAddress = toAddressController.text;
+    final fromAddressPoint = fillAddressState.fromAddressPoint;
+    final toAddressPoint = fillAddressState.toAddressPoint;
 
-    await sheltersState.buildSearchRoute(
-      fromAddress: fromAddress,
-      toAddress: toAddress,
+    final fromAddressString = fillAddressState.fromAddressString;
+    final toAddressString = fillAddressState.toAddressString;
+
+    if (fromAddressPoint == null || toAddressPoint == null) {
+      return;
+    }
+
+    await sheltersState.buildRoute(
+      fromPoint: fromAddressPoint,
+      toPoint: toAddressPoint,
+      fromAddress: fromAddressString,
+      toAddress: toAddressString,
     );
 
     if (mounted) {
@@ -79,19 +102,40 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
           child: Observer(
             builder: (context) {
               final isLoading = sheltersState.visibleLoadStatus.isLoading;
+              final readyToBuildRoute = fillAddressState.readyToBuildRoute;
+
+              final suggestsFrom = fillAddressState.fromAddressSuggests;
+              final suggestsTo = fillAddressState.toAddressSuggests;
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AddressFormField(
-                    textController: fromAddressController,
+                    searchController: fromAddressController,
                     hintText: loc.from,
-                    onSuffixTap: () {},
+                    suggests: suggestsFrom,
+                    onSelectItem: (suggest) {
+                      fromAddressController.closeView(suggest.displayText);
+                      fillAddressState.setFromAddress(suggest);
+                    },
+                    onReset: () {
+                      fromAddressController.clear();
+                      fillAddressState.clearFromAddress();
+                    },
                   ),
                   const SizedBox(height: 10),
                   AddressFormField(
-                    textController: toAddressController,
+                    searchController: toAddressController,
                     hintText: loc.to,
+                    suggests: suggestsTo,
+                    onSelectItem: (suggest) {
+                      toAddressController.closeView(suggest.displayText);
+                      fillAddressState.setToAddress(suggest);
+                    },
+                    onReset: () {
+                      toAddressController.clear();
+                      fillAddressState.clearToAddress();
+                    },
                   ),
                   const SizedBox(height: 20),
                   Container(
@@ -102,7 +146,7 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         backgroundColor: AppColors.lightBlueColor,
                       ),
-                      onPressed: isLoading ? null : _onBuildRoute,
+                      onPressed: isLoading || !readyToBuildRoute ? null : _onBuildRoute,
                       child: Text(loc.buildRoute),
                     ),
                   ),

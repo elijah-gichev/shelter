@@ -1,31 +1,47 @@
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
-import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:yandex_mapkit/yandex_mapkit.dart';
 
-class AddressFormField extends StatelessWidget {
+class AddressFormField extends StatefulWidget {
   const AddressFormField({
-    required this.textController,
+    required this.searchController,
     required this.hintText,
-    this.onSuffixTap,
+    required this.suggests,
+    required this.onSelectItem,
+    this.onReset,
     super.key,
   });
 
-  final TextEditingController textController;
+  final SearchController searchController;
 
   final String hintText;
 
-  final VoidCallback? onSuffixTap;
+  final VoidCallback? onReset;
 
+  final void Function(SuggestItem) onSelectItem;
+
+  final List<SuggestItem> suggests;
+
+  @override
+  State<AddressFormField> createState() => _AddressFormFieldState();
+}
+
+class _AddressFormFieldState extends State<AddressFormField> {
   Widget _buildSuffixIcon() {
-    return Padding(
-      padding: const EdgeInsets.only(right: 20),
-      child: GestureDetector(
-        behavior: HitTestBehavior.translucent,
-        onTap: onSuffixTap,
-        child: AppAssets.png.addressGeoIcon.image(
-          width: 25,
-          height: 25,
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: widget.onReset,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          color: AppColors.lightBlueColor,
+        ),
+        padding: const EdgeInsets.all(5),
+        child: const Icon(
+          Icons.close,
+          color: AppColors.whiteColor,
+          size: 15,
         ),
       ),
     );
@@ -33,36 +49,61 @@ class AddressFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: textController,
-      cursorErrorColor: AppColors.lightBlueColor,
-      decoration: InputDecoration(
-        contentPadding: const EdgeInsets.only(top: 19, bottom: 19, left: 16),
-        filled: true,
-        hintText: hintText,
-        hintStyle: TextStyle(
-          color: AppColors.inactiveColor,
-          fontSize: 20.sp,
-        ),
-        fillColor: AppColors.greyColor,
-        focusedBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: Colors.transparent),
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-        ),
-        enabledBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: Colors.transparent),
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-        ),
-        border: const UnderlineInputBorder(
-          borderSide: BorderSide(color: Colors.transparent),
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-        ),
-        suffixIcon: onSuffixTap != null ? _buildSuffixIcon() : null,
+    return SearchAnchor(
+      searchController: widget.searchController,
+      isFullScreen: false,
+      viewConstraints: const BoxConstraints(
+        minWidth: 500,
       ),
-      style: TextStyle(
-        color: AppColors.lightBlueColor,
-        fontSize: 20.sp,
-      ),
+      builder: (context, controller) {
+        return SearchBar(
+          controller: controller,
+          padding: const WidgetStatePropertyAll(EdgeInsets.only(left: 10, right: 10)),
+          side: WidgetStateProperty.all(BorderSide.none),
+          backgroundColor: WidgetStateProperty.all(AppColors.greyColor),
+          elevation: WidgetStateProperty.all(0),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+          onTap: () {
+            controller.openView();
+          },
+          hintText: widget.hintText,
+          hintStyle: WidgetStateProperty.all(
+            TextStyle(
+              color: AppColors.inactiveColor,
+              fontSize: 20.sp,
+            ),
+          ),
+          trailing: [_buildSuffixIcon()],
+          textStyle: WidgetStateProperty.all(
+            TextStyle(
+              color: AppColors.lightBlueColor,
+              fontSize: 20.sp,
+              decoration: TextDecoration.none,
+            ),
+          ),
+        );
+      },
+      viewElevation: 0,
+      viewBuilder: (suggestions) {
+        return Column(
+          children: [
+            ...suggestions,
+          ],
+        );
+      },
+      dividerColor: AppColors.greenColor,
+      suggestionsBuilder: (context, controller) {
+        return widget.suggests.map(
+          (s) => ListTile(
+            title: Text(s.displayText),
+            onTap: () => widget.onSelectItem(s),
+          ),
+        );
+      },
     );
   }
 }

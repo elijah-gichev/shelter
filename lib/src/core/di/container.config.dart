@@ -26,6 +26,7 @@ import '../../main/data/storage/settings_storage.dart' as _i744;
 import '../../main/data/storage/shelters_storage.dart' as _i591;
 import '../../main/domain/repositories/geo_repository.dart' as _i849;
 import '../../main/domain/repositories/shelters_repository.dart' as _i717;
+import '../../main/domain/states/fill_address_state.dart' as _i435;
 import '../../main/domain/states/settings_state.dart' as _i1026;
 import '../../main/domain/states/shelters_state.dart' as _i5;
 import '../../onboarding/data/storage/launch_storage.dart' as _i715;
@@ -88,6 +89,8 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i744.SettingsStorage>(),
           gh<_i215.ConnectionService>(),
         ));
+    gh.singleton<_i435.FillAddressState>(
+        () => _i435.FillAddressState(geoRepository: gh<_i849.GeoRepository>()));
     gh.singleton<_i1026.SettingsState>(() => _i1026.SettingsState(
           settingsStorage: gh<_i744.SettingsStorage>(),
           connectionService: gh<_i215.ConnectionService>(),

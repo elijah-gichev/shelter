@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:belgorod_shelter/src/core/models/result.dart';
+import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:injectable/injectable.dart';
 import 'package:yandex_geocoder/yandex_geocoder.dart' as yandex_geocoder;
@@ -64,6 +65,31 @@ class GeoRepository {
       final address = geocodeFromPoint.firstFullAddress.formattedAddress!;
 
       return SuccessResult(address);
+    } catch (e, s) {
+      return FailedResult(e, stackTrace: s);
+    }
+  }
+
+  Future<Result<List<SuggestItem>>> suggestAddresses({
+    required String query,
+    required Point userPosition,
+  }) async {
+    try {
+      final resultWithSession = await YandexSuggest.getSuggestions(
+        text: query,
+        boundingBox: Utils.belgorodAreaBounding,
+        suggestOptions: SuggestOptions(
+          suggestType: SuggestType.geo,
+          suggestWords: true,
+          userPosition: userPosition,
+        ),
+      );
+
+      final suggestResult = await resultWithSession.$2;
+
+      final items = suggestResult.items!;
+
+      return SuccessResult(items);
     } catch (e, s) {
       return FailedResult(e, stackTrace: s);
     }

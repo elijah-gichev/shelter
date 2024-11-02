@@ -9,6 +9,7 @@ import 'package:belgorod_shelter/src/core/navigation/guards/authentication_guard
 import 'package:belgorod_shelter/src/core/navigation/guards/onboarding_guard.dart';
 import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/geo_repository.dart';
+import 'package:belgorod_shelter/src/main/domain/states/fill_address_state.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
 import 'package:belgorod_shelter/src/onboarding/domain/states/onboarding_state.dart';
@@ -132,6 +133,9 @@ class _AppState extends State<App> {
                   ),
                   Provider.value(
                     value: I<SheltersState>(),
+                  ),
+                  Provider.value(
+                    value: I<FillAddressState>(),
                   ),
                   Provider.value(
                     value: I<SettingsState>()..init(),
