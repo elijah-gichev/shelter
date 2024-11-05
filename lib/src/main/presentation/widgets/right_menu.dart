@@ -3,6 +3,7 @@ import 'package:belgorod_shelter/src/auth/domain/states/auth_state.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
+import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/exit_dialog.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/section_container.dart';
@@ -130,7 +131,9 @@ class _RightMenuState extends State<RightMenu> {
         mainAxisSize: MainAxisSize.min,
         children: [
           GestureDetector(
-            onTap: () {},
+            onTap: () {
+              context.router.push(const RocketWarningReminderRoute());
+            },
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

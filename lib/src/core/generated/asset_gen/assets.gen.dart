@@ -90,6 +90,10 @@ class $AssetsPngGen {
   /// File path: assets/png/plus_icon.png
   AssetGenImage get plusIcon => const AssetGenImage('assets/png/plus_icon.png');
 
+  /// File path: assets/png/rocket_warning_reminder.jpeg
+  AssetGenImage get rocketWarningReminder =>
+      const AssetGenImage('assets/png/rocket_warning_reminder.jpeg');
+
   /// File path: assets/png/target_map_image.png
   AssetGenImage get targetMapImage =>
       const AssetGenImage('assets/png/target_map_image.png');
@@ -120,6 +124,7 @@ class $AssetsPngGen {
         onboarding3Img,
         onboarding4Img,
         plusIcon,
+        rocketWarningReminder,
         targetMapImage,
         vkIcon,
         yandexIcon

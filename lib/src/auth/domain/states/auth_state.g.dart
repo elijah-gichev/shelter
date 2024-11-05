@@ -271,6 +271,14 @@ mixin _$AuthState on _AuthStateBase, Store {
     return _$logoutAsyncAction.run(() => super.logout());
   }
 
+  late final _$clearAsyncAction =
+      AsyncAction('_AuthStateBase.clear', context: context);
+
+  @override
+  Future<void> clear() {
+    return _$clearAsyncAction.run(() => super.clear());
+  }
+
   late final _$saveJwtAsyncAction =
       AsyncAction('_AuthStateBase.saveJwt', context: context);
 

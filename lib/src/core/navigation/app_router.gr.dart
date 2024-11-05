@@ -33,6 +33,12 @@ abstract class _$AppRouter extends RootStackRouter {
         child: const OnboardingScreen(),
       );
     },
+    RocketWarningReminderRoute.name: (routeData) {
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const RocketWarningReminderScreen(),
+      );
+    },
     VerifyPhoneRoute.name: (routeData) {
       return AutoRoutePage<dynamic>(
         routeData: routeData,
@@ -92,6 +98,20 @@ class OnboardingRoute extends PageRouteInfo<void> {
         );
 
   static const String name = 'OnboardingRoute';
+
+  static const PageInfo<void> page = PageInfo<void>(name);
+}
+
+/// generated route for
+/// [RocketWarningReminderScreen]
+class RocketWarningReminderRoute extends PageRouteInfo<void> {
+  const RocketWarningReminderRoute({List<PageRouteInfo>? children})
+      : super(
+          RocketWarningReminderRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'RocketWarningReminderRoute';
 
   static const PageInfo<void> page = PageInfo<void>(name);
 }
