@@ -24,6 +24,7 @@ class ExitDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
       ),
+      backgroundColor: Colors.white,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -68,7 +69,7 @@ class ExitDialog extends StatelessWidget {
                   await context.router.maybePop(false);
                 },
                 child: Text(
-                  loc.yesExit,
+                  loc.cancel,
                   style: const TextStyle(
                     color: AppColors.blueColor,
                   ),

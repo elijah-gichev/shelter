@@ -39,6 +39,7 @@ class _AppState extends State<App> {
 
   @override
   void initState() {
+    I<SettingsState>().init();
     I<GeoRepository>().initialize();
 
     super.initState();
@@ -138,7 +139,7 @@ class _AppState extends State<App> {
                     value: I<FillAddressState>(),
                   ),
                   Provider.value(
-                    value: I<SettingsState>()..init(),
+                    value: I<SettingsState>(),
                   ),
                 ],
                 child: child,

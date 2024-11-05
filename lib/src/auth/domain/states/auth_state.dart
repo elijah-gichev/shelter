@@ -187,6 +187,7 @@ abstract class _AuthStateBase with Store {
     final code = _verifyCode.value;
 
     if (!canAuthConfirmation || phone == null || code == null) {
+      _confirmationStatus = ExecuteStatus.undefined;
       return;
     }
 
@@ -265,8 +266,21 @@ abstract class _AuthStateBase with Store {
   @action
   Future<void> logout() async {
     await tokenStorage.clear();
-
     await settingsStorage.clear();
+
+    await clear();
+  }
+
+  @action
+  Future<void> clear() async {
+    _phone = const InputValue(null);
+    _verifyCode = const InputValue(null);
+    _loginStatus = ExecuteStatus.undefined;
+    _confirmationStatus = ExecuteStatus.undefined;
+    _socialLoginStatus = ExecuteStatus.undefined;
+
+    _yandexLoginUri = null;
+    _vkLoginUri = null;
   }
 
   @action

@@ -335,49 +335,6 @@ abstract class _SheltersStateBase with Store {
   }
 
   @action
-  Future<void> buildSearchRoute({
-    required String fromAddress,
-    required String toAddress,
-  }) async {
-    if (_visibleLoadStatus.isLoading) {
-      return;
-    }
-
-    _visibleLoadStatus = ExecuteStatus.loading;
-
-    final fromPointResult = await geoRepository.getYandexPointFromAddress(fromAddress);
-    final toPointResult = await geoRepository.getYandexPointFromAddress(toAddress);
-
-    Point? fromPoint;
-    Point? toPoint;
-
-    switch (fromPointResult) {
-      case SuccessResult<Point>(:final value):
-        fromPoint = value;
-        break;
-      case FailedResult<Point>():
-        _visibleLoadStatus = ExecuteStatus.failed;
-        return;
-    }
-
-    switch (toPointResult) {
-      case SuccessResult<Point>(:final value):
-        toPoint = value;
-        break;
-      case FailedResult<Point>():
-        _visibleLoadStatus = ExecuteStatus.failed;
-        return;
-    }
-
-    await buildRoute(
-      fromPoint: fromPoint,
-      toPoint: toPoint,
-      fromAddress: fromAddress,
-      toAddress: toAddress,
-    );
-  }
-
-  @action
   Future<void> buildRoute({
     required Point fromPoint,
     required Point toPoint,

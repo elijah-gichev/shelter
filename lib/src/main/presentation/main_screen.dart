@@ -3,6 +3,7 @@ import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:belgorod_shelter/src/core/utils/snackbar.dart';
+import 'package:belgorod_shelter/src/main/domain/states/fill_address_state.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/mixins/yandex_map_mixin.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/build_route_bottom_sheet.dart';
@@ -30,17 +31,22 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
 
   late final SettingsState settingsState = context.read();
 
+  late final FillAddressState fillAddressState = context.read();
+
   late final loc = AppStrings.of(context);
 
   @override
   void initState() {
-    sheltersState.init(
-      shelterPlacemarkBuilder: shelterPlacemarkBuilder,
-      mePlacemarkBuilder: mePlacemarkBuilder,
-      targetPlacemarkBuilder: targetPlacemarkBuilder,
-    );
+    sheltersState
+      ..init(
+        shelterPlacemarkBuilder: shelterPlacemarkBuilder,
+        mePlacemarkBuilder: mePlacemarkBuilder,
+        targetPlacemarkBuilder: targetPlacemarkBuilder,
+      )
+      ..loadShelters();
 
-    sheltersState.loadShelters();
+    fillAddressState.init();
+
     super.initState();
   }
 
@@ -118,73 +124,76 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
 
   @override
   Widget build(BuildContext context) {
-    return ReactionBuilder(
-      builder: (context) => reaction(
-        (_) => sheltersState.visibleLoadStatus,
-        (status) {
-          if (status.isFailed) {
-            showSnackBar(
-              title: 'Что-то пошло не так',
-              context: context,
-              backgroundColor: Colors.red[300]!,
-            );
-          }
-        },
-      ),
-      child: Scaffold(
-        resizeToAvoidBottomInset: false,
-        endDrawer: const RightMenu(),
-        body: Observer(
-          builder: (context) {
-            final hasRoute = sheltersState.hasRoute;
-
-            final isOfflineMode = settingsState.isOfflineMode;
-
-            if (sheltersState.loadStatus.isSuccess) {
-              return Stack(
-                children: [
-                  YandexMap(
-                    onMapCreated: (cr) async {
-                      controller = cr;
-
-                      await controller.toggleTrafficLayer(visible: false);
-
-                      await controller.toggleUserLayer(visible: false);
-
-                      await controller.moveCamera(
-                        CameraUpdate.newCameraPosition(
-                          CameraPosition(target: sheltersState.cameraPoint, zoom: 15),
-                        ),
-                        animation: const MapAnimation(
-                          type: MapAnimationType.linear,
-                          duration: 0.3,
-                        ),
-                      );
-                    },
-                    onCameraPositionChanged: (cameraPosition, reason, finished) async {
-                      if (finished) {
-                        final region = await controller.getFocusRegion();
-
-                        await sheltersState.loadVisibleShelters(
-                          topLeft: region.topLeft,
-                          bottomRight: region.bottomRight,
-                          currentZoom: cameraPosition.zoom,
-                        );
-                      }
-                    },
-                    mapObjects: sheltersState.placemarks,
-                  ),
-                  _buildButtons(context),
-                  if (!isOfflineMode)
-                    if (hasRoute) const CurrentRouteInfo() else _buildRouteButton(),
-                ],
+    return PopScope(
+      canPop: false,
+      child: ReactionBuilder(
+        builder: (context) => reaction(
+          (_) => sheltersState.visibleLoadStatus,
+          (status) {
+            if (status.isFailed) {
+              showSnackBar(
+                title: 'Что-то пошло не так',
+                context: context,
+                backgroundColor: Colors.red[300]!,
               );
             }
-
-            return const Center(
-              child: MapLoader(),
-            );
           },
+        ),
+        child: Scaffold(
+          resizeToAvoidBottomInset: false,
+          endDrawer: const RightMenu(),
+          body: Observer(
+            builder: (context) {
+              final hasRoute = sheltersState.hasRoute;
+
+              final isOfflineMode = settingsState.isOfflineMode;
+
+              if (sheltersState.loadStatus.isSuccess) {
+                return Stack(
+                  children: [
+                    YandexMap(
+                      onMapCreated: (cr) async {
+                        controller = cr;
+
+                        await controller.toggleTrafficLayer(visible: false);
+
+                        await controller.toggleUserLayer(visible: false);
+
+                        await controller.moveCamera(
+                          CameraUpdate.newCameraPosition(
+                            CameraPosition(target: sheltersState.cameraPoint, zoom: 15),
+                          ),
+                          animation: const MapAnimation(
+                            type: MapAnimationType.linear,
+                            duration: 0.3,
+                          ),
+                        );
+                      },
+                      onCameraPositionChanged: (cameraPosition, reason, finished) async {
+                        if (finished) {
+                          final region = await controller.getFocusRegion();
+
+                          await sheltersState.loadVisibleShelters(
+                            topLeft: region.topLeft,
+                            bottomRight: region.bottomRight,
+                            currentZoom: cameraPosition.zoom,
+                          );
+                        }
+                      },
+                      mapObjects: sheltersState.placemarks,
+                    ),
+                    _buildButtons(context),
+                    if (!isOfflineMode)
+                      if (hasRoute) const CurrentRouteInfo() else _buildRouteButton(),
+                  ],
+                );
+              }
+
+              return const Center(
+                child: MapLoader(),
+              );
+            },
+          ),
         ),
       ),
     );

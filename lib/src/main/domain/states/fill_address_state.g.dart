@@ -261,6 +261,14 @@ mixin _$FillAddressState on _FillAddressStateBase, Store {
     return _$clearToAddressAsyncAction.run(() => super.clearToAddress());
   }
 
+  late final _$clearAsyncAction =
+      AsyncAction('_FillAddressStateBase.clear', context: context);
+
+  @override
+  Future<void> clear() {
+    return _$clearAsyncAction.run(() => super.clear());
+  }
+
   @override
   String toString() {
     return '''

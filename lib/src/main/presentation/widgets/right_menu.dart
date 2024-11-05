@@ -3,7 +3,6 @@ import 'package:belgorod_shelter/src/auth/domain/states/auth_state.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
-import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/exit_dialog.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/section_container.dart';
@@ -239,9 +238,9 @@ class _RightMenuState extends State<RightMenu> {
             Text(
               phone,
               style: const TextStyle(
-                fontSize: 20,
+                fontSize: 18,
                 color: Colors.black,
-                height: 1.3,
+                height: 1,
               ),
             ),
             const SizedBox(height: 16),
@@ -266,7 +265,7 @@ class _RightMenuState extends State<RightMenu> {
             await authState.logout();
 
             if (mounted) {
-              await context.router.navigate(const MainRoute());
+              context.router.popUntilRoot();
             }
           }
         },

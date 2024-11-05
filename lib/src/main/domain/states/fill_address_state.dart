@@ -176,6 +176,16 @@ abstract class _FillAddressStateBase with Store {
     _toAddressString = null;
   }
 
+  @action
+  Future<void> clear() async {
+    await clearFromAddress();
+    await clearToAddress();
+    _fromAddressSuggests.clear();
+    _toAddressSuggests.clear();
+    _fillStatus = ExecuteStatus.undefined;
+    _suggestStatus = ExecuteStatus.undefined;
+  }
+
   String? _pointString() {
     final fromAddressPoint = _fromAddressPoint;
     if (fromAddressPoint == null) {

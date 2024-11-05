@@ -388,16 +388,6 @@ mixin _$SheltersState on _SheltersStateBase, Store {
         super.toggleFilterShelterType(shelterType: shelterType, isOn: isOn));
   }
 
-  late final _$buildSearchRouteAsyncAction =
-      AsyncAction('_SheltersStateBase.buildSearchRoute', context: context);
-
-  @override
-  Future<void> buildSearchRoute(
-      {required String fromAddress, required String toAddress}) {
-    return _$buildSearchRouteAsyncAction.run(() =>
-        super.buildSearchRoute(fromAddress: fromAddress, toAddress: toAddress));
-  }
-
   late final _$buildRouteAsyncAction =
       AsyncAction('_SheltersStateBase.buildRoute', context: context);
 

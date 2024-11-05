@@ -77,7 +77,7 @@ class _AddressFormFieldState extends State<AddressFormField> {
               fontSize: 20.sp,
             ),
           ),
-          trailing: [_buildSuffixIcon()],
+          trailing: [if (widget.searchController.text.isNotEmpty) _buildSuffixIcon()],
           textStyle: WidgetStateProperty.all(
             TextStyle(
               color: AppColors.lightBlueColor,
