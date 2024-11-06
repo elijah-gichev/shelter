@@ -368,6 +368,42 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Отменить'**
   String get cancel;
+
+  /// No description provided for @hasNewUpdate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое обновление'**
+  String get hasNewUpdate;
+
+  /// No description provided for @updateRecommendation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рекомендуем обновить приложение до последней версии, чтобы использовать все его функции'**
+  String get updateRecommendation;
+
+  /// No description provided for @updateRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Для продолжения использования приложеня, его необходимо обновить до последней версии'**
+  String get updateRequired;
+
+  /// No description provided for @toUpdate.
+  ///
+  /// In ru, this message translates to:
+  /// **'К обновлению'**
+  String get toUpdate;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновить позже'**
+  String get updateLater;
+
+  /// No description provided for @goToUpdate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перейти к обновлению'**
+  String get goToUpdate;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

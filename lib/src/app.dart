@@ -103,25 +103,6 @@ class _AppState extends State<App> {
                   elevation: 0,
                 ),
               ),
-              // outlinedButtonTheme: OutlinedButtonThemeData(
-              //   style: OutlinedButton.styleFrom(
-              //     disabledForegroundColor: ColorsConst.borderColor,
-              //     textStyle: const TextStyle(
-              //       fontSize: 14,
-              //       fontWeight: FontWeight.w500,
-              //     ),
-              //     backgroundColor: Colors.white,
-              //     foregroundColor: Colors.black,
-              //     shape: RoundedRectangleBorder(
-              //       borderRadius: BorderRadius.circular(40),
-              //       side: const BorderSide(
-              //         color: ColorsConst.borderColor,
-              //         width: 8,
-              //       ),
-              //     ),
-              //     padding: const EdgeInsets.symmetric(horizontal: StyleConst.kSizePadding24),
-              //   ),
-              // ),
             ),
             builder: (context, child) {
               return MultiProvider(

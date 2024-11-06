@@ -4,6 +4,7 @@ import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
+import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/exit_dialog.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/section_container.dart';
@@ -11,6 +12,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class RightMenu extends StatefulWidget {
   const RightMenu({super.key});
@@ -161,13 +163,21 @@ class _RightMenuState extends State<RightMenu> {
   }
 
   Widget _buildWriteToSupport() {
+    final tgSupportLink = context.read<SettingsState>().supportBotLink;
     return SectionContainer(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           GestureDetector(
-            onTap: () {},
+            onTap: () {
+              if (tgSupportLink != null) {
+                launchUrlString(
+                  tgSupportLink,
+                  mode: LaunchMode.externalApplication,
+                );
+              }
+            },
             child: Text(
               loc.writeToSupport,
               style: const TextStyle(
@@ -182,11 +192,19 @@ class _RightMenuState extends State<RightMenu> {
   }
 
   Widget _buildLicenseAggrement() {
+    final licenseAggrementLink = context.read<SettingsState>().policyLinks?.licenseAggrementLink;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         GestureDetector(
-          onTap: () {},
+          onTap: () {
+            if (licenseAggrementLink != null) {
+              launchUrlString(
+                licenseAggrementLink,
+                mode: LaunchMode.externalApplication,
+              );
+            }
+          },
           child: Text(
             loc.licenseAgreement,
             style: const TextStyle(
@@ -202,11 +220,19 @@ class _RightMenuState extends State<RightMenu> {
   }
 
   Widget _buildTermsProcessingPersonalData() {
+    final termsOfUseLink = context.read<SettingsState>().policyLinks?.termsOfUseLink;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         GestureDetector(
-          onTap: () {},
+          onTap: () {
+            if (termsOfUseLink != null) {
+              launchUrlString(
+                termsOfUseLink,
+                mode: LaunchMode.externalApplication,
+              );
+            }
+          },
           child: Text(
             loc.termsProcessingPersonalData,
             style: const TextStyle(
@@ -224,7 +250,11 @@ class _RightMenuState extends State<RightMenu> {
   Widget _buildAccountInfo() {
     return Observer(
       builder: (context) {
-        final phone = settingsState.phone ?? '';
+        String? phone = settingsState.phone;
+
+        if (phone != null) {
+          phone = Utils.toBeatifulPhone(phone);
+        }
 
         return Column(
           mainAxisSize: MainAxisSize.min,
@@ -239,7 +269,7 @@ class _RightMenuState extends State<RightMenu> {
             ),
             const SizedBox(height: 5),
             Text(
-              phone,
+              phone ?? '',
               style: const TextStyle(
                 fontSize: 18,
                 color: Colors.black,
@@ -268,7 +298,12 @@ class _RightMenuState extends State<RightMenu> {
             await authState.logout();
 
             if (mounted) {
-              context.router.popUntilRoot();
+              final pageCount = context.router.pageCount;
+              if (pageCount > 1) {
+                context.router.popUntilRoot();
+              } else {
+                await context.router.navigate(const MainRoute());
+              }
             }
           }
         },

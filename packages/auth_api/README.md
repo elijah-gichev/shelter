@@ -50,10 +50,10 @@ import 'package:auth_api/auth_api.dart';
 final api = AuthApi().getAuthControllerApi();
 
 try {
-    final response = await api.getVkLoginUrl();
+    final response = await api.getForceUpdateVersion();
     print(response);
 } catch on DioException (e) {
-    print("Exception when calling AuthControllerApi->getVkLoginUrl: $e\n");
+    print("Exception when calling AuthControllerApi->getForceUpdateVersion: $e\n");
 }
 
 ```
@@ -64,8 +64,12 @@ All URIs are relative to *https://dsci.ru*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**getForceUpdateVersion**](doc/AuthControllerApi.md#getforceupdateversion) | **GET** /api/auth/v1/public/parameters/force_update | Версия мобильного приложения force update
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**getSoftUpdateVersion**](doc/AuthControllerApi.md#getsoftupdateversion) | **GET** /api/auth/v1/public/parameters/soft_update | Версия мобильного приложения soft update
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**getSupportBot**](doc/AuthControllerApi.md#getsupportbot) | **GET** /api/auth/v1/public/parameters/support_bot | Ссылка на бот поддержки
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getVkLoginUrl**](doc/AuthControllerApi.md#getvkloginurl) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getYandexLoginUrl**](doc/AuthControllerApi.md#getyandexloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**logout**](doc/AuthControllerApi.md#logout) | **GET** /api/auth/v1/token/logout | Выход
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileConfirm**](doc/AuthControllerApi.md#mobileconfirm) | **GET** /api/auth/v1/provider/mobile/public/confirm | Подтверждение номера мобильного телефона
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**mobileLogin**](doc/AuthControllerApi.md#mobilelogin) | **GET** /api/auth/v1/provider/mobile/public/login | Логин с помощью мобильного телефона
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**processVkCallback**](doc/AuthControllerApi.md#processvkcallback) | **GET** /api/auth/v1/provider/vk/public/callback | Callback VK API

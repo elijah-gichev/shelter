@@ -1,10 +1,30 @@
 import 'dart:math';
 
+import 'package:belgorod_shelter/src/update/presentation/need_update_dialog.dart';
+import 'package:flutter/widgets.dart';
+import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:yandex_mapkit/yandex_mapkit.dart';
 
 mixin Utils {
   static String normalizePhone(String phone) {
     return phone.replaceAll(RegExp(r'\D'), '');
+  }
+
+  static String? getPhoneFromJwt(String jwt) {
+    const mobileKey = 'mobile';
+
+    final decodedToken = JwtDecoder.decode(jwt); //"mobile" -> "79515378918"
+
+    if (decodedToken.containsKey(mobileKey)) {
+      final mobile = decodedToken[mobileKey];
+
+      return mobile;
+    }
+    return null;
+  }
+
+  static String toBeatifulPhone(String phone) {
+    return '+${phone[0]} (${phone.substring(1, 4)}) ${phone.substring(4, 7)}-${phone.substring(7, 9)}-${phone.substring(9)}';
   }
 
   static const belgorodCenter = Point(latitude: 50.595382, longitude: 36.587177);
@@ -46,5 +66,23 @@ mixin Utils {
     final dist = 2 * R * atan2(sqrt(rez), sqrt(1 - rez));
 
     return dist;
+  }
+
+  static Future<void> checkNeedUpdate({
+    required BuildContext context,
+    required bool forceUpgrade,
+    required bool recommendUpgrade,
+  }) async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (forceUpgrade) {
+        await NeedUpdateDialog.show(context, isUpdateRequired: true);
+        return;
+      }
+
+      if (recommendUpgrade) {
+        await NeedUpdateDialog.show(context, isUpdateRequired: false);
+        return;
+      }
+    });
   }
 }

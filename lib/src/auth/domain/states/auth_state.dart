@@ -199,9 +199,9 @@ abstract class _AuthStateBase with Store {
     );
 
     switch (result) {
-      case SuccessResult():
-        await tokenStorage.updateJWT(jwtToken: result.value);
-        await settingsStorage.setPhone(phone: phone);
+      case SuccessResult(:final value):
+        await tokenStorage.updateJWT(jwtToken: value);
+        await settingsStorage.setPhone(phone: digitsOnlyPhone);
         _confirmationStatus = ExecuteStatus.success;
         return;
       case FailedResult():
@@ -287,6 +287,13 @@ abstract class _AuthStateBase with Store {
   Future<void> saveJwt(String token) async {
     _confirmationStatus = ExecuteStatus.loading;
     await tokenStorage.updateJWT(jwtToken: token);
+
+    final phone = Utils.getPhoneFromJwt(token);
+    if (phone != null) {
+      final digitsOnlyPhone = Utils.normalizePhone(phone);
+      await settingsStorage.setPhone(phone: digitsOnlyPhone);
+    }
+
     _confirmationStatus = ExecuteStatus.success;
   }
 

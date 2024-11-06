@@ -62,6 +62,10 @@ dependencies:
 
   yandex_geocoder: ^2.3.1
 
+  jwt_decoder: ^2.0.1
+
+  package_info_plus: ^8.1.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

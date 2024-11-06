@@ -3,6 +3,7 @@ import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:belgorod_shelter/src/core/utils/snackbar.dart';
+import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:belgorod_shelter/src/main/domain/states/fill_address_state.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/mixins/yandex_map_mixin.dart';
@@ -46,6 +47,12 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
       ..loadShelters();
 
     fillAddressState.init();
+
+    Utils.checkNeedUpdate(
+      context: context,
+      forceUpgrade: settingsState.forceUpgrade,
+      recommendUpgrade: settingsState.recommendUpgrade,
+    );
 
     super.initState();
   }

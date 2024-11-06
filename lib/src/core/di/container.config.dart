@@ -24,6 +24,7 @@ import '../../main/data/database/database.dart' as _i817;
 import '../../main/data/services/connection_service.dart' as _i215;
 import '../../main/data/storage/settings_storage.dart' as _i744;
 import '../../main/data/storage/shelters_storage.dart' as _i591;
+import '../../main/domain/repositories/config_repository.dart' as _i1027;
 import '../../main/domain/repositories/geo_repository.dart' as _i849;
 import '../../main/domain/repositories/shelters_repository.dart' as _i717;
 import '../../main/domain/states/fill_address_state.dart' as _i435;
@@ -59,6 +60,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i611.YandexGeocoder>(() => registerModule.geocoder);
     gh.singleton<_i215.ConnectionService>(
         () => _i215.ConnectionService(gh<_i895.Connectivity>()));
+    gh.singleton<_i1027.ConfigRepository>(
+        () => _i1027.ConfigRepository(gh<_i56.AuthControllerApi>()));
     gh.singleton<_i591.SheltersStorage>(
         () => _i591.SheltersStorage(gh<_i817.AppDatabase>()));
     gh.singleton<_i717.SheltersRepository>(
@@ -75,6 +78,11 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i612.TokenStorage(prefs: gh<_i460.SharedPreferences>()));
     gh.singleton<_i744.SettingsStorage>(
         () => _i744.SettingsStorage(prefs: gh<_i460.SharedPreferences>()));
+    gh.singleton<_i1026.SettingsState>(() => _i1026.SettingsState(
+          settingsStorage: gh<_i744.SettingsStorage>(),
+          connectionService: gh<_i215.ConnectionService>(),
+          configRepository: gh<_i1027.ConfigRepository>(),
+        ));
     gh.singleton<_i108.OnboardingState>(
         () => _i108.OnboardingState(gh<_i715.LaunchStorage>()));
     gh.singleton<_i210.AuthState>(() => _i210.AuthState(
@@ -91,10 +99,6 @@ extension GetItInjectableX on _i174.GetIt {
         ));
     gh.singleton<_i435.FillAddressState>(
         () => _i435.FillAddressState(geoRepository: gh<_i849.GeoRepository>()));
-    gh.singleton<_i1026.SettingsState>(() => _i1026.SettingsState(
-          settingsStorage: gh<_i744.SettingsStorage>(),
-          connectionService: gh<_i215.ConnectionService>(),
-        ));
     return this;
   }
 }

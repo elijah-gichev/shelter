@@ -29,6 +29,34 @@ mixin _$SettingsState on _SettingsStateBase, Store {
   String? get phone => (_$phoneComputed ??= Computed<String?>(() => super.phone,
           name: '_SettingsStateBase.phone'))
       .value;
+  Computed<bool>? _$forceUpgradeComputed;
+
+  @override
+  bool get forceUpgrade =>
+      (_$forceUpgradeComputed ??= Computed<bool>(() => super.forceUpgrade,
+              name: '_SettingsStateBase.forceUpgrade'))
+          .value;
+  Computed<bool>? _$recommendUpgradeComputed;
+
+  @override
+  bool get recommendUpgrade => (_$recommendUpgradeComputed ??= Computed<bool>(
+          () => super.recommendUpgrade,
+          name: '_SettingsStateBase.recommendUpgrade'))
+      .value;
+  Computed<String?>? _$supportBotLinkComputed;
+
+  @override
+  String? get supportBotLink => (_$supportBotLinkComputed ??= Computed<String?>(
+          () => super.supportBotLink,
+          name: '_SettingsStateBase.supportBotLink'))
+      .value;
+  Computed<PolicyLinks?>? _$policyLinksComputed;
+
+  @override
+  PolicyLinks? get policyLinks =>
+      (_$policyLinksComputed ??= Computed<PolicyLinks?>(() => super.policyLinks,
+              name: '_SettingsStateBase.policyLinks'))
+          .value;
 
   late final _$_isOfflineModeAtom =
       Atom(name: '_SettingsStateBase._isOfflineMode', context: context);
@@ -59,6 +87,54 @@ mixin _$SettingsState on _SettingsStateBase, Store {
   set _isNotificationOn(bool value) {
     _$_isNotificationOnAtom.reportWrite(value, super._isNotificationOn, () {
       super._isNotificationOn = value;
+    });
+  }
+
+  late final _$_configAtom =
+      Atom(name: '_SettingsStateBase._config', context: context);
+
+  @override
+  Config? get _config {
+    _$_configAtom.reportRead();
+    return super._config;
+  }
+
+  @override
+  set _config(Config? value) {
+    _$_configAtom.reportWrite(value, super._config, () {
+      super._config = value;
+    });
+  }
+
+  late final _$_supportBotLinkAtom =
+      Atom(name: '_SettingsStateBase._supportBotLink', context: context);
+
+  @override
+  String? get _supportBotLink {
+    _$_supportBotLinkAtom.reportRead();
+    return super._supportBotLink;
+  }
+
+  @override
+  set _supportBotLink(String? value) {
+    _$_supportBotLinkAtom.reportWrite(value, super._supportBotLink, () {
+      super._supportBotLink = value;
+    });
+  }
+
+  late final _$_policyLinksAtom =
+      Atom(name: '_SettingsStateBase._policyLinks', context: context);
+
+  @override
+  PolicyLinks? get _policyLinks {
+    _$_policyLinksAtom.reportRead();
+    return super._policyLinks;
+  }
+
+  @override
+  set _policyLinks(PolicyLinks? value) {
+    _$_policyLinksAtom.reportWrite(value, super._policyLinks, () {
+      super._policyLinks = value;
     });
   }
 
@@ -109,7 +185,11 @@ mixin _$SettingsState on _SettingsStateBase, Store {
     return '''
 isOfflineMode: ${isOfflineMode},
 isNotificationOn: ${isNotificationOn},
-phone: ${phone}
+phone: ${phone},
+forceUpgrade: ${forceUpgrade},
+recommendUpgrade: ${recommendUpgrade},
+supportBotLink: ${supportBotLink},
+policyLinks: ${policyLinks}
     ''';
   }
 }

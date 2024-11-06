@@ -143,4 +143,22 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get cancel => 'Отменить';
+
+  @override
+  String get hasNewUpdate => 'Новое обновление';
+
+  @override
+  String get updateRecommendation => 'Рекомендуем обновить приложение до последней версии, чтобы использовать все его функции';
+
+  @override
+  String get updateRequired => 'Для продолжения использования приложеня, его необходимо обновить до последней версии';
+
+  @override
+  String get toUpdate => 'К обновлению';
+
+  @override
+  String get updateLater => 'Обновить позже';
+
+  @override
+  String get goToUpdate => 'Перейти к обновлению';
 }
