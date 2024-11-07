@@ -7,6 +7,7 @@ part of 'serializers.dart';
 // **************************************************************************
 
 Serializers _$serializers = (new Serializers().toBuilder()
+      ..add(ParametersDto.serializer)
       ..add(ResponseErrorDto.serializer)
       ..add(ResponseJwtDto.serializer)
       ..add(ResponseTokenStatusDto.serializer)

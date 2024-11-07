@@ -99,7 +99,7 @@ abstract class _FillAddressStateBase with Store {
       return;
     }
 
-    final result = await geoRepository.getYandexAddressFromPoint(fromAddressPoint);
+    final result = await geoRepository.getOSMAddressFromPoint(fromAddressPoint);
     switch (result) {
       case SuccessResult<String>(:final value):
         _fromAddressString = value;

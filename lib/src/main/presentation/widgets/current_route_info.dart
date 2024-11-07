@@ -34,6 +34,7 @@ class CurrentRouteInfo extends StatelessWidget {
             builder: (context) {
               final fromAddress = sheltersState.fromRoutePoint?.address ?? 'Не определен';
               final toAddress = sheltersState.toRoutePoint?.address ?? 'Не определен';
+              final countPlacemarksNearRoute = sheltersState.countPlacemarksNearRoute;
 
               return Column(
                 mainAxisSize: MainAxisSize.min,
@@ -58,6 +59,16 @@ class CurrentRouteInfo extends StatelessWidget {
                   ),
                   Text(
                     toAddress,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    '${loc.findedShelters}$countPlacemarksNearRoute',
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w400,

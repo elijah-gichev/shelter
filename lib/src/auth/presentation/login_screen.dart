@@ -10,7 +10,6 @@ import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
 import 'package:belgorod_shelter/src/core/utils/snackbar.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
-import 'package:belgorod_shelter/src/update/presentation/need_update_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
@@ -77,8 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             title: loc.loginYandex,
             onTap: () {
-              //context.router.push(const YandexLoginRoute());
-              NeedUpdateDialog.show(context, isUpdateRequired: true);
+              context.router.push(const YandexLoginRoute());
             },
           ),
           const SizedBox(height: 10),

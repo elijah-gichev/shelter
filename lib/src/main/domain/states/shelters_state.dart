@@ -77,10 +77,6 @@ abstract class _SheltersStateBase with Store {
 
   @observable
   // ignore: prefer_final_fields
-  ObservableList<PlacemarkMapObject> _areaPlacemarksNearRoute = ObservableList();
-
-  @observable
-  // ignore: prefer_final_fields
   PlacemarkMapObject? _mePlacemark;
 
   @observable
@@ -149,6 +145,9 @@ abstract class _SheltersStateBase with Store {
   Set<ShelterType> get activeShelterTypes => _activeShelterTypes;
 
   @computed
+  int get countPlacemarksNearRoute => _placemarksNearRoute.length;
+
+  @computed
   Point get cameraPoint {
     final userPoint = geoRepository.currentPoint;
 
@@ -159,6 +158,8 @@ abstract class _SheltersStateBase with Store {
       return Utils.belgorodCenter;
     }
   }
+
+  final Map<Point, String> _cachedAddreses = {};
 
   final _maxObjects = 2000;
 
@@ -345,10 +346,11 @@ abstract class _SheltersStateBase with Store {
       return;
     }
 
-    _visibleLoadStatus = ExecuteStatus.loading;
+    if (_route.isNotEmpty) {
+      await clearRoute();
+    }
 
-    _route.clear();
-    _placemarksNearRoute.clear();
+    _visibleLoadStatus = ExecuteStatus.loading;
 
     final resultWithSession = await YandexDriving.requestRoutes(
       points: [
@@ -384,31 +386,15 @@ abstract class _SheltersStateBase with Store {
     if (fromAddress != null) {
       _fromRoutePoint = PointWithAddress(point: fromPoint, address: fromAddress);
     } else {
-      final addressResult = await geoRepository.getYandexAddressFromPoint(fromPoint);
-
-      switch (addressResult) {
-        case SuccessResult<String>(:final value):
-          _fromRoutePoint = PointWithAddress(point: fromPoint, address: value);
-          break;
-        case FailedResult<String>():
-          _fromRoutePoint = PointWithAddress(point: fromPoint, address: null);
-          break;
-      }
+      final address = await _getAddressFromPoint(fromPoint);
+      _fromRoutePoint = PointWithAddress(point: fromPoint, address: address);
     }
 
     if (toAddress != null) {
       _toRoutePoint = PointWithAddress(point: toPoint, address: toAddress);
     } else {
-      final addressResult = await geoRepository.getYandexAddressFromPoint(toPoint);
-
-      switch (addressResult) {
-        case SuccessResult<String>(:final value):
-          _toRoutePoint = PointWithAddress(point: toPoint, address: value);
-          break;
-        case FailedResult<String>():
-          _toRoutePoint = PointWithAddress(point: toPoint, address: null);
-          break;
-      }
+      final address = await _getAddressFromPoint(toPoint);
+      _toRoutePoint = PointWithAddress(point: toPoint, address: address);
     }
 
     _visibleLoadStatus = ExecuteStatus.success;
@@ -420,9 +406,6 @@ abstract class _SheltersStateBase with Store {
     _placemarksNearRoute.clear();
     _visibleShelterPlacemarks.remove(_targetPlacemark!);
 
-    _visibleShelterPlacemarks.removeAll(_areaPlacemarksNearRoute);
-    _areaPlacemarksNearRoute.clear();
-
     final lastTopLeft = _lastTopLeft;
     final lastBottomRight = _lastBottomRight;
     if (lastTopLeft != null && lastBottomRight != null) {
@@ -431,6 +414,24 @@ abstract class _SheltersStateBase with Store {
         bottomRight: lastBottomRight,
         currentZoom: _currentZoom,
       );
+    }
+  }
+
+  Future<String?> _getAddressFromPoint(Point point) async {
+    final cachedAddress = _cachedAddreses[point];
+    if (cachedAddress != null) {
+      return cachedAddress;
+    }
+
+    final addressResult = await geoRepository.getOSMAddressFromPoint(point);
+
+    switch (addressResult) {
+      case SuccessResult<String>(:final value):
+        _cachedAddreses[point] = value;
+        return value;
+
+      case FailedResult<String>():
+        return null;
     }
   }
 
@@ -462,7 +463,6 @@ abstract class _SheltersStateBase with Store {
           ),
         ),
       )
-      ..addAll(_areaPlacemarksNearRoute)
       ..add(_targetPlacemark!);
 
     _buildCluster();
@@ -471,31 +471,11 @@ abstract class _SheltersStateBase with Store {
   Future<void> _fillPlacemarksNearRouteV2(List<Point> routePoints) async {
     final delta = _calcDeltaDistance(routePoints);
 
-    final imageByteData = await _getDotImage();
-
     final uniquePlacemarks = <PlacemarkMapObject>{};
-
-    PlacemarkMapObject buildAreaPlacemark(Point point) {
-      return PlacemarkMapObject(
-        mapId: MapObjectId('${point.latitude} ${point.longitude}'),
-        point: point,
-        icon: PlacemarkIcon.single(
-          PlacemarkIconStyle(
-            image: BitmapDescriptor.fromBytes(imageByteData),
-          ),
-        ),
-        opacity: 1,
-      );
-    }
 
     for (final point in routePoints) {
       final topLeft = Point(latitude: point.latitude - delta, longitude: point.longitude + delta);
       final bottomRight = Point(latitude: point.latitude + delta, longitude: point.longitude - delta);
-
-      _areaPlacemarksNearRoute.addAll([
-        buildAreaPlacemark(topLeft),
-        buildAreaPlacemark(bottomRight),
-      ]);
 
       for (final p in _shelterPlacemarks) {
         if (_isPointInRegion(
@@ -560,24 +540,6 @@ abstract class _SheltersStateBase with Store {
         );
       },
     );
-  }
-
-  Future<Uint8List> _getDotImage() async {
-    final recorder = PictureRecorder();
-    final canvas = Canvas(recorder);
-    const h = 25.0;
-    const w = 25.0;
-    const size = Size(h, w);
-    final fillPaint = Paint()
-      ..color = Colors.black
-      ..style = PaintingStyle.fill;
-
-    canvas.drawRect(Rect.fromCenter(center: const Offset(0, 0), width: h, height: w), fillPaint);
-
-    final image = await recorder.endRecording().toImage(size.width.toInt(), size.height.toInt());
-    final pngBytes = await image.toByteData(format: ImageByteFormat.png);
-
-    return pngBytes!.buffer.asUint8List();
   }
 
   Future<Uint8List> _getNearRouteImage() async {

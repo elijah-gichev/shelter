@@ -9,9 +9,8 @@ All URIs are relative to *https://dsci.ru*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**getForceUpdateVersion**](AuthControllerApi.md#getforceupdateversion) | **GET** /api/auth/v1/public/parameters/force_update | Версия мобильного приложения force update
-[**getSoftUpdateVersion**](AuthControllerApi.md#getsoftupdateversion) | **GET** /api/auth/v1/public/parameters/soft_update | Версия мобильного приложения soft update
-[**getSupportBot**](AuthControllerApi.md#getsupportbot) | **GET** /api/auth/v1/public/parameters/support_bot | Ссылка на бот поддержки
+[**getLicence**](AuthControllerApi.md#getlicence) | **GET** /api/auth/v1/public/license | Лицензионное соглашение
+[**getParameters**](AuthControllerApi.md#getparameters) | **GET** /api/auth/v1/public/parameters | Настроечные параметры приложения
 [**getVkLoginUrl**](AuthControllerApi.md#getvkloginurl) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
 [**getYandexLoginUrl**](AuthControllerApi.md#getyandexloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API
 [**logout**](AuthControllerApi.md#logout) | **GET** /api/auth/v1/token/logout | Выход
@@ -22,12 +21,12 @@ Method | HTTP request | Description
 [**validateToken**](AuthControllerApi.md#validatetoken) | **GET** /api/auth/v1/token/validate | Валидация токена сервиса
 
 
-# **getForceUpdateVersion**
-> ResponseUrlDto getForceUpdateVersion()
+# **getLicence**
+> getLicence()
 
-Версия мобильного приложения force update
+Лицензионное соглашение
 
-Версия мобильного приложения force update
+Лицензионное соглашение
 
 ### Example
 ```dart
@@ -36,10 +35,9 @@ import 'package:auth_api/api.dart';
 final api = AuthApi().getAuthControllerApi();
 
 try {
-    final response = api.getForceUpdateVersion();
-    print(response);
+    api.getLicence();
 } catch on DioException (e) {
-    print('Exception when calling AuthControllerApi->getForceUpdateVersion: $e\n');
+    print('Exception when calling AuthControllerApi->getLicence: $e\n');
 }
 ```
 
@@ -48,7 +46,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**ResponseUrlDto**](ResponseUrlDto.md)
+void (empty response body)
 
 ### Authorization
 
@@ -57,16 +55,16 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: file
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **getSoftUpdateVersion**
-> ResponseUrlDto getSoftUpdateVersion()
+# **getParameters**
+> ParametersDto getParameters()
 
-Версия мобильного приложения soft update
+Настроечные параметры приложения
 
-Версия мобильного приложения soft update
+Настроечные параметры приложения
 
 ### Example
 ```dart
@@ -75,10 +73,10 @@ import 'package:auth_api/api.dart';
 final api = AuthApi().getAuthControllerApi();
 
 try {
-    final response = api.getSoftUpdateVersion();
+    final response = api.getParameters();
     print(response);
 } catch on DioException (e) {
-    print('Exception when calling AuthControllerApi->getSoftUpdateVersion: $e\n');
+    print('Exception when calling AuthControllerApi->getParameters: $e\n');
 }
 ```
 
@@ -87,46 +85,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**ResponseUrlDto**](ResponseUrlDto.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **getSupportBot**
-> ResponseUrlDto getSupportBot()
-
-Ссылка на бот поддержки
-
-Ссылка на бот поддержки
-
-### Example
-```dart
-import 'package:auth_api/api.dart';
-
-final api = AuthApi().getAuthControllerApi();
-
-try {
-    final response = api.getSupportBot();
-    print(response);
-} catch on DioException (e) {
-    print('Exception when calling AuthControllerApi->getSupportBot: $e\n');
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-[**ResponseUrlDto**](ResponseUrlDto.md)
+[**ParametersDto**](ParametersDto.md)
 
 ### Authorization
 

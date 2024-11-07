@@ -65,6 +65,13 @@ mixin _$SheltersState on _SheltersStateBase, Store {
           Computed<Set<ShelterType>>(() => super.activeShelterTypes,
               name: '_SheltersStateBase.activeShelterTypes'))
       .value;
+  Computed<int>? _$countPlacemarksNearRouteComputed;
+
+  @override
+  int get countPlacemarksNearRoute => (_$countPlacemarksNearRouteComputed ??=
+          Computed<int>(() => super.countPlacemarksNearRoute,
+              name: '_SheltersStateBase.countPlacemarksNearRoute'))
+      .value;
   Computed<Point>? _$cameraPointComputed;
 
   @override
@@ -168,23 +175,6 @@ mixin _$SheltersState on _SheltersStateBase, Store {
     _$_placemarksNearRouteAtom.reportWrite(value, super._placemarksNearRoute,
         () {
       super._placemarksNearRoute = value;
-    });
-  }
-
-  late final _$_areaPlacemarksNearRouteAtom = Atom(
-      name: '_SheltersStateBase._areaPlacemarksNearRoute', context: context);
-
-  @override
-  ObservableList<PlacemarkMapObject> get _areaPlacemarksNearRoute {
-    _$_areaPlacemarksNearRouteAtom.reportRead();
-    return super._areaPlacemarksNearRoute;
-  }
-
-  @override
-  set _areaPlacemarksNearRoute(ObservableList<PlacemarkMapObject> value) {
-    _$_areaPlacemarksNearRouteAtom
-        .reportWrite(value, super._areaPlacemarksNearRoute, () {
-      super._areaPlacemarksNearRoute = value;
     });
   }
 
@@ -423,6 +413,7 @@ shelters: ${shelters},
 loadStatus: ${loadStatus},
 visibleLoadStatus: ${visibleLoadStatus},
 activeShelterTypes: ${activeShelterTypes},
+countPlacemarksNearRoute: ${countPlacemarksNearRoute},
 cameraPoint: ${cameraPoint}
     ''';
   }

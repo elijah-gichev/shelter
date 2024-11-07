@@ -50,13 +50,13 @@ mixin _$SettingsState on _SettingsStateBase, Store {
           () => super.supportBotLink,
           name: '_SettingsStateBase.supportBotLink'))
       .value;
-  Computed<PolicyLinks?>? _$policyLinksComputed;
+  Computed<String?>? _$licenseAggreementLinkComputed;
 
   @override
-  PolicyLinks? get policyLinks =>
-      (_$policyLinksComputed ??= Computed<PolicyLinks?>(() => super.policyLinks,
-              name: '_SettingsStateBase.policyLinks'))
-          .value;
+  String? get licenseAggreementLink => (_$licenseAggreementLinkComputed ??=
+          Computed<String?>(() => super.licenseAggreementLink,
+              name: '_SettingsStateBase.licenseAggreementLink'))
+      .value;
 
   late final _$_isOfflineModeAtom =
       Atom(name: '_SettingsStateBase._isOfflineMode', context: context);
@@ -122,19 +122,52 @@ mixin _$SettingsState on _SettingsStateBase, Store {
     });
   }
 
-  late final _$_policyLinksAtom =
-      Atom(name: '_SettingsStateBase._policyLinks', context: context);
+  late final _$_licenseAggreementLinkAtom =
+      Atom(name: '_SettingsStateBase._licenseAggreementLink', context: context);
 
   @override
-  PolicyLinks? get _policyLinks {
-    _$_policyLinksAtom.reportRead();
-    return super._policyLinks;
+  String? get _licenseAggreementLink {
+    _$_licenseAggreementLinkAtom.reportRead();
+    return super._licenseAggreementLink;
   }
 
   @override
-  set _policyLinks(PolicyLinks? value) {
-    _$_policyLinksAtom.reportWrite(value, super._policyLinks, () {
-      super._policyLinks = value;
+  set _licenseAggreementLink(String? value) {
+    _$_licenseAggreementLinkAtom
+        .reportWrite(value, super._licenseAggreementLink, () {
+      super._licenseAggreementLink = value;
+    });
+  }
+
+  late final _$_forceUpgradeAtom =
+      Atom(name: '_SettingsStateBase._forceUpgrade', context: context);
+
+  @override
+  bool? get _forceUpgrade {
+    _$_forceUpgradeAtom.reportRead();
+    return super._forceUpgrade;
+  }
+
+  @override
+  set _forceUpgrade(bool? value) {
+    _$_forceUpgradeAtom.reportWrite(value, super._forceUpgrade, () {
+      super._forceUpgrade = value;
+    });
+  }
+
+  late final _$_recommendUpgradeAtom =
+      Atom(name: '_SettingsStateBase._recommendUpgrade', context: context);
+
+  @override
+  bool? get _recommendUpgrade {
+    _$_recommendUpgradeAtom.reportRead();
+    return super._recommendUpgrade;
+  }
+
+  @override
+  set _recommendUpgrade(bool? value) {
+    _$_recommendUpgradeAtom.reportWrite(value, super._recommendUpgrade, () {
+      super._recommendUpgrade = value;
     });
   }
 
@@ -189,7 +222,7 @@ phone: ${phone},
 forceUpgrade: ${forceUpgrade},
 recommendUpgrade: ${recommendUpgrade},
 supportBotLink: ${supportBotLink},
-policyLinks: ${policyLinks}
+licenseAggreementLink: ${licenseAggreementLink}
     ''';
   }
 }

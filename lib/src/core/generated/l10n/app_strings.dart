@@ -404,6 +404,12 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Перейти к обновлению'**
   String get goToUpdate;
+
+  /// No description provided for @findedShelters.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найдено укрытий: '**
+  String get findedShelters;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

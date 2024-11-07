@@ -192,7 +192,7 @@ class _RightMenuState extends State<RightMenu> {
   }
 
   Widget _buildLicenseAggrement() {
-    final licenseAggrementLink = context.read<SettingsState>().policyLinks?.licenseAggrementLink;
+    final licenseAggrementLink = context.read<SettingsState>().licenseAggreementLink;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -211,34 +211,6 @@ class _RightMenuState extends State<RightMenu> {
               fontSize: 14,
               color: AppColors.blueColor,
               height: 1,
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-      ],
-    );
-  }
-
-  Widget _buildTermsProcessingPersonalData() {
-    final termsOfUseLink = context.read<SettingsState>().policyLinks?.termsOfUseLink;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        GestureDetector(
-          onTap: () {
-            if (termsOfUseLink != null) {
-              launchUrlString(
-                termsOfUseLink,
-                mode: LaunchMode.externalApplication,
-              );
-            }
-          },
-          child: Text(
-            loc.termsProcessingPersonalData,
-            style: const TextStyle(
-              fontSize: 14,
-              color: AppColors.blueColor,
-              height: 1.3,
             ),
           ),
         ),
@@ -359,7 +331,6 @@ class _RightMenuState extends State<RightMenu> {
               child: _buildWriteToSupport(),
             ),
             _buildLicenseAggrement(),
-            _buildTermsProcessingPersonalData(),
             if (!hasScroll) const Spacer(),
             Align(
               alignment: Alignment.bottomCenter,

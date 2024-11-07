@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
+import 'package:belgorod_shelter/src/main/data/services/osm_nominatim.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:injectable/injectable.dart';
 import 'package:yandex_geocoder/yandex_geocoder.dart' as yandex_geocoder;
@@ -68,6 +69,52 @@ class GeoRepository {
     } catch (e, s) {
       return FailedResult(e, stackTrace: s);
     }
+  }
+
+  Future<Result<String>> getOSMAddressFromPoint(Point point) async {
+    try {
+      final reverseSearchResult = await Nominatim.reverseSearch(
+        lat: point.latitude,
+        lon: point.longitude,
+        addressDetails: true,
+        extraTags: true,
+        nameDetails: true,
+      );
+
+      String address = '';
+      try {
+        final normalizeAddress = _buildNormalizeAddress(reverseSearchResult.address!);
+        address = normalizeAddress;
+      } catch (_) {
+        address = reverseSearchResult.displayName;
+      }
+
+      return SuccessResult(address);
+    } catch (e, s) {
+      return FailedResult(e, stackTrace: s);
+    }
+  }
+
+  String _buildNormalizeAddress(Map<String, dynamic> address) {
+    final city = address['city'] ?? address['state'];
+    final street = address['road'];
+    final house = address['house_number'] ?? address['tourism'];
+
+    String fullAddress = '';
+
+    if (city != null) {
+      fullAddress += '$city, ';
+    }
+
+    if (street != null) {
+      fullAddress += '$street, ';
+    }
+
+    if (house != null) {
+      fullAddress += '$house';
+    }
+
+    return fullAddress;
   }
 
   Future<Result<List<SuggestItem>>> suggestAddresses({

@@ -1,10 +1,10 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
 import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:belgorod_shelter/src/main/domain/models/config.dart';
-import 'package:belgorod_shelter/src/main/domain/models/policy_links.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/config_repository.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mobx/mobx.dart';
@@ -43,7 +43,13 @@ abstract class _SettingsStateBase with Store {
   String? _supportBotLink;
 
   @observable
-  PolicyLinks? _policyLinks;
+  String? _licenseAggreementLink;
+
+  @observable
+  bool? _forceUpgrade;
+
+  @observable
+  bool? _recommendUpgrade;
 
   @computed
   bool get isOfflineMode => _isOfflineMode;
@@ -55,68 +61,75 @@ abstract class _SettingsStateBase with Store {
   String? get phone => settingsStorage.getPhone();
 
   @computed
-  bool get forceUpgrade => _config?.forceUpgrade ?? false;
+  bool get forceUpgrade => _forceUpgrade ?? false;
 
   @computed
-  bool get recommendUpgrade => _config?.recommendUpgrade ?? false;
+  bool get recommendUpgrade => _recommendUpgrade ?? false;
 
   @computed
   String? get supportBotLink => _supportBotLink;
 
   @computed
-  PolicyLinks? get policyLinks => _policyLinks;
+  String? get licenseAggreementLink => _licenseAggreementLink;
 
   @action
   Future<void> init() async {
     _isNotificationOn = settingsStorage.getIsNotificationOnMode();
 
-    await _initNeedUpdateConfig();
-
-    await _initLinksConfig();
+    await _initConfig();
 
     _setIsOfflineMode(await connectionService.isConnected());
 
     _hasConnectionSubscription = connectionService.hasConnectionStream.listen(_setIsOfflineMode);
   }
 
-  Future<void> _initNeedUpdateConfig() async {
+  Future<void> _initConfig() async {
     final packageInfo = await PackageInfo.fromPlatform();
 
     final appVersion = packageInfo.version;
     final buildNumber = packageInfo.buildNumber;
     final fullVersion = '$appVersion.$buildNumber';
 
-    final result = await configRepository.getNeedUpdate(fullVersion);
+    final result = await configRepository.getConfig();
 
     switch (result) {
       case SuccessResult(:final value):
         _config = value;
+        _supportBotLink = value.supportBotLink;
+        _licenseAggreementLink = value.licenseAggrementLink;
+
+        final forceUpgradeVersion = value.forceUpgradeVersion;
+        final recommendUpgradeVersion = value.recommendUpgradeVersion;
+
+        _forceUpgrade = forceUpgradeVersion == null ? null : _compareVersions(fullVersion, forceUpgradeVersion) < 0;
+
+        _recommendUpgrade = recommendUpgradeVersion == null ? null : _compareVersions(fullVersion, recommendUpgradeVersion) < 0;
         return;
       case FailedResult():
         return;
     }
   }
 
-  Future<void> _initLinksConfig() async {
-    final supportBotLinkResult = await configRepository.getSupportBotLink();
+  int _compareVersions(String version1, String version2) {
+    final List<int> version1Parts = version1.split('.').map(int.parse).toList();
+    final List<int> version2Parts = version2.split('.').map(int.parse).toList();
 
-    final policyLinksResult = await configRepository.getPolicyLinks();
-
-    switch (supportBotLinkResult) {
-      case SuccessResult(:final value):
-        _supportBotLink = value;
-        break;
-      case FailedResult():
-        break;
+    final int minLength = math.min(version1Parts.length, version2Parts.length);
+    for (int i = 0; i < minLength; i++) {
+      if (version1Parts[i] < version2Parts[i]) {
+        return -1;
+      } else if (version1Parts[i] > version2Parts[i]) {
+        return 1;
+      }
     }
 
-    switch (policyLinksResult) {
-      case SuccessResult(:final value):
-        _policyLinks = value;
-        return;
-      case FailedResult():
-        return;
+    if (version1Parts.length < version2Parts.length) {
+      return -1;
+    } else if (version1Parts.length > version2Parts.length) {
+      return 1;
     }
+
+    return 0;
   }
 
   @action

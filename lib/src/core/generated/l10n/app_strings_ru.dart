@@ -161,4 +161,7 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get goToUpdate => 'Перейти к обновлению';
+
+  @override
+  String get findedShelters => 'Найдено укрытий: ';
 }

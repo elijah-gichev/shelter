@@ -1,10 +1,16 @@
 class Config {
   const Config({
-    required this.forceUpgrade,
-    required this.recommendUpgrade,
+    required this.forceUpgradeVersion,
+    required this.recommendUpgradeVersion,
+    required this.supportBotLink,
+    required this.licenseAggrementLink,
   });
 
-  final bool forceUpgrade;
+  final String? forceUpgradeVersion;
 
-  final bool recommendUpgrade;
+  final String? recommendUpgradeVersion;
+
+  final String? supportBotLink;
+
+  final String? licenseAggrementLink;
 }

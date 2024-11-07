@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:photo_view/photo_view.dart';
 
 @RoutePage()
 class RocketWarningReminderScreen extends StatelessWidget {
@@ -12,7 +13,14 @@ class RocketWarningReminderScreen extends StatelessWidget {
       appBar: AppBar(),
       body: SafeArea(
         child: Center(
-          child: AppAssets.png.rocketWarningReminder.image(),
+          child: PhotoView(
+            backgroundDecoration: const BoxDecoration(
+              color: Colors.white,
+            ),
+            minScale: 0.5,
+            initialScale: 0.5,
+            imageProvider: AppAssets.png.rocketWarningReminder.provider(),
+          ),
         ),
       ),
     );
