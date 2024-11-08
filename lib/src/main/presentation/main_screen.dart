@@ -86,6 +86,20 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
     );
   }
 
+  Widget _buildLocationButton() {
+    return MapButton(
+      icon: AppAssets.png.addressGeoIcon.image(
+        width: 30,
+        height: 30,
+      ),
+      onTap: () async {
+        await sheltersState.updateCurrentPosition();
+
+        await _updateCameraPosition();
+      },
+    );
+  }
+
   Widget _buildButtons(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
@@ -101,6 +115,19 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
             _buildFilterButton(),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildBottomButtons(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(
+        bottom: 100,
+        right: 16,
+      ),
+      child: Align(
+        alignment: Alignment.bottomRight,
+        child: _buildLocationButton(),
       ),
     );
   }
@@ -125,6 +152,18 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Future<void> _updateCameraPosition() async {
+    await controller.moveCamera(
+      CameraUpdate.newCameraPosition(
+        CameraPosition(target: sheltersState.currentPosition, zoom: 15),
+      ),
+      animation: const MapAnimation(
+        type: MapAnimationType.linear,
+        duration: 0.3,
       ),
     );
   }
@@ -166,15 +205,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
 
                         await controller.toggleUserLayer(visible: false);
 
-                        await controller.moveCamera(
-                          CameraUpdate.newCameraPosition(
-                            CameraPosition(target: sheltersState.cameraPoint, zoom: 15),
-                          ),
-                          animation: const MapAnimation(
-                            type: MapAnimationType.linear,
-                            duration: 0.3,
-                          ),
-                        );
+                        await _updateCameraPosition();
                       },
                       onCameraPositionChanged: (cameraPosition, reason, finished) async {
                         if (finished) {
@@ -190,6 +221,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                       mapObjects: sheltersState.placemarks,
                     ),
                     _buildButtons(context),
+                    _buildBottomButtons(context),
                     if (!isOfflineMode)
                       if (hasRoute) const CurrentRouteInfo() else _buildRouteButton(),
                   ],

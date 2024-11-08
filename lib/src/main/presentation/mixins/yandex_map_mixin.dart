@@ -72,7 +72,7 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
           },
           onBuildRoute: () {
             sheltersState.buildRoute(
-              fromPoint: sheltersState.cameraPoint,
+              fromPoint: sheltersState.currentPosition,
               toPoint: targetPoint,
               toAddress: shelter.address,
             );

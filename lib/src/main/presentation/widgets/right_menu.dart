@@ -33,6 +33,7 @@ class _RightMenuState extends State<RightMenu> {
       backgroundColor: AppColors.redColor,
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -45,7 +46,11 @@ class _RightMenuState extends State<RightMenu> {
                   color: Colors.white,
                 ),
               ),
-              AppAssets.svg.notificationIcon.svg(),
+              const Icon(
+                Icons.warning_amber,
+                color: Colors.white,
+                size: 30,
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -92,7 +97,7 @@ class _RightMenuState extends State<RightMenu> {
               AppAssets.svg.notificationIcon.svg(),
             ],
           ),
-          const SizedBox(height: 50),
+          const SizedBox(height: 10),
           Observer(
             builder: (context) {
               final isOffline = settingsState.isOfflineMode;
@@ -201,7 +206,7 @@ class _RightMenuState extends State<RightMenu> {
             if (licenseAggrementLink != null) {
               launchUrlString(
                 licenseAggrementLink,
-                mode: LaunchMode.externalApplication,
+                mode: LaunchMode.platformDefault,
               );
             }
           },
@@ -250,6 +255,22 @@ class _RightMenuState extends State<RightMenu> {
             ),
             const SizedBox(height: 16),
           ],
+        );
+      },
+    );
+  }
+
+  Widget _buildAppVersion() {
+    return Observer(
+      builder: (context) {
+        final appVersion = settingsState.appVersion ?? '';
+
+        return Text(
+          appVersion,
+          style: const TextStyle(
+            fontSize: 14,
+            color: Colors.black,
+          ),
         );
       },
     );
@@ -330,7 +351,11 @@ class _RightMenuState extends State<RightMenu> {
               padding: const EdgeInsets.only(bottom: 10),
               child: _buildWriteToSupport(),
             ),
-            _buildLicenseAggrement(),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _buildLicenseAggrement(),
+            ),
+            _buildAppVersion(),
             if (!hasScroll) const Spacer(),
             Align(
               alignment: Alignment.bottomCenter,

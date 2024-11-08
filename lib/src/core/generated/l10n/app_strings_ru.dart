@@ -127,10 +127,10 @@ class AppStringsRu extends AppStrings {
   String get offlineMode => 'Оффлайн режим';
 
   @override
-  String get buildRouteNotAvailable => 'Построение машрутов не доступно';
+  String get buildRouteNotAvailable => 'Построение машрутов\nнедоступно';
 
   @override
-  String get notificationsNotAvailable => 'Получение оповещений не доступно';
+  String get notificationsNotAvailable => 'Получение оповещений\nнедоступно';
 
   @override
   String get exit => 'Выйти';

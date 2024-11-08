@@ -110,6 +110,9 @@ abstract class _SheltersStateBase with Store {
   @observable
   PointWithAddress? _toRoutePoint;
 
+  @observable
+  Point _currentPosition = Utils.belgorodCenter;
+
   @computed
   List<MapObject<dynamic>> get placemarks {
     if (_cluster != null && _currentZoom != null && _currentZoom! >= _clusterizationZoomLevel) {
@@ -148,7 +151,7 @@ abstract class _SheltersStateBase with Store {
   int get countPlacemarksNearRoute => _placemarksNearRoute.length;
 
   @computed
-  Point get cameraPoint {
+  Point get initialPosition {
     final userPoint = geoRepository.currentPoint;
 
     if (userPoint != null) {
@@ -158,6 +161,9 @@ abstract class _SheltersStateBase with Store {
       return Utils.belgorodCenter;
     }
   }
+
+  @computed
+  Point get currentPosition => _currentPosition;
 
   final Map<Point, String> _cachedAddreses = {};
 
@@ -177,6 +183,17 @@ abstract class _SheltersStateBase with Store {
     this.shelterPlacemarkBuilder = shelterPlacemarkBuilder;
     this.mePlacemarkBuilder = mePlacemarkBuilder;
     this.targetPlacemarkBuilder = targetPlacemarkBuilder;
+
+    _currentPosition = initialPosition;
+  }
+
+  @action
+  Future<void> updateCurrentPosition() async {
+    final position = await geoRepository.updateLocation();
+
+    if (position != null) {
+      _currentPosition = position;
+    }
   }
 
   @action
@@ -295,7 +312,7 @@ abstract class _SheltersStateBase with Store {
 
     _visibleLoadStatus = ExecuteStatus.loading;
 
-    _mePlacemark = mePlacemarkBuilder!.call(cameraPoint);
+    _mePlacemark = mePlacemarkBuilder!.call(_currentPosition);
 
     bool isPlacemarksNearRoute(PlacemarkMapObject s) => _placemarksNearRoute.firstWhereOrNull((s2) => s2.mapId == s.mapId) != null;
 
@@ -352,16 +369,13 @@ abstract class _SheltersStateBase with Store {
 
     _visibleLoadStatus = ExecuteStatus.loading;
 
-    final resultWithSession = await YandexDriving.requestRoutes(
+    final resultWithSession = await YandexPedestrian.requestRoutes(
       points: [
         RequestPoint(point: fromPoint, requestPointType: RequestPointType.wayPoint),
         RequestPoint(point: toPoint, requestPointType: RequestPointType.wayPoint),
       ],
-      drivingOptions: const DrivingOptions(
-        initialAzimuth: 0,
-        routesCount: 1,
-        avoidTolls: true,
-      ),
+      timeOptions: TimeOptions(departureTime: DateTime.now()),
+      avoidSteep: true,
     );
 
     final drivingSessionResult = await resultWithSession.$2;

@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:belgorod_shelter/src/core/models/result.dart';
+import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
 import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:belgorod_shelter/src/main/domain/models/config.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/config_repository.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mobx/mobx.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 part 'settings_state.g.dart';
 
@@ -51,6 +51,9 @@ abstract class _SettingsStateBase with Store {
   @observable
   bool? _recommendUpgrade;
 
+  @observable
+  String? _appVersion;
+
   @computed
   bool get isOfflineMode => _isOfflineMode;
 
@@ -72,6 +75,9 @@ abstract class _SettingsStateBase with Store {
   @computed
   String? get licenseAggreementLink => _licenseAggreementLink;
 
+  @computed
+  String? get appVersion => _appVersion;
+
   @action
   Future<void> init() async {
     _isNotificationOn = settingsStorage.getIsNotificationOnMode();
@@ -84,11 +90,8 @@ abstract class _SettingsStateBase with Store {
   }
 
   Future<void> _initConfig() async {
-    final packageInfo = await PackageInfo.fromPlatform();
-
-    final appVersion = packageInfo.version;
-    final buildNumber = packageInfo.buildNumber;
-    final fullVersion = '$appVersion.$buildNumber';
+    final fullVersion = await Utils.getAppVersion();
+    _appVersion = fullVersion;
 
     final result = await configRepository.getConfig();
 

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:belgorod_shelter/src/update/presentation/need_update_dialog.dart';
 import 'package:flutter/widgets.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:yandex_mapkit/yandex_mapkit.dart';
 
 mixin Utils {
@@ -27,7 +28,9 @@ mixin Utils {
     return '+${phone[0]} (${phone.substring(1, 4)}) ${phone.substring(4, 7)}-${phone.substring(7, 9)}-${phone.substring(9)}';
   }
 
-  static const belgorodCenter = Point(latitude: 50.595382, longitude: 36.587177);
+  static const belgorodCenter = Point(latitude: 50.59663591354846, longitude: 36.5876484782292);
+
+  // static const belgorodCenter = Point(latitude: 50.59603155192441, longitude: 36.58745535918012);
 
   static const belgorodAreaBounding = BoundingBox(
     northEast: Point(latitude: 51.602084, longitude: 37.657348),
@@ -84,5 +87,15 @@ mixin Utils {
         return;
       }
     });
+  }
+
+  static Future<String> getAppVersion() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+
+    final appVersion = packageInfo.version;
+    final buildNumber = packageInfo.buildNumber;
+    final fullVersion = '$appVersion.$buildNumber';
+
+    return fullVersion;
   }
 }

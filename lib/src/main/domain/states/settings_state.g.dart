@@ -57,6 +57,13 @@ mixin _$SettingsState on _SettingsStateBase, Store {
           Computed<String?>(() => super.licenseAggreementLink,
               name: '_SettingsStateBase.licenseAggreementLink'))
       .value;
+  Computed<String?>? _$appVersionComputed;
+
+  @override
+  String? get appVersion =>
+      (_$appVersionComputed ??= Computed<String?>(() => super.appVersion,
+              name: '_SettingsStateBase.appVersion'))
+          .value;
 
   late final _$_isOfflineModeAtom =
       Atom(name: '_SettingsStateBase._isOfflineMode', context: context);
@@ -171,6 +178,22 @@ mixin _$SettingsState on _SettingsStateBase, Store {
     });
   }
 
+  late final _$_appVersionAtom =
+      Atom(name: '_SettingsStateBase._appVersion', context: context);
+
+  @override
+  String? get _appVersion {
+    _$_appVersionAtom.reportRead();
+    return super._appVersion;
+  }
+
+  @override
+  set _appVersion(String? value) {
+    _$_appVersionAtom.reportWrite(value, super._appVersion, () {
+      super._appVersion = value;
+    });
+  }
+
   late final _$initAsyncAction =
       AsyncAction('_SettingsStateBase.init', context: context);
 
@@ -222,7 +245,8 @@ phone: ${phone},
 forceUpgrade: ${forceUpgrade},
 recommendUpgrade: ${recommendUpgrade},
 supportBotLink: ${supportBotLink},
-licenseAggreementLink: ${licenseAggreementLink}
+licenseAggreementLink: ${licenseAggreementLink},
+appVersion: ${appVersion}
     ''';
   }
 }

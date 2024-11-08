@@ -28,8 +28,10 @@ class GeoRepository {
 
   Future<void> initialize() async {
     await _checkPermissions();
+  }
 
-    _currentPoint = await _fetchCurrentLocation(isUserLocationPermissionsAllowed);
+  Future<Point?> updateLocation() async {
+    return _currentPoint = await _fetchCurrentLocation(isUserLocationPermissionsAllowed);
   }
 
   Future<void> _checkPermissions() async {
@@ -98,7 +100,7 @@ class GeoRepository {
   String _buildNormalizeAddress(Map<String, dynamic> address) {
     final city = address['city'] ?? address['state'];
     final street = address['road'];
-    final house = address['house_number'] ?? address['tourism'];
+    final house = address['house_number'] ?? address['tourism'] ?? address['historic'];
 
     String fullAddress = '';
 

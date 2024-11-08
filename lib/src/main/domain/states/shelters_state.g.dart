@@ -72,13 +72,20 @@ mixin _$SheltersState on _SheltersStateBase, Store {
           Computed<int>(() => super.countPlacemarksNearRoute,
               name: '_SheltersStateBase.countPlacemarksNearRoute'))
       .value;
-  Computed<Point>? _$cameraPointComputed;
+  Computed<Point>? _$initialPositionComputed;
 
   @override
-  Point get cameraPoint =>
-      (_$cameraPointComputed ??= Computed<Point>(() => super.cameraPoint,
-              name: '_SheltersStateBase.cameraPoint'))
-          .value;
+  Point get initialPosition => (_$initialPositionComputed ??= Computed<Point>(
+          () => super.initialPosition,
+          name: '_SheltersStateBase.initialPosition'))
+      .value;
+  Computed<Point>? _$currentPositionComputed;
+
+  @override
+  Point get currentPosition => (_$currentPositionComputed ??= Computed<Point>(
+          () => super.currentPosition,
+          name: '_SheltersStateBase.currentPosition'))
+      .value;
 
   late final _$_sheltersAtom =
       Atom(name: '_SheltersStateBase._shelters', context: context);
@@ -338,6 +345,31 @@ mixin _$SheltersState on _SheltersStateBase, Store {
     });
   }
 
+  late final _$_currentPositionAtom =
+      Atom(name: '_SheltersStateBase._currentPosition', context: context);
+
+  @override
+  Point get _currentPosition {
+    _$_currentPositionAtom.reportRead();
+    return super._currentPosition;
+  }
+
+  @override
+  set _currentPosition(Point value) {
+    _$_currentPositionAtom.reportWrite(value, super._currentPosition, () {
+      super._currentPosition = value;
+    });
+  }
+
+  late final _$updateCurrentPositionAsyncAction =
+      AsyncAction('_SheltersStateBase.updateCurrentPosition', context: context);
+
+  @override
+  Future<void> updateCurrentPosition() {
+    return _$updateCurrentPositionAsyncAction
+        .run(() => super.updateCurrentPosition());
+  }
+
   late final _$reloadActiveSheltersAsyncAction =
       AsyncAction('_SheltersStateBase.reloadActiveShelters', context: context);
 
@@ -414,7 +446,8 @@ loadStatus: ${loadStatus},
 visibleLoadStatus: ${visibleLoadStatus},
 activeShelterTypes: ${activeShelterTypes},
 countPlacemarksNearRoute: ${countPlacemarksNearRoute},
-cameraPoint: ${cameraPoint}
+initialPosition: ${initialPosition},
+currentPosition: ${currentPosition}
     ''';
   }
 }
