@@ -29,6 +29,9 @@ abstract class _FillAddressStateBase with Store {
   String? _fromAddressString;
 
   @observable
+  String? _defaultFromAddressString;
+
+  @observable
   // ignore: prefer_final_fields
   ObservableList<SuggestItem> _fromAddressSuggests = ObservableList();
 
@@ -102,10 +105,11 @@ abstract class _FillAddressStateBase with Store {
     final result = await geoRepository.getOSMAddressFromPoint(fromAddressPoint);
     switch (result) {
       case SuccessResult<String>(:final value):
-        _fromAddressString = value;
+        _defaultFromAddressString = _fromAddressString = value;
         _fillStatus = ExecuteStatus.success;
       case FailedResult<String>():
-        _fromAddressString = _pointString();
+        _defaultFromAddressString = _fromAddressString = _pointString();
+
         _fillStatus = ExecuteStatus.failed;
     }
   }
@@ -142,7 +146,7 @@ abstract class _FillAddressStateBase with Store {
   @action
   Future<void> clearFromAddress() async {
     _fromAddressPoint = null;
-    _fromAddressString = null;
+    _fromAddressString = _defaultFromAddressString;
   }
 
   @action

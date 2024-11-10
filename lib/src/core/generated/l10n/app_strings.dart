@@ -267,6 +267,12 @@ abstract class AppStrings {
   /// **'Построить маршрут'**
   String get buildRoute;
 
+  /// No description provided for @goToShelter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Иду в укрытие!'**
+  String get goToShelter;
+
   /// No description provided for @resetRoute.
   ///
   /// In ru, this message translates to:
@@ -410,6 +416,12 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Найдено укрытий: '**
   String get findedShelters;
+
+  /// No description provided for @noAlertDangerDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опасность на территории Белгородской области не объявлена'**
+  String get noAlertDangerDescription;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

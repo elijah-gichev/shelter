@@ -1,3 +1,4 @@
+import 'package:belgorod_shelter/src/alert/domain/states/alert_state.dart';
 import 'package:belgorod_shelter/src/auth/data/storage/token_storage.dart';
 import 'package:belgorod_shelter/src/auth/domain/states/auth_state.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
@@ -109,6 +110,9 @@ class _AppState extends State<App> {
                 providers: [
                   Provider.value(
                     value: I<OnboardingState>()..init(),
+                  ),
+                  Provider.value(
+                    value: I<AlertState>()..init(),
                   ),
                   Provider.value(
                     value: I<AuthState>(),

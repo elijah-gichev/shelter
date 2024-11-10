@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:belgorod_shelter/src/auth/data/storage/token_storage.dart';
 import 'package:belgorod_shelter/src/core/client/dio_client.dart';
 import 'package:belgorod_shelter/src/core/di/container.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -16,6 +17,8 @@ Future<void> _body() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await configureDependencies();
+
+  await Firebase.initializeApp();
 
   await _initClient();
 

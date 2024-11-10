@@ -5,6 +5,7 @@ import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class ShelterInfoBottomSheet extends StatelessWidget {
   const ShelterInfoBottomSheet({
@@ -69,7 +70,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
 
                 return Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
                       shelter.description,
@@ -101,14 +102,27 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 20),
-                    Text(
-                      shelter.supplierPhone,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black,
+                    InkWell(
+                      onTap: () {
+                        final phone = shelter.supplierPhone;
+                        if (phone.isNotEmpty) {
+                          final phoneLink = 'tel:$phone';
+
+                          launchUrlString(
+                            phoneLink,
+                            mode: LaunchMode.externalApplication,
+                          );
+                        }
+                      },
+                      child: Text(
+                        shelter.supplierPhone,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.blueColor,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
-                      textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 20),
                     if (!isOfflineMode)

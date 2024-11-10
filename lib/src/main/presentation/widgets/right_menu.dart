@@ -154,7 +154,7 @@ class _RightMenuState extends State<RightMenu> {
                     height: 1.2,
                   ),
                 ),
-                AppAssets.png.notificationDangerImg.image(
+                AppAssets.png.rocketDangerImg.image(
                   height: 35,
                   width: 35,
                 ),

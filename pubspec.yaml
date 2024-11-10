@@ -23,6 +23,8 @@ dependencies:
     path: packages/shelters_api
   messages_api:
     path: packages/messages_api
+  alert_api:
+    path: packages/alert_api
 
   #DI
   get_it: ^7.6.4
@@ -67,6 +69,8 @@ dependencies:
   package_info_plus: ^8.1.0
 
   photo_view: ^0.15.0
+  firebase_core: ^3.7.0
+  firebase_messaging: ^15.1.4
 
 dev_dependencies:
   flutter_test:

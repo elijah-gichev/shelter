@@ -1,4 +1,6 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:belgorod_shelter/src/alert/domain/states/alert_state.dart';
+import 'package:belgorod_shelter/src/alert/presentation/danger_dialog.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
@@ -33,6 +35,8 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
   late final SettingsState settingsState = context.read();
 
   late final FillAddressState fillAddressState = context.read();
+
+  late final AlertState alertState = context.read();
 
   late final loc = AppStrings.of(context);
 
@@ -86,6 +90,25 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
     );
   }
 
+  Widget _buildDangerStatusButton() {
+    final status = alertState.dangerStatus;
+    final dangers = alertState.dangers;
+    return GestureDetector(
+      onTap: () {
+        DangerDialog.show(
+          context: context,
+          dangerStatus: status,
+          dangers: dangers,
+        );
+      },
+      child: Image.asset(
+        status.iconPath(),
+        width: 60,
+        height: 60,
+      ),
+    );
+  }
+
   Widget _buildLocationButton() {
     return MapButton(
       icon: AppAssets.png.addressGeoIcon.image(
@@ -111,6 +134,8 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
         child: Column(
           children: [
             _buildMenuButton(context),
+            const SizedBox(height: 10),
+            _buildDangerStatusButton(),
             const SizedBox(height: 10),
             _buildFilterButton(),
           ],

@@ -14,7 +14,7 @@ mixin Utils {
   static String? getPhoneFromJwt(String jwt) {
     const mobileKey = 'mobile';
 
-    final decodedToken = JwtDecoder.decode(jwt); //"mobile" -> "79515378918"
+    final decodedToken = JwtDecoder.decode(jwt);
 
     if (decodedToken.containsKey(mobileKey)) {
       final mobile = decodedToken[mobileKey];

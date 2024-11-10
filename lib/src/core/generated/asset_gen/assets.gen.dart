@@ -33,9 +33,9 @@ class $AssetsPngGen {
   AssetGenImage get basementShelterIcon =>
       const AssetGenImage('assets/png/basement_shelter_icon.png');
 
-  /// File path: assets/png/danger_img.png
-  AssetGenImage get dangerImg =>
-      const AssetGenImage('assets/png/danger_img.png');
+  /// File path: assets/png/drone_danger_img.png
+  AssetGenImage get droneDangerImg =>
+      const AssetGenImage('assets/png/drone_danger_img.png');
 
   /// File path: assets/png/entrance_shelter_icon.png
   AssetGenImage get entranceShelterIcon =>
@@ -67,10 +67,6 @@ class $AssetsPngGen {
   AssetGenImage get noDangerImg =>
       const AssetGenImage('assets/png/no_danger_img.png');
 
-  /// File path: assets/png/notification_danger_img.png
-  AssetGenImage get notificationDangerImg =>
-      const AssetGenImage('assets/png/notification_danger_img.png');
-
   /// File path: assets/png/onboarding1_img.png
   AssetGenImage get onboarding1Img =>
       const AssetGenImage('assets/png/onboarding1_img.png');
@@ -89,6 +85,10 @@ class $AssetsPngGen {
 
   /// File path: assets/png/plus_icon.png
   AssetGenImage get plusIcon => const AssetGenImage('assets/png/plus_icon.png');
+
+  /// File path: assets/png/rocket_danger_img.png
+  AssetGenImage get rocketDangerImg =>
+      const AssetGenImage('assets/png/rocket_danger_img.png');
 
   /// File path: assets/png/rocket_warning_reminder.jpeg
   AssetGenImage get rocketWarningReminder =>
@@ -109,7 +109,7 @@ class $AssetsPngGen {
   List<AssetGenImage> get values => [
         addressGeoIcon,
         basementShelterIcon,
-        dangerImg,
+        droneDangerImg,
         entranceShelterIcon,
         filterIcon,
         geoIcon,
@@ -118,12 +118,12 @@ class $AssetsPngGen {
         minusIcon,
         modularShelterIcon,
         noDangerImg,
-        notificationDangerImg,
         onboarding1Img,
         onboarding2Img,
         onboarding3Img,
         onboarding4Img,
         plusIcon,
+        rocketDangerImg,
         rocketWarningReminder,
         targetMapImage,
         vkIcon,

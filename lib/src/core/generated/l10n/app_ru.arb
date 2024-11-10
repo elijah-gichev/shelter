@@ -29,6 +29,7 @@
   "mapLoadingMessage2": "Наношу укрытия на карту",
   "mapLoadingMessage3": "Осталось недолго",
   "buildRoute": "Построить маршрут",
+  "goToShelter": "Иду в укрытие!",
   "resetRoute": "Сбросить маршрут",
   "route": "Маршрут",
   "from": "Откуда",
@@ -52,5 +53,6 @@
   "toUpdate": "К обновлению",
   "updateLater": "Обновить позже",
   "goToUpdate": "Перейти к обновлению",
-  "findedShelters": "Найдено укрытий: "
+  "findedShelters": "Найдено укрытий: ",
+  "noAlertDangerDescription": "Опасность на территории Белгородской области не объявлена"
 }

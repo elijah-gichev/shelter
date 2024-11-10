@@ -94,6 +94,9 @@ class AppStringsRu extends AppStrings {
   String get buildRoute => 'Построить маршрут';
 
   @override
+  String get goToShelter => 'Иду в укрытие!';
+
+  @override
   String get resetRoute => 'Сбросить маршрут';
 
   @override
@@ -164,4 +167,7 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get findedShelters => 'Найдено укрытий: ';
+
+  @override
+  String get noAlertDangerDescription => 'Опасность на территории Белгородской области не объявлена';
 }

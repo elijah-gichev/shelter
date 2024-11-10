@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
+import 'package:belgorod_shelter/src/main/data/services/notification_service.dart';
 import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:belgorod_shelter/src/main/domain/models/config.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/config_repository.dart';
@@ -21,12 +22,15 @@ abstract class _SettingsStateBase with Store {
     required this.settingsStorage,
     required this.connectionService,
     required this.configRepository,
+    required this.notificationService,
   });
   final SettingsStorage settingsStorage;
 
   final ConfigRepository configRepository;
 
   final ConnectionService connectionService;
+
+  final NotificationService notificationService;
 
   StreamSubscription<bool>? _hasConnectionSubscription;
 
@@ -80,6 +84,8 @@ abstract class _SettingsStateBase with Store {
 
   @action
   Future<void> init() async {
+    await notificationService.init();
+
     _isNotificationOn = settingsStorage.getIsNotificationOnMode();
 
     await _initConfig();

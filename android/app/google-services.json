@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1059756707386",
+    "project_id": "belgorod-shelters",
+    "storage_bucket": "belgorod-shelters.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1059756707386:android:8b6829aef150ddb728af03",
+        "android_client_info": {
+          "package_name": "com.example.belgorod_shelter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDe66F4ZxQHQ45Iwaj5DByXQa4Mihxjyp8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
