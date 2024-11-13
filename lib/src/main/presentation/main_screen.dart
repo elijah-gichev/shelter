@@ -124,6 +124,9 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
   }
 
   Widget _buildButtons(BuildContext context) {
+    final isOfflineMode = settingsState.isOfflineMode;
+    final dangerStatusSuccess = alertState.loadStatus.isSuccess;
+
     return Padding(
       padding: const EdgeInsets.only(
         top: 60,
@@ -133,11 +136,19 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
         alignment: Alignment.topRight,
         child: Column(
           children: [
-            _buildMenuButton(context),
-            const SizedBox(height: 10),
-            _buildDangerStatusButton(),
-            const SizedBox(height: 10),
-            _buildFilterButton(),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _buildMenuButton(context),
+            ),
+            if (!isOfflineMode && dangerStatusSuccess)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _buildDangerStatusButton(),
+              ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _buildFilterButton(),
+            ),
           ],
         ),
       ),
@@ -181,6 +192,12 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
     );
   }
 
+  Widget _buildCurrentPlacemark() {
+    return Center(
+      child: AppAssets.png.meMapImage.image(scale: 1.5),
+    );
+  }
+
   Future<void> _updateCameraPosition() async {
     await controller.moveCamera(
       CameraUpdate.newCameraPosition(
@@ -190,6 +207,16 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
         type: MapAnimationType.linear,
         duration: 0.3,
       ),
+    );
+  }
+
+  Point _getCenterPoint({
+    required Point topLeft,
+    required Point bottomRight,
+  }) {
+    return Point(
+      latitude: (topLeft.latitude + bottomRight.latitude) / 2,
+      longitude: (topLeft.longitude + bottomRight.longitude) / 2,
     );
   }
 
@@ -203,7 +230,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
           (status) {
             if (status.isFailed) {
               showSnackBar(
-                title: 'Что-то пошло не так',
+                title: loc.somethingWentWrong,
                 context: context,
                 backgroundColor: Colors.red[300]!,
               );
@@ -236,6 +263,13 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                         if (finished) {
                           final region = await controller.getFocusRegion();
 
+                          final center = _getCenterPoint(
+                            topLeft: region.topLeft,
+                            bottomRight: region.bottomRight,
+                          );
+
+                          await fillAddressState.loadFromAddress(center);
+
                           await sheltersState.loadVisibleShelters(
                             topLeft: region.topLeft,
                             bottomRight: region.bottomRight,
@@ -247,6 +281,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                     ),
                     _buildButtons(context),
                     _buildBottomButtons(context),
+                    _buildCurrentPlacemark(),
                     if (!isOfflineMode)
                       if (hasRoute) const CurrentRouteInfo() else _buildRouteButton(),
                   ],

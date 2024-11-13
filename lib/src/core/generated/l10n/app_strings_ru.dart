@@ -170,4 +170,10 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get noAlertDangerDescription => 'Опасность на территории Белгородской области не объявлена';
+
+  @override
+  String get close => 'Закрыть';
+
+  @override
+  String get somethingWentWrong => 'Что-то пошло не так!';
 }

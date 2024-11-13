@@ -330,8 +330,7 @@ abstract class _SheltersStateBase with Store {
         _shelterPlacemarks.where(
           (s) => isPointInRegion(s.point) && !isPlacemarksNearRoute(s),
         ),
-      )
-      ..add(_mePlacemark!);
+      );
 
     _buildCluster();
 

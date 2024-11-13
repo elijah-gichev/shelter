@@ -9,12 +9,12 @@ part of 'fill_address_state.dart';
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
 mixin _$FillAddressState on _FillAddressStateBase, Store {
-  Computed<Point>? _$initialFromPointComputed;
+  Computed<Point>? _$initialPositionComputed;
 
   @override
-  Point get initialFromPoint => (_$initialFromPointComputed ??= Computed<Point>(
-          () => super.initialFromPoint,
-          name: '_FillAddressStateBase.initialFromPoint'))
+  Point get initialPosition => (_$initialPositionComputed ??= Computed<Point>(
+          () => super.initialPosition,
+          name: '_FillAddressStateBase.initialPosition'))
       .value;
   Computed<ExecuteStatus>? _$fillStatusComputed;
 
@@ -122,6 +122,24 @@ mixin _$FillAddressState on _FillAddressStateBase, Store {
     });
   }
 
+  late final _$_defaultFromAddressStringAtom = Atom(
+      name: '_FillAddressStateBase._defaultFromAddressString',
+      context: context);
+
+  @override
+  String? get _defaultFromAddressString {
+    _$_defaultFromAddressStringAtom.reportRead();
+    return super._defaultFromAddressString;
+  }
+
+  @override
+  set _defaultFromAddressString(String? value) {
+    _$_defaultFromAddressStringAtom
+        .reportWrite(value, super._defaultFromAddressString, () {
+      super._defaultFromAddressString = value;
+    });
+  }
+
   late final _$_fromAddressSuggestsAtom = Atom(
       name: '_FillAddressStateBase._fromAddressSuggests', context: context);
 
@@ -211,6 +229,15 @@ mixin _$FillAddressState on _FillAddressStateBase, Store {
     return _$initAsyncAction.run(() => super.init());
   }
 
+  late final _$loadFromAddressAsyncAction =
+      AsyncAction('_FillAddressStateBase.loadFromAddress', context: context);
+
+  @override
+  Future<void> loadFromAddress(Point fromAddressPoint) {
+    return _$loadFromAddressAsyncAction
+        .run(() => super.loadFromAddress(fromAddressPoint));
+  }
+
   late final _$suggestFromAddressAsyncAction =
       AsyncAction('_FillAddressStateBase.suggestFromAddress', context: context);
 
@@ -272,7 +299,7 @@ mixin _$FillAddressState on _FillAddressStateBase, Store {
   @override
   String toString() {
     return '''
-initialFromPoint: ${initialFromPoint},
+initialPosition: ${initialPosition},
 fillStatus: ${fillStatus},
 fromAddressSuggests: ${fromAddressSuggests},
 toAddressSuggests: ${toAddressSuggests},

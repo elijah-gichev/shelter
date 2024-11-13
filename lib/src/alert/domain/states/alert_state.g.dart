@@ -79,12 +79,13 @@ mixin _$AlertState on _AlertStateBase, Store {
     });
   }
 
-  late final _$initAsyncAction =
-      AsyncAction('_AlertStateBase.init', context: context);
+  late final _$updateAlertStatusAsyncAction =
+      AsyncAction('_AlertStateBase.updateAlertStatus', context: context);
 
   @override
-  Future<void> init() {
-    return _$initAsyncAction.run(() => super.init());
+
+  Future<void> updateAlertStatus() {
+    return _$updateAlertStatusAsyncAction.run(() => super.updateAlertStatus());
   }
 
   @override

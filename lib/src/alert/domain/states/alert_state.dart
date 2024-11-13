@@ -39,36 +39,32 @@ abstract class _AlertStateBase with Store {
   ExecuteStatus get loadStatus => _loadStatus;
 
   @action
-  Future<void> init() async {
-    await _loadDangerStatus();
+  Future<void> updateAlertStatus() async {
     await _loadDangers();
-  }
-
-  Future<void> _loadDangerStatus() async {
-    _loadStatus = ExecuteStatus.loading;
-
-    final result = await alertRepository.getDangerStatus();
-
-    switch (result) {
-      case SuccessResult<DangerStatus>(:final value):
-        _dangerStatus = value;
-        return;
-      case FailedResult<DangerStatus>():
-        _loadStatus = ExecuteStatus.failed;
-        return;
-    }
   }
 
   Future<void> _loadDangers() async {
     _loadStatus = ExecuteStatus.loading;
 
-    final result = await alertRepository.getActiveDangers();
+    final dangerStatusResult = await alertRepository.getDangerStatus();
 
-    switch (result) {
+    switch (dangerStatusResult) {
+      case SuccessResult<DangerStatus>(:final value):
+        _dangerStatus = value;
+        break;
+      case FailedResult<DangerStatus>():
+        _loadStatus = ExecuteStatus.failed;
+        return;
+    }
+
+    final activeDangersResult = await alertRepository.getActiveDangers();
+
+    switch (activeDangersResult) {
       case SuccessResult<List<Danger>>(:final value):
         _dangers
           ..clear()
           ..addAll(value);
+        _loadStatus = ExecuteStatus.success;
         return;
       case FailedResult():
         _loadStatus = ExecuteStatus.failed;

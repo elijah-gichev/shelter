@@ -49,7 +49,7 @@ abstract class _FillAddressStateBase with Store {
   Point? _toAddressPoint;
 
   @computed
-  Point get initialFromPoint {
+  Point get initialPosition {
     final userPoint = geoRepository.currentPoint;
 
     if (userPoint != null) {
@@ -88,19 +88,17 @@ abstract class _FillAddressStateBase with Store {
   Future<void> init() async {
     _fillStatus = ExecuteStatus.loading;
 
-    _fromAddressPoint = initialFromPoint;
-    await _loadFromAddress();
+    _fromAddressPoint = initialPosition;
+    await loadFromAddress(initialPosition);
 
     _fillStatus = ExecuteStatus.success;
   }
 
-  Future<void> _loadFromAddress() async {
+  @action
+  Future<void> loadFromAddress(Point fromAddressPoint) async {
     _fillStatus = ExecuteStatus.loading;
 
-    final fromAddressPoint = _fromAddressPoint;
-    if (fromAddressPoint == null) {
-      return;
-    }
+    _fromAddressString = _pointString(fromAddressPoint);
 
     final result = await geoRepository.getOSMAddressFromPoint(fromAddressPoint);
     switch (result) {
@@ -108,8 +106,7 @@ abstract class _FillAddressStateBase with Store {
         _defaultFromAddressString = _fromAddressString = value;
         _fillStatus = ExecuteStatus.success;
       case FailedResult<String>():
-        _defaultFromAddressString = _fromAddressString = _pointString();
-
+        _defaultFromAddressString = _fromAddressString = _pointString(fromAddressPoint);
         _fillStatus = ExecuteStatus.failed;
     }
   }
@@ -124,7 +121,7 @@ abstract class _FillAddressStateBase with Store {
 
     final result = await geoRepository.suggestAddresses(
       query: query,
-      userPosition: initialFromPoint,
+      userPosition: initialPosition,
     );
     switch (result) {
       case SuccessResult(:final value):
@@ -155,7 +152,7 @@ abstract class _FillAddressStateBase with Store {
 
     final result = await geoRepository.suggestAddresses(
       query: query,
-      userPosition: initialFromPoint,
+      userPosition: initialPosition,
     );
     switch (result) {
       case SuccessResult(:final value):
@@ -190,12 +187,7 @@ abstract class _FillAddressStateBase with Store {
     _suggestStatus = ExecuteStatus.undefined;
   }
 
-  String? _pointString() {
-    final fromAddressPoint = _fromAddressPoint;
-    if (fromAddressPoint == null) {
-      return null;
-    }
-
-    return '(${fromAddressPoint.latitude}, ${fromAddressPoint.longitude})';
+  String _pointString(Point point) {
+    return '(${point.latitude}, ${point.longitude})';
   }
 }

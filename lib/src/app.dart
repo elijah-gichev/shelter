@@ -112,7 +112,7 @@ class _AppState extends State<App> {
                     value: I<OnboardingState>()..init(),
                   ),
                   Provider.value(
-                    value: I<AlertState>()..init(),
+                    value: I<AlertState>()..updateAlertStatus(),
                   ),
                   Provider.value(
                     value: I<AuthState>(),

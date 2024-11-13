@@ -422,6 +422,18 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Опасность на территории Белгородской области не объявлена'**
   String get noAlertDangerDescription;
+
+  /// No description provided for @close.
+  ///
+  /// In ru, this message translates to:
+  /// **'Закрыть'**
+  String get close;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что-то пошло не так!'**
+  String get somethingWentWrong;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

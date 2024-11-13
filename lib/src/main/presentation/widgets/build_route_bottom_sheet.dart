@@ -6,6 +6,7 @@ import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/address_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mobx/mobx.dart';
 import 'package:provider/provider.dart';
 
 class BuildRouteBottomSheet extends StatefulWidget {
@@ -90,80 +91,90 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
   Widget build(BuildContext context) {
     final loc = AppStrings.of(context);
 
-    return PopScope(
-      onPopInvokedWithResult: (canPop, res) async {
-        await _clear();
-      },
-      child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(16),
-            topRight: Radius.circular(16),
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.only(
-              top: 16,
-              left: 16,
-              right: 16,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
+    return ReactionBuilder(
+      builder: (context) => reaction(
+        (_) => fillAddressState.fromAddressString,
+        (fromAddressString) {
+          if (fromAddressString != null) {
+            fromAddressController.text = fromAddressString;
+          }
+        },
+      ),
+      child: PopScope(
+        onPopInvokedWithResult: (canPop, res) async {
+          await _clear();
+        },
+        child: Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16),
+              topRight: Radius.circular(16),
             ),
-            child: Observer(
-              builder: (context) {
-                final isLoading = sheltersState.visibleLoadStatus.isLoading;
-                final readyToBuildRoute = fillAddressState.readyToBuildRoute;
+          ),
+          child: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: 16,
+                left: 16,
+                right: 16,
+                bottom: MediaQuery.of(context).viewInsets.bottom,
+              ),
+              child: Observer(
+                builder: (context) {
+                  final isLoading = sheltersState.visibleLoadStatus.isLoading;
+                  final readyToBuildRoute = fillAddressState.readyToBuildRoute;
 
-                final suggestsFrom = fillAddressState.fromAddressSuggests;
-                final suggestsTo = fillAddressState.toAddressSuggests;
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AddressFormField(
-                      searchController: fromAddressController,
-                      hintText: loc.from,
-                      suggests: suggestsFrom,
-                      onSelectItem: (suggest) {
-                        fromAddressController.closeView(suggest.displayText);
-                        fillAddressState.setFromAddress(suggest);
-                      },
-                      onReset: () {
-                        fromAddressController.clear();
-                        fillAddressState.clearFromAddress();
-                      },
-                    ),
-                    const SizedBox(height: 10),
-                    AddressFormField(
-                      searchController: toAddressController,
-                      hintText: loc.to,
-                      suggests: suggestsTo,
-                      onSelectItem: (suggest) {
-                        toAddressController.closeView(suggest.displayText);
-                        fillAddressState.setToAddress(suggest);
-                      },
-                      onReset: () {
-                        toAddressController.clear();
-                        fillAddressState.clearToAddress();
-                      },
-                    ),
-                    const SizedBox(height: 20),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          backgroundColor: AppColors.lightBlueColor,
-                        ),
-                        onPressed: isLoading || !readyToBuildRoute ? null : _onBuildRoute,
-                        child: Text(loc.buildRoute),
+                  final suggestsFrom = fillAddressState.fromAddressSuggests;
+                  final suggestsTo = fillAddressState.toAddressSuggests;
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AddressFormField(
+                        searchController: fromAddressController,
+                        hintText: loc.from,
+                        suggests: suggestsFrom,
+                        onSelectItem: (suggest) {
+                          fromAddressController.closeView(suggest.displayText);
+                          fillAddressState.setFromAddress(suggest);
+                        },
+                        onReset: () {
+                          fromAddressController.clear();
+                          fillAddressState.clearFromAddress();
+                        },
                       ),
-                    ),
-                  ],
-                );
-              },
+                      const SizedBox(height: 10),
+                      AddressFormField(
+                        searchController: toAddressController,
+                        hintText: loc.to,
+                        suggests: suggestsTo,
+                        onSelectItem: (suggest) {
+                          toAddressController.closeView(suggest.displayText);
+                          fillAddressState.setToAddress(suggest);
+                        },
+                        onReset: () {
+                          toAddressController.clear();
+                          fillAddressState.clearToAddress();
+                        },
+                      ),
+                      const SizedBox(height: 20),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            backgroundColor: AppColors.lightBlueColor,
+                          ),
+                          onPressed: isLoading || !readyToBuildRoute ? null : _onBuildRoute,
+                          child: Text(loc.buildRoute),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),
