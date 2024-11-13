@@ -434,6 +434,18 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Что-то пошло не так!'**
   String get somethingWentWrong;
+
+  /// No description provided for @onCar.
+  ///
+  /// In ru, this message translates to:
+  /// **'На машине'**
+  String get onCar;
+
+  /// No description provided for @byWalk.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пешком'**
+  String get byWalk;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

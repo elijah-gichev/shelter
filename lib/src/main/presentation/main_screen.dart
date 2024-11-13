@@ -45,8 +45,8 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
     sheltersState
       ..init(
         shelterPlacemarkBuilder: shelterPlacemarkBuilder,
-        mePlacemarkBuilder: mePlacemarkBuilder,
         targetPlacemarkBuilder: targetPlacemarkBuilder,
+        mePlacemarkBuilder: mePlacemarkBuilder,
       )
       ..loadShelters();
 
@@ -116,7 +116,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
         height: 30,
       ),
       onTap: () async {
-        await sheltersState.updateCurrentPosition();
+        await sheltersState.updateGeoLocation();
 
         await _updateCameraPosition();
       },
@@ -269,6 +269,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                           );
 
                           await fillAddressState.loadFromAddress(center);
+                          await sheltersState.setCurrentPosition(center);
 
                           await sheltersState.loadVisibleShelters(
                             topLeft: region.topLeft,
@@ -281,7 +282,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                     ),
                     _buildButtons(context),
                     _buildBottomButtons(context),
-                    _buildCurrentPlacemark(),
+                    if (!hasRoute) _buildCurrentPlacemark(),
                     if (!isOfflineMode)
                       if (hasRoute) const CurrentRouteInfo() else _buildRouteButton(),
                   ],

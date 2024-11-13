@@ -1,0 +1,4 @@
+enum BuildRouteType {
+  pedestrian,
+  car;
+}

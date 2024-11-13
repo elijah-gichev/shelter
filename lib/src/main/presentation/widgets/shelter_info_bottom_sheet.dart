@@ -1,13 +1,15 @@
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
+import 'package:belgorod_shelter/src/main/domain/models/route_type.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
+import 'package:belgorod_shelter/src/main/presentation/widgets/route_type_tabs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-class ShelterInfoBottomSheet extends StatelessWidget {
+class ShelterInfoBottomSheet extends StatefulWidget {
   const ShelterInfoBottomSheet({
     required this.shelter,
     required this.onBack,
@@ -19,13 +21,13 @@ class ShelterInfoBottomSheet extends StatelessWidget {
 
   final VoidCallback onBack;
 
-  final VoidCallback onBuildRoute;
+  final void Function(BuildRouteType) onBuildRoute;
 
   static Future<void> show(
     BuildContext context, {
     required Shelter shelter,
     required VoidCallback onBack,
-    required VoidCallback onBuildRoute,
+    required void Function(BuildRouteType) onBuildRoute,
   }) =>
       showModalBottomSheet(
         useSafeArea: true,
@@ -40,6 +42,13 @@ class ShelterInfoBottomSheet extends StatelessWidget {
       );
 
   @override
+  State<ShelterInfoBottomSheet> createState() => _ShelterInfoBottomSheetState();
+}
+
+class _ShelterInfoBottomSheetState extends State<ShelterInfoBottomSheet> {
+  BuildRouteType _routeType = BuildRouteType.car;
+
+  @override
   Widget build(BuildContext context) {
     final loc = AppStrings.of(context);
 
@@ -47,7 +56,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
 
     return PopScope(
       onPopInvokedWithResult: (canPop, res) async {
-        onBack.call();
+        widget.onBack.call();
       },
       child: Container(
         decoration: const BoxDecoration(
@@ -72,8 +81,17 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    RouteTypeTabs(
+                      activeRouteType: _routeType,
+                      onTap: (r) {
+                        setState(() {
+                          _routeType = r;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 10),
                     Text(
-                      shelter.description,
+                      widget.shelter.description,
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -83,7 +101,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      shelter.address,
+                      widget.shelter.address,
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w400,
@@ -93,7 +111,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
                     Text(
-                      shelter.supplierName,
+                      widget.shelter.supplierName,
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w400,
@@ -104,7 +122,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                     const SizedBox(height: 20),
                     InkWell(
                       onTap: () {
-                        final phone = shelter.supplierPhone;
+                        final phone = widget.shelter.supplierPhone;
                         if (phone.isNotEmpty) {
                           final phoneLink = 'tel:$phone';
 
@@ -115,7 +133,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                         }
                       },
                       child: Text(
-                        shelter.supplierPhone,
+                        widget.shelter.supplierPhone,
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w400,
@@ -134,7 +152,7 @@ class ShelterInfoBottomSheet extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             backgroundColor: AppColors.lightBlueColor,
                           ),
-                          onPressed: onBuildRoute,
+                          onPressed: () => widget.onBuildRoute.call(_routeType),
                           child: Text(loc.buildRoute),
                         ),
                       ),

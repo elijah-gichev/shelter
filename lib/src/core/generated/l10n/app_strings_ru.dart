@@ -176,4 +176,10 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get somethingWentWrong => 'Что-то пошло не так!';
+
+  @override
+  String get onCar => 'На машине';
+
+  @override
+  String get byWalk => 'Пешком';
 }

@@ -10,6 +10,7 @@ import 'package:belgorod_shelter/src/main/data/services/connection_service.dart'
 import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:belgorod_shelter/src/main/data/storage/shelters_storage.dart';
 import 'package:belgorod_shelter/src/main/domain/models/point_with_address.dart';
+import 'package:belgorod_shelter/src/main/domain/models/route_type.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter.dart';
 import 'package:belgorod_shelter/src/main/domain/models/shelter_type.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/geo_repository.dart';
@@ -177,8 +178,8 @@ abstract class _SheltersStateBase with Store {
 
   void init({
     required ShelterPlacemarkBuilder shelterPlacemarkBuilder,
-    required MePlacemarkBuilder mePlacemarkBuilder,
     required TargetPlacemarkBuilder targetPlacemarkBuilder,
+    required MePlacemarkBuilder mePlacemarkBuilder,
   }) {
     this.shelterPlacemarkBuilder = shelterPlacemarkBuilder;
     this.mePlacemarkBuilder = mePlacemarkBuilder;
@@ -188,12 +189,17 @@ abstract class _SheltersStateBase with Store {
   }
 
   @action
-  Future<void> updateCurrentPosition() async {
+  Future<void> updateGeoLocation() async {
     final position = await geoRepository.updateLocation();
 
     if (position != null) {
       _currentPosition = position;
     }
+  }
+
+  @action
+  Future<void> setCurrentPosition(Point currentPosition) async {
+    _currentPosition = currentPosition;
   }
 
   @action
@@ -312,8 +318,6 @@ abstract class _SheltersStateBase with Store {
 
     _visibleLoadStatus = ExecuteStatus.loading;
 
-    _mePlacemark = mePlacemarkBuilder!.call(_currentPosition);
-
     bool isPlacemarksNearRoute(PlacemarkMapObject s) => _placemarksNearRoute.firstWhereOrNull((s2) => s2.mapId == s.mapId) != null;
 
     bool isPointInRegion(Point p) => _isPointInRegion(
@@ -355,6 +359,7 @@ abstract class _SheltersStateBase with Store {
   Future<void> buildRoute({
     required Point fromPoint,
     required Point toPoint,
+    required BuildRouteType routeType,
     String? fromAddress,
     String? toAddress,
   }) async {
@@ -368,23 +373,18 @@ abstract class _SheltersStateBase with Store {
 
     _visibleLoadStatus = ExecuteStatus.loading;
 
-    final resultWithSession = await YandexPedestrian.requestRoutes(
-      points: [
-        RequestPoint(point: fromPoint, requestPointType: RequestPointType.wayPoint),
-        RequestPoint(point: toPoint, requestPointType: RequestPointType.wayPoint),
-      ],
-      timeOptions: TimeOptions(departureTime: DateTime.now()),
-      avoidSteep: true,
+    final polylines = await _getRoutePolylines(
+      fromPoint: fromPoint,
+      toPoint: toPoint,
+      routeType: routeType,
     );
 
-    final drivingSessionResult = await resultWithSession.$2;
-
-    drivingSessionResult.routes?.asMap().forEach(
-      (i, route) {
+    polylines?.forEach(
+      (i, polyline) {
         _route.add(
           PolylineMapObject(
             mapId: MapObjectId('route_${i}_polyline'),
-            polyline: route.geometry,
+            polyline: polyline,
             strokeWidth: 4,
             strokeColor: AppColors.lightBlueColor,
             dashLength: 7,
@@ -418,6 +418,10 @@ abstract class _SheltersStateBase with Store {
     _route.clear();
     _placemarksNearRoute.clear();
     _visibleShelterPlacemarks.remove(_targetPlacemark!);
+    _visibleShelterPlacemarks.remove(_mePlacemark!);
+
+    _mePlacemark = null;
+    _targetPlacemark = null;
 
     final lastTopLeft = _lastTopLeft;
     final lastBottomRight = _lastBottomRight;
@@ -427,6 +431,47 @@ abstract class _SheltersStateBase with Store {
         bottomRight: lastBottomRight,
         currentZoom: _currentZoom,
       );
+    }
+  }
+
+  Future<Map<int, Polyline>?> _getRoutePolylines({
+    required Point fromPoint,
+    required Point toPoint,
+    required BuildRouteType routeType,
+  }) async {
+    if (routeType == BuildRouteType.pedestrian) {
+      final resultWithSession = await YandexPedestrian.requestRoutes(
+        points: [
+          RequestPoint(point: fromPoint, requestPointType: RequestPointType.wayPoint),
+          RequestPoint(point: toPoint, requestPointType: RequestPointType.wayPoint),
+        ],
+        timeOptions: TimeOptions(departureTime: DateTime.now()),
+        avoidSteep: true,
+      );
+
+      final drivingSessionResult = await resultWithSession.$2;
+
+      final polylines = drivingSessionResult.routes?.map((r) => r.geometry).toList().asMap();
+
+      return polylines;
+    } else {
+      final resultWithSession = await YandexDriving.requestRoutes(
+        points: [
+          RequestPoint(point: fromPoint, requestPointType: RequestPointType.wayPoint),
+          RequestPoint(point: toPoint, requestPointType: RequestPointType.wayPoint),
+        ],
+        drivingOptions: const DrivingOptions(
+          initialAzimuth: 0,
+          routesCount: 1,
+          avoidTolls: true,
+        ),
+      );
+
+      final drivingSessionResult = await resultWithSession.$2;
+
+      final polylines = drivingSessionResult.routes?.map((r) => r.geometry).toList().asMap();
+
+      return polylines;
     }
   }
 
@@ -463,6 +508,8 @@ abstract class _SheltersStateBase with Store {
 
     _targetPlacemark = targetPlacemarkBuilder!.call(routePoints.last);
 
+    _mePlacemark = mePlacemarkBuilder!.call(_currentPosition);
+
     _visibleShelterPlacemarks
       ..removeAll(_placemarksNearRoute)
       ..addAll(
@@ -476,7 +523,8 @@ abstract class _SheltersStateBase with Store {
           ),
         ),
       )
-      ..add(_targetPlacemark!);
+      ..add(_targetPlacemark!)
+      ..add(_mePlacemark!);
 
     _buildCluster();
   }

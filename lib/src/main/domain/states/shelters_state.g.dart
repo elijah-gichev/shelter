@@ -361,13 +361,21 @@ mixin _$SheltersState on _SheltersStateBase, Store {
     });
   }
 
-  late final _$updateCurrentPositionAsyncAction =
-      AsyncAction('_SheltersStateBase.updateCurrentPosition', context: context);
+  late final _$updateGeoLocationAsyncAction =
+      AsyncAction('_SheltersStateBase.updateGeoLocation', context: context);
 
   @override
-  Future<void> updateCurrentPosition() {
-    return _$updateCurrentPositionAsyncAction
-        .run(() => super.updateCurrentPosition());
+  Future<void> updateGeoLocation() {
+    return _$updateGeoLocationAsyncAction.run(() => super.updateGeoLocation());
+  }
+
+  late final _$setCurrentPositionAsyncAction =
+      AsyncAction('_SheltersStateBase.setCurrentPosition', context: context);
+
+  @override
+  Future<void> setCurrentPosition(Point currentPosition) {
+    return _$setCurrentPositionAsyncAction
+        .run(() => super.setCurrentPosition(currentPosition));
   }
 
   late final _$reloadActiveSheltersAsyncAction =
@@ -417,11 +425,13 @@ mixin _$SheltersState on _SheltersStateBase, Store {
   Future<void> buildRoute(
       {required Point fromPoint,
       required Point toPoint,
+      required BuildRouteType routeType,
       String? fromAddress,
       String? toAddress}) {
     return _$buildRouteAsyncAction.run(() => super.buildRoute(
         fromPoint: fromPoint,
         toPoint: toPoint,
+        routeType: routeType,
         fromAddress: fromAddress,
         toAddress: toAddress));
   }

@@ -56,5 +56,7 @@
   "findedShelters": "Найдено укрытий: ",
   "noAlertDangerDescription": "Опасность на территории Белгородской области не объявлена",
   "close": "Закрыть",
-  "somethingWentWrong": "Что-то пошло не так!"
+  "somethingWentWrong": "Что-то пошло не так!",
+  "onCar": "На машине",
+  "byWalk": "Пешком"
 }

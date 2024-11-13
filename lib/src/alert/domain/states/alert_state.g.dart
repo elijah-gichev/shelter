@@ -83,7 +83,6 @@ mixin _$AlertState on _AlertStateBase, Store {
       AsyncAction('_AlertStateBase.updateAlertStatus', context: context);
 
   @override
-
   Future<void> updateAlertStatus() {
     return _$updateAlertStatusAsyncAction.run(() => super.updateAlertStatus());
   }

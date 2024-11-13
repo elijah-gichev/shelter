@@ -88,7 +88,6 @@ abstract class _FillAddressStateBase with Store {
   Future<void> init() async {
     _fillStatus = ExecuteStatus.loading;
 
-    _fromAddressPoint = initialPosition;
     await loadFromAddress(initialPosition);
 
     _fillStatus = ExecuteStatus.success;
@@ -99,6 +98,8 @@ abstract class _FillAddressStateBase with Store {
     _fillStatus = ExecuteStatus.loading;
 
     _fromAddressString = _pointString(fromAddressPoint);
+
+    _fromAddressPoint = fromAddressPoint;
 
     final result = await geoRepository.getOSMAddressFromPoint(fromAddressPoint);
     switch (result) {
@@ -143,7 +144,7 @@ abstract class _FillAddressStateBase with Store {
   @action
   Future<void> clearFromAddress() async {
     _fromAddressPoint = null;
-    _fromAddressString = _defaultFromAddressString;
+    _fromAddressString = null;
   }
 
   @action
@@ -179,7 +180,7 @@ abstract class _FillAddressStateBase with Store {
 
   @action
   Future<void> clear() async {
-    await clearFromAddress();
+    //await clearFromAddress();
     await clearToAddress();
     _fromAddressSuggests.clear();
     _toAddressSuggests.clear();

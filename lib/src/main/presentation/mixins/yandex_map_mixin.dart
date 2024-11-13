@@ -70,11 +70,12 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
               _isInfoBottomSheetOpened = false;
             });
           },
-          onBuildRoute: () {
+          onBuildRoute: (routeType) {
             sheltersState.buildRoute(
               fromPoint: sheltersState.currentPosition,
               toPoint: targetPoint,
               toAddress: shelter.address,
+              routeType: routeType,
             );
 
             context.router.maybePop();

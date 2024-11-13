@@ -1,9 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
+import 'package:belgorod_shelter/src/main/domain/models/route_type.dart';
 import 'package:belgorod_shelter/src/main/domain/states/fill_address_state.dart';
 import 'package:belgorod_shelter/src/main/domain/states/shelters_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/address_form_field.dart';
+import 'package:belgorod_shelter/src/main/presentation/widgets/route_type_tabs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mobx/mobx.dart';
@@ -38,6 +40,8 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
   late final SheltersState sheltersState = context.read();
 
   late final FillAddressState fillAddressState = context.read();
+
+  BuildRouteType _routeType = BuildRouteType.car;
 
   @override
   void initState() {
@@ -76,6 +80,7 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
       toPoint: toAddressPoint,
       fromAddress: fromAddressString,
       toAddress: toAddressString,
+      routeType: _routeType,
     );
 
     if (mounted) {
@@ -131,6 +136,15 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      RouteTypeTabs(
+                        activeRouteType: _routeType,
+                        onTap: (r) {
+                          setState(() {
+                            _routeType = r;
+                          });
+                        },
+                      ),
+                      const SizedBox(height: 10),
                       AddressFormField(
                         searchController: fromAddressController,
                         hintText: loc.from,

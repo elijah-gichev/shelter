@@ -134,6 +134,9 @@ class $AssetsPngGen {
 class $AssetsSvgGen {
   const $AssetsSvgGen();
 
+  /// File path: assets/svg/car_icon.svg
+  SvgGenImage get carIcon => const SvgGenImage('assets/svg/car_icon.svg');
+
   /// File path: assets/svg/notification_icon.svg
   SvgGenImage get notificationIcon =>
       const SvgGenImage('assets/svg/notification_icon.svg');
@@ -141,11 +144,15 @@ class $AssetsSvgGen {
   /// File path: assets/svg/vk_icon.svg
   SvgGenImage get vkIcon => const SvgGenImage('assets/svg/vk_icon.svg');
 
+  /// File path: assets/svg/walk_icon.svg
+  SvgGenImage get walkIcon => const SvgGenImage('assets/svg/walk_icon.svg');
+
   /// File path: assets/svg/yandex_icon.svg
   SvgGenImage get yandexIcon => const SvgGenImage('assets/svg/yandex_icon.svg');
 
   /// List of all assets
-  List<SvgGenImage> get values => [notificationIcon, vkIcon, yandexIcon];
+  List<SvgGenImage> get values =>
+      [carIcon, notificationIcon, vkIcon, walkIcon, yandexIcon];
 }
 
 class AppAssets {
