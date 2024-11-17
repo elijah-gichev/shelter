@@ -178,8 +178,23 @@ class AppStringsRu extends AppStrings {
   String get somethingWentWrong => 'Что-то пошло не так!';
 
   @override
+  String get somethingWentWrongTryAnotherApproach => 'Что-то пошло не так! Попробуйте иной способ авторизации!';
+
+  @override
   String get onCar => 'На машине';
 
   @override
   String get byWalk => 'Пешком';
+
+  @override
+  String get notDefined => 'Не определен';
+
+  @override
+  String get servesBy => 'Обслуживает: ';
+
+  @override
+  String get phoneShort => 'Тел.: ';
+
+  @override
+  String get version => 'Версия: ';
 }

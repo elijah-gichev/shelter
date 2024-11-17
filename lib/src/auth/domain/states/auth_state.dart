@@ -5,6 +5,7 @@ import 'package:belgorod_shelter/src/core/models/execute_status.dart';
 import 'package:belgorod_shelter/src/core/models/input_value.dart';
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
+import 'package:belgorod_shelter/src/main/data/storage/fcm_storage.dart';
 import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mobx/mobx.dart';
@@ -24,6 +25,7 @@ abstract class _AuthStateBase with Store {
     required this.authRepository,
     required this.tokenStorage,
     required this.settingsStorage,
+    required this.fcmStorage,
   });
 
   final AuthRepository authRepository;
@@ -31,6 +33,8 @@ abstract class _AuthStateBase with Store {
   final TokenStorage tokenStorage;
 
   final SettingsStorage settingsStorage;
+
+  final FcmStorage fcmStorage;
 
   @observable
   InputValue<String?> _phone = const InputValue(null);
@@ -202,6 +206,7 @@ abstract class _AuthStateBase with Store {
       case SuccessResult(:final value):
         await tokenStorage.updateJWT(jwtToken: value);
         await settingsStorage.setPhone(phone: digitsOnlyPhone);
+        await _sendFcmToken();
         _confirmationStatus = ExecuteStatus.success;
         return;
       case FailedResult():
@@ -264,11 +269,46 @@ abstract class _AuthStateBase with Store {
   }
 
   @action
+  Future<void> socialLoginConfirmation(String token) async {
+    _confirmationStatus = ExecuteStatus.loading;
+    await tokenStorage.updateJWT(jwtToken: token);
+    await _sendFcmToken();
+
+    final phone = Utils.getPhoneFromJwt(token);
+    if (phone != null) {
+      final digitsOnlyPhone = Utils.normalizePhone(phone);
+      await settingsStorage.setPhone(phone: digitsOnlyPhone);
+    }
+
+    _confirmationStatus = ExecuteStatus.success;
+  }
+
+  Future<void> _sendFcmToken() async {
+    final fcmToken = await fcmStorage.getToken();
+    final authToken = tokenStorage.getJWT();
+
+    if (fcmToken == null || authToken == null) {
+      return;
+    }
+
+    await authRepository.configurePush(
+      fcmToken: fcmToken,
+      authToken: authToken,
+      pushEnabled: true,
+    );
+  }
+
+  @action
   Future<void> logout() async {
     await tokenStorage.clear();
     await settingsStorage.clear();
-
     await clear();
+
+    final authToken = tokenStorage.getJWT();
+    if (authToken == null) {
+      return;
+    }
+    await authRepository.logout(authToken: authToken);
   }
 
   @action
@@ -281,20 +321,6 @@ abstract class _AuthStateBase with Store {
 
     _yandexLoginUri = null;
     _vkLoginUri = null;
-  }
-
-  @action
-  Future<void> saveJwt(String token) async {
-    _confirmationStatus = ExecuteStatus.loading;
-    await tokenStorage.updateJWT(jwtToken: token);
-
-    final phone = Utils.getPhoneFromJwt(token);
-    if (phone != null) {
-      final digitsOnlyPhone = Utils.normalizePhone(phone);
-      await settingsStorage.setPhone(phone: digitsOnlyPhone);
-    }
-
-    _confirmationStatus = ExecuteStatus.success;
   }
 
   @action

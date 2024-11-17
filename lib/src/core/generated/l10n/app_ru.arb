@@ -57,6 +57,11 @@
   "noAlertDangerDescription": "Опасность на территории Белгородской области не объявлена",
   "close": "Закрыть",
   "somethingWentWrong": "Что-то пошло не так!",
+  "somethingWentWrongTryAnotherApproach": "Что-то пошло не так! Попробуйте иной способ авторизации!",
   "onCar": "На машине",
-  "byWalk": "Пешком"
+  "byWalk": "Пешком",
+  "notDefined": "Не определен",
+  "servesBy": "Обслуживает: ",
+  "phoneShort": "Тел.: ",
+  "version": "Версия: "
 }

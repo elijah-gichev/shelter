@@ -14,6 +14,7 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:auth_api/src/date_serializer.dart';
 import 'package:auth_api/src/model/date.dart';
 
+import 'package:auth_api/src/model/firebase_token.dart';
 import 'package:auth_api/src/model/parameters_dto.dart';
 import 'package:auth_api/src/model/response_error_dto.dart';
 import 'package:auth_api/src/model/response_jwt_dto.dart';
@@ -23,6 +24,7 @@ import 'package:auth_api/src/model/response_url_dto.dart';
 part 'serializers.g.dart';
 
 @SerializersFor([
+  FirebaseToken,
   ParametersDto,
   ResponseErrorDto,
   ResponseJwtDto,

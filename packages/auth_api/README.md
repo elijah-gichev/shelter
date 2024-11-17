@@ -48,11 +48,14 @@ import 'package:auth_api/auth_api.dart';
 
 
 final api = AuthApi().getAuthControllerApi();
+final String authorization = authorization_example; // String | 
+final FirebaseToken firebaseToken = ; // FirebaseToken | 
 
 try {
-    api.getLicence();
+    final response = await api.configurePush(authorization, firebaseToken);
+    print(response);
 } catch on DioException (e) {
-    print("Exception when calling AuthControllerApi->getLicence: $e\n");
+    print("Exception when calling AuthControllerApi->configurePush: $e\n");
 }
 
 ```
@@ -63,6 +66,7 @@ All URIs are relative to *https://dsci.ru*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**configurePush**](doc/AuthControllerApi.md#configurepush) | **POST** /api/auth/v1/token/configure_push | Настройка push-уведомлений пользователя
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getLicence**](doc/AuthControllerApi.md#getlicence) | **GET** /api/auth/v1/public/license | Лицензионное соглашение
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getParameters**](doc/AuthControllerApi.md#getparameters) | **GET** /api/auth/v1/public/parameters | Настроечные параметры приложения
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getVkLoginUrl**](doc/AuthControllerApi.md#getvkloginurl) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
@@ -77,6 +81,7 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [FirebaseToken](doc/FirebaseToken.md)
  - [ParametersDto](doc/ParametersDto.md)
  - [ResponseErrorDto](doc/ResponseErrorDto.md)
  - [ResponseJwtDto](doc/ResponseJwtDto.md)

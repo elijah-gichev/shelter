@@ -6,6 +6,7 @@ import 'package:belgorod_shelter/src/auth/presentation/widgets/timer_auth_button
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
+import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
@@ -27,6 +28,8 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
   late final TextEditingController verifyController;
 
   late final AuthState authState = context.read();
+
+  late final SettingsState settingsState = context.read();
 
   @override
   void initState() {
@@ -107,6 +110,8 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                     builder: (context) {
                       final phone = authState.phone.value ?? '';
                       final retryDurationStatus = authState.retryDurationStatus;
+                      final licenseAggreementLink = settingsState.licenseAggreementLink;
+
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -139,9 +144,8 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                           ),
                           const Spacer(),
                           const SizedBox(height: 20),
-                          const TermsOfUse(
-                            licensePolicyLink: '',
-                            privacyPolicyLink: '',
+                          TermsOfUse(
+                            licensePolicyLink: licenseAggreementLink ?? '',
                           ),
                           const SizedBox(height: 20),
                           _buildRetryButton(retryDurationStatus.isLoading),

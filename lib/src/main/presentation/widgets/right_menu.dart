@@ -101,7 +101,7 @@ class _RightMenuState extends State<RightMenu> {
           Observer(
             builder: (context) {
               final isOffline = settingsState.isOfflineMode;
-              final isOn = settingsState.isNotificationOn;
+              final isOn = settingsState.pushEnabled;
               return Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -266,7 +266,7 @@ class _RightMenuState extends State<RightMenu> {
         final appVersion = settingsState.appVersion ?? '';
 
         return Text(
-          appVersion,
+          '${loc.version}$appVersion',
           style: const TextStyle(
             fontSize: 14,
             color: Colors.black,
@@ -378,8 +378,11 @@ class _RightMenuState extends State<RightMenu> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: hasScroll
-                ? SingleChildScrollView(
-                    child: body,
+                ? Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: SingleChildScrollView(
+                      child: body,
+                    ),
                   )
                 : body,
           ),

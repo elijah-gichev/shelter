@@ -221,6 +221,12 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
   }
 
   @override
+  void dispose() {
+    sheltersState.clearRoute();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,

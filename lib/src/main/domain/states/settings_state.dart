@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:belgorod_shelter/src/auth/data/storage/token_storage.dart';
+import 'package:belgorod_shelter/src/auth/domain/repositories/auth_repository.dart';
 import 'package:belgorod_shelter/src/core/models/result.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
 import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
 import 'package:belgorod_shelter/src/main/data/services/notification_service.dart';
+import 'package:belgorod_shelter/src/main/data/storage/fcm_storage.dart';
 import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:belgorod_shelter/src/main/domain/models/config.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/config_repository.dart';
@@ -20,13 +23,22 @@ class SettingsState = _SettingsStateBase with _$SettingsState;
 abstract class _SettingsStateBase with Store {
   _SettingsStateBase({
     required this.settingsStorage,
+    required this.fcmStorage,
+    required this.tokenStorage,
     required this.connectionService,
     required this.configRepository,
+    required this.authRepository,
     required this.notificationService,
   });
   final SettingsStorage settingsStorage;
 
+  final FcmStorage fcmStorage;
+
+  final TokenStorage tokenStorage;
+
   final ConfigRepository configRepository;
+
+  final AuthRepository authRepository;
 
   final ConnectionService connectionService;
 
@@ -38,7 +50,7 @@ abstract class _SettingsStateBase with Store {
   bool _isOfflineMode = false;
 
   @observable
-  bool _isNotificationOn = false;
+  bool _pushEnabled = false;
 
   @observable
   Config? _config;
@@ -62,7 +74,7 @@ abstract class _SettingsStateBase with Store {
   bool get isOfflineMode => _isOfflineMode;
 
   @computed
-  bool get isNotificationOn => _isNotificationOn;
+  bool get pushEnabled => _pushEnabled;
 
   @computed
   String? get phone => settingsStorage.getPhone();
@@ -86,7 +98,7 @@ abstract class _SettingsStateBase with Store {
   Future<void> init() async {
     await notificationService.init();
 
-    _isNotificationOn = settingsStorage.getIsNotificationOnMode();
+    _pushEnabled = await fcmStorage.getPushEnabled();
 
     await _initConfig();
 
@@ -143,9 +155,22 @@ abstract class _SettingsStateBase with Store {
 
   @action
   Future<void> switchNotificationOn(bool isOn) async {
-    await settingsStorage.setIsNotificationOn(isNotificationOn: isOn);
+    final fcmToken = await fcmStorage.getToken();
+    final authToken = tokenStorage.getJWT();
 
-    _isNotificationOn = isOn;
+    if (fcmToken == null || authToken == null) {
+      return;
+    }
+
+    await authRepository.configurePush(
+      fcmToken: fcmToken,
+      pushEnabled: isOn,
+      authToken: authToken,
+    );
+
+    await fcmStorage.setPushEnabled(isOn);
+
+    _pushEnabled = isOn;
   }
 
   @action

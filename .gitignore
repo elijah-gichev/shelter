@@ -61,6 +61,7 @@ coverage/
 /build/pubspec.lock
 
 auth.json
+alert.json
 shelters.json
 openapitools.json
 

@@ -16,13 +16,13 @@ mixin _$SettingsState on _SettingsStateBase, Store {
       (_$isOfflineModeComputed ??= Computed<bool>(() => super.isOfflineMode,
               name: '_SettingsStateBase.isOfflineMode'))
           .value;
-  Computed<bool>? _$isNotificationOnComputed;
+  Computed<bool>? _$pushEnabledComputed;
 
   @override
-  bool get isNotificationOn => (_$isNotificationOnComputed ??= Computed<bool>(
-          () => super.isNotificationOn,
-          name: '_SettingsStateBase.isNotificationOn'))
-      .value;
+  bool get pushEnabled =>
+      (_$pushEnabledComputed ??= Computed<bool>(() => super.pushEnabled,
+              name: '_SettingsStateBase.pushEnabled'))
+          .value;
   Computed<String?>? _$phoneComputed;
 
   @override
@@ -81,19 +81,19 @@ mixin _$SettingsState on _SettingsStateBase, Store {
     });
   }
 
-  late final _$_isNotificationOnAtom =
-      Atom(name: '_SettingsStateBase._isNotificationOn', context: context);
+  late final _$_pushEnabledAtom =
+      Atom(name: '_SettingsStateBase._pushEnabled', context: context);
 
   @override
-  bool get _isNotificationOn {
-    _$_isNotificationOnAtom.reportRead();
-    return super._isNotificationOn;
+  bool get _pushEnabled {
+    _$_pushEnabledAtom.reportRead();
+    return super._pushEnabled;
   }
 
   @override
-  set _isNotificationOn(bool value) {
-    _$_isNotificationOnAtom.reportWrite(value, super._isNotificationOn, () {
-      super._isNotificationOn = value;
+  set _pushEnabled(bool value) {
+    _$_pushEnabledAtom.reportWrite(value, super._pushEnabled, () {
+      super._pushEnabled = value;
     });
   }
 
@@ -240,7 +240,7 @@ mixin _$SettingsState on _SettingsStateBase, Store {
   String toString() {
     return '''
 isOfflineMode: ${isOfflineMode},
-isNotificationOn: ${isNotificationOn},
+pushEnabled: ${pushEnabled},
 phone: ${phone},
 forceUpgrade: ${forceUpgrade},
 recommendUpgrade: ${recommendUpgrade},

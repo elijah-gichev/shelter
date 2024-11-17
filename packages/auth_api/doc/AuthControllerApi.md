@@ -9,6 +9,7 @@ All URIs are relative to *https://dsci.ru*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**configurePush**](AuthControllerApi.md#configurepush) | **POST** /api/auth/v1/token/configure_push | Настройка push-уведомлений пользователя
 [**getLicence**](AuthControllerApi.md#getlicence) | **GET** /api/auth/v1/public/license | Лицензионное соглашение
 [**getParameters**](AuthControllerApi.md#getparameters) | **GET** /api/auth/v1/public/parameters | Настроечные параметры приложения
 [**getVkLoginUrl**](AuthControllerApi.md#getvkloginurl) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
@@ -20,6 +21,51 @@ Method | HTTP request | Description
 [**processYandexCallback**](AuthControllerApi.md#processyandexcallback) | **GET** /api/auth/v1/provider/yandex/public/callback | Callback YANDEX CLOUD API
 [**validateToken**](AuthControllerApi.md#validatetoken) | **GET** /api/auth/v1/token/validate | Валидация токена сервиса
 
+
+# **configurePush**
+> FirebaseToken configurePush(authorization, firebaseToken)
+
+Настройка push-уведомлений пользователя
+
+Передача токена firebase и разрешения на доставку уведомлений
+
+### Example
+```dart
+import 'package:auth_api/api.dart';
+
+final api = AuthApi().getAuthControllerApi();
+final String authorization = authorization_example; // String | 
+final FirebaseToken firebaseToken = ; // FirebaseToken | 
+
+try {
+    final response = api.configurePush(authorization, firebaseToken);
+    print(response);
+} catch on DioException (e) {
+    print('Exception when calling AuthControllerApi->configurePush: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **authorization** | **String**|  | 
+ **firebaseToken** | [**FirebaseToken**](FirebaseToken.md)|  | 
+
+### Return type
+
+[**FirebaseToken**](FirebaseToken.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getLicence**
 > getLicence()
@@ -177,7 +223,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **logout**
-> ResponseTokenStatusDto logout(token)
+> JsonObject logout(authorization)
 
 Выход
 
@@ -188,10 +234,10 @@ No authorization required
 import 'package:auth_api/api.dart';
 
 final api = AuthApi().getAuthControllerApi();
-final String token = token_example; // String | 
+final String authorization = authorization_example; // String | 
 
 try {
-    final response = api.logout(token);
+    final response = api.logout(authorization);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling AuthControllerApi->logout: $e\n');
@@ -202,11 +248,11 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **token** | **String**|  | 
+ **authorization** | **String**|  | 
 
 ### Return type
 
-[**ResponseTokenStatusDto**](ResponseTokenStatusDto.md)
+[**JsonObject**](JsonObject.md)
 
 ### Authorization
 
@@ -215,7 +261,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

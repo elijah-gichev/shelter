@@ -93,23 +93,27 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i744.SettingsStorage(prefs: gh<_i460.SharedPreferences>()));
     gh.singleton<_i108.OnboardingState>(
         () => _i108.OnboardingState(gh<_i715.LaunchStorage>()));
-    gh.singleton<_i1026.SettingsState>(() => _i1026.SettingsState(
-          settingsStorage: gh<_i744.SettingsStorage>(),
-          connectionService: gh<_i215.ConnectionService>(),
-          configRepository: gh<_i1027.ConfigRepository>(),
-          notificationService: gh<_i278.NotificationService>(),
-        ));
-    gh.singleton<_i210.AuthState>(() => _i210.AuthState(
-          authRepository: gh<_i937.AuthRepository>(),
-          tokenStorage: gh<_i612.TokenStorage>(),
-          settingsStorage: gh<_i744.SettingsStorage>(),
-        ));
     gh.singleton<_i5.SheltersState>(() => _i5.SheltersState(
           gh<_i717.SheltersRepository>(),
           gh<_i849.GeoRepository>(),
           gh<_i591.SheltersStorage>(),
           gh<_i744.SettingsStorage>(),
           gh<_i215.ConnectionService>(),
+        ));
+    gh.singleton<_i210.AuthState>(() => _i210.AuthState(
+          authRepository: gh<_i937.AuthRepository>(),
+          tokenStorage: gh<_i612.TokenStorage>(),
+          settingsStorage: gh<_i744.SettingsStorage>(),
+          fcmStorage: gh<_i899.FcmStorage>(),
+        ));
+    gh.singleton<_i1026.SettingsState>(() => _i1026.SettingsState(
+          settingsStorage: gh<_i744.SettingsStorage>(),
+          fcmStorage: gh<_i899.FcmStorage>(),
+          tokenStorage: gh<_i612.TokenStorage>(),
+          connectionService: gh<_i215.ConnectionService>(),
+          configRepository: gh<_i1027.ConfigRepository>(),
+          authRepository: gh<_i937.AuthRepository>(),
+          notificationService: gh<_i278.NotificationService>(),
         ));
     gh.singleton<_i435.FillAddressState>(
         () => _i435.FillAddressState(geoRepository: gh<_i849.GeoRepository>()));

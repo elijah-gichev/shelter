@@ -81,14 +81,15 @@ class _ShelterInfoBottomSheetState extends State<ShelterInfoBottomSheet> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    RouteTypeTabs(
-                      activeRouteType: _routeType,
-                      onTap: (r) {
-                        setState(() {
-                          _routeType = r;
-                        });
-                      },
-                    ),
+                    if (!isOfflineMode)
+                      RouteTypeTabs(
+                        activeRouteType: _routeType,
+                        onTap: (r) {
+                          setState(() {
+                            _routeType = r;
+                          });
+                        },
+                      ),
                     const SizedBox(height: 10),
                     Text(
                       widget.shelter.description,
@@ -111,7 +112,7 @@ class _ShelterInfoBottomSheetState extends State<ShelterInfoBottomSheet> {
                     ),
                     const SizedBox(height: 20),
                     Text(
-                      widget.shelter.supplierName,
+                      '${loc.servesBy}${widget.shelter.supplierName}',
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w400,
@@ -133,7 +134,7 @@ class _ShelterInfoBottomSheetState extends State<ShelterInfoBottomSheet> {
                         }
                       },
                       child: Text(
-                        widget.shelter.supplierPhone,
+                        '${loc.phoneShort}${widget.shelter.supplierPhone}',
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w400,

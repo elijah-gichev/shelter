@@ -38,7 +38,7 @@ class _YandexLoginScreenState extends State<YandexLoginScreen> {
       final token = match?.group(1);
 
       if (token != null) {
-        await authState.saveJwt(token);
+        await authState.socialLoginConfirmation(token);
       }
     }
   }

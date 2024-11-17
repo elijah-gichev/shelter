@@ -435,6 +435,12 @@ abstract class AppStrings {
   /// **'Что-то пошло не так!'**
   String get somethingWentWrong;
 
+  /// No description provided for @somethingWentWrongTryAnotherApproach.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что-то пошло не так! Попробуйте иной способ авторизации!'**
+  String get somethingWentWrongTryAnotherApproach;
+
   /// No description provided for @onCar.
   ///
   /// In ru, this message translates to:
@@ -446,6 +452,30 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Пешком'**
   String get byWalk;
+
+  /// No description provided for @notDefined.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не определен'**
+  String get notDefined;
+
+  /// No description provided for @servesBy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обслуживает: '**
+  String get servesBy;
+
+  /// No description provided for @phoneShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тел.: '**
+  String get phoneShort;
+
+  /// No description provided for @version.
+  ///
+  /// In ru, this message translates to:
+  /// **'Версия: '**
+  String get version;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

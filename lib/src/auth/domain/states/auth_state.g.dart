@@ -263,6 +263,15 @@ mixin _$AuthState on _AuthStateBase, Store {
     return _$loginVkAsyncAction.run(() => super.loginVk());
   }
 
+  late final _$socialLoginConfirmationAsyncAction =
+      AsyncAction('_AuthStateBase.socialLoginConfirmation', context: context);
+
+  @override
+  Future<void> socialLoginConfirmation(String token) {
+    return _$socialLoginConfirmationAsyncAction
+        .run(() => super.socialLoginConfirmation(token));
+  }
+
   late final _$logoutAsyncAction =
       AsyncAction('_AuthStateBase.logout', context: context);
 
@@ -277,14 +286,6 @@ mixin _$AuthState on _AuthStateBase, Store {
   @override
   Future<void> clear() {
     return _$clearAsyncAction.run(() => super.clear());
-  }
-
-  late final _$saveJwtAsyncAction =
-      AsyncAction('_AuthStateBase.saveJwt', context: context);
-
-  @override
-  Future<void> saveJwt(String token) {
-    return _$saveJwtAsyncAction.run(() => super.saveJwt(token));
   }
 
   late final _$loadRetryDurationAsyncAction =

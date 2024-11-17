@@ -76,4 +76,37 @@ class AuthRepository {
       return FailedResult(e, stackTrace: s);
     }
   }
+
+  Future<EmptyResult> configurePush({
+    required String fcmToken,
+    required String authToken,
+    required bool pushEnabled,
+  }) async {
+    try {
+      final payload = FirebaseTokenBuilder()
+        ..firebaseToken = fcmToken
+        ..pushEnabled = pushEnabled;
+
+      await authApi.configurePush(
+        authorization: authToken,
+        firebaseToken: payload.build(),
+      );
+
+      return SuccessResult.empty();
+    } catch (e, s) {
+      return FailedResult(e, stackTrace: s);
+    }
+  }
+
+  Future<EmptyResult> logout({
+    required String authToken,
+  }) async {
+    try {
+      await authApi.logout(authorization: authToken);
+
+      return SuccessResult.empty();
+    } catch (e, s) {
+      return FailedResult(e, stackTrace: s);
+    }
+  }
 }

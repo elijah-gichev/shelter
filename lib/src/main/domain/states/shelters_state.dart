@@ -553,7 +553,7 @@ abstract class _SheltersStateBase with Store {
   }
 
   double _calcDeltaDistance(List<Point> routePoints) {
-    const defaultDelta = 0.001;
+    const defaultDelta = 0.0005;
 
     double maxLatDelta = 0;
     double maxLngDelta = 0;

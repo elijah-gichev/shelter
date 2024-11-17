@@ -32,8 +32,8 @@ class CurrentRouteInfo extends StatelessWidget {
           ),
           child: Observer(
             builder: (context) {
-              final fromAddress = sheltersState.fromRoutePoint?.address ?? 'Не определен';
-              final toAddress = sheltersState.toRoutePoint?.address ?? 'Не определен';
+              final fromAddress = sheltersState.fromRoutePoint?.address ?? loc.notDefined;
+              final toAddress = sheltersState.toRoutePoint?.address ?? loc.notDefined;
               final countPlacemarksNearRoute = sheltersState.countPlacemarksNearRoute;
 
               return Column(
@@ -44,7 +44,7 @@ class CurrentRouteInfo extends StatelessWidget {
                     loc.route,
                     style: const TextStyle(
                       fontSize: 20,
-                      fontWeight: FontWeight.w400,
+                      fontWeight: FontWeight.w800,
                       color: Colors.black,
                     ),
                   ),

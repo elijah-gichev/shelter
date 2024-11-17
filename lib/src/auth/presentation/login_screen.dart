@@ -113,7 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
           if (loginStatus.isFailed) {
             showSnackBar(
-              title: 'Что-то пошло не так',
+              title: loc.somethingWentWrongTryAnotherApproach,
               context: context,
               backgroundColor: Colors.red[300]!,
             );
@@ -158,7 +158,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(height: 20),
                         const TermsOfUse(
                           licensePolicyLink: '',
-                          privacyPolicyLink: '',
                         ),
                         const SizedBox(height: 20),
                         if (isKeyboardVisible)
