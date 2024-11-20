@@ -1,12 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/alert/domain/models/danger.dart';
 import 'package:belgorod_shelter/src/alert/domain/models/danger_status.dart';
-import 'package:belgorod_shelter/src/alert/domain/states/alert_state.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:provider/provider.dart';
 
 class DangerDialog extends StatelessWidget {
   DangerDialog({
@@ -39,9 +37,6 @@ class DangerDialog extends StatelessWidget {
   Widget _buildButton(BuildContext context) {
     final loc = AppStrings.of(context);
 
-    // final title = _hasDanger ? loc.goToShelter : loc.buildRoute;
-    final title = loc.close;
-
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
@@ -50,13 +45,10 @@ class DangerDialog extends StatelessWidget {
           backgroundColor: _hasDanger ? AppColors.lightBlueColor : AppColors.greyColor,
         ),
         onPressed: () async {
-          await context.read<AlertState>().updateAlertStatus();
-
-          // ignore: use_build_context_synchronously
           await context.router.maybePop();
         },
         child: Text(
-          title,
+          loc.close,
           style: TextStyle(
             color: _hasDanger ? Colors.white : AppColors.blueColor,
           ),

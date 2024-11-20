@@ -1,5 +1,6 @@
 import 'package:belgorod_shelter/src/auth/data/storage/token_storage.dart';
 import 'package:belgorod_shelter/src/core/client/interceptor401.dart';
+import 'package:belgorod_shelter/src/core/client/retry_interceptor.dart';
 import 'package:belgorod_shelter/src/core/constants/api_constants.dart';
 import 'package:dio/dio.dart';
 
@@ -13,12 +14,15 @@ class DioClient {
   void init({
     required TokenStorage tokenStorage,
   }) {
-    dio.interceptors.add(
+    dio.interceptors.addAll([
       DioInterceptor(
         tokenStorage: tokenStorage,
         dio: dio,
       ),
-    );
+      QueuedRetryInterceptor(
+        dio: dio,
+      ),
+    ]);
   }
 
   BaseOptions _buildOptions() {

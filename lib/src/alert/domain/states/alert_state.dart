@@ -40,10 +40,6 @@ abstract class _AlertStateBase with Store {
 
   @action
   Future<void> updateAlertStatus() async {
-    await _loadDangers();
-  }
-
-  Future<void> _loadDangers() async {
     _loadStatus = ExecuteStatus.loading;
 
     final dangerStatusResult = await alertRepository.getDangerStatus();

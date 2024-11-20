@@ -52,6 +52,8 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
 
     fillAddressState.init();
 
+    alertState.updateAlertStatus();
+
     Utils.checkNeedUpdate(
       context: context,
       forceUpgrade: settingsState.forceUpgrade,

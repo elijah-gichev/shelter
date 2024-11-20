@@ -43,9 +43,9 @@ class _AppState extends State<App> {
     I<SettingsState>().init();
     I<GeoRepository>().initialize();
 
-    I<TokenStorage>().tokenStatus.listen((tokenStatus) {
+    I<TokenStorage>().tokenStatus.listen((tokenStatus) async {
       if (!tokenStatus) {
-        _appRouter.navigate(const LoginRoute());
+        await _appRouter.navigate(const LoginRoute());
       }
     });
 
@@ -119,7 +119,7 @@ class _AppState extends State<App> {
                     value: I<OnboardingState>()..init(),
                   ),
                   Provider.value(
-                    value: I<AlertState>()..updateAlertStatus(),
+                    value: I<AlertState>(),
                   ),
                   Provider.value(
                     value: I<AuthState>(),
