@@ -259,7 +259,8 @@ abstract class _SheltersStateBase with Store {
 
           return;
         case FailedResult():
-          _loadStatus = ExecuteStatus.failed;
+          await _loadOfflineShelters();
+          // _loadStatus = ExecuteStatus.failed;
           return;
       }
     } else {
@@ -318,7 +319,8 @@ abstract class _SheltersStateBase with Store {
 
     _visibleLoadStatus = ExecuteStatus.loading;
 
-    bool isPlacemarksNearRoute(PlacemarkMapObject s) => _placemarksNearRoute.firstWhereOrNull((s2) => s2.mapId == s.mapId) != null;
+    bool isPlacemarksNearRoute(PlacemarkMapObject s) =>
+        _mePlacemark?.mapId == s.mapId || _targetPlacemark?.mapId == s.mapId || _placemarksNearRoute.firstWhereOrNull((s2) => s2.mapId == s.mapId) != null;
 
     bool isPointInRegion(Point p) => _isPointInRegion(
           point: p,
@@ -451,7 +453,7 @@ abstract class _SheltersStateBase with Store {
 
       final drivingSessionResult = await resultWithSession.$2;
 
-      final polylines = drivingSessionResult.routes?.map((r) => r.geometry).toList().asMap();
+      final polylines = drivingSessionResult.routes?.map((r) => r.geometry).take(1).toList().asMap();
 
       return polylines;
     } else {
@@ -530,7 +532,7 @@ abstract class _SheltersStateBase with Store {
   }
 
   Future<void> _fillPlacemarksNearRouteV2(List<Point> routePoints) async {
-    final delta = _calcDeltaDistance(routePoints);
+    final delta = _calcDeltaDistance(routePoints) / 1.5;
 
     final uniquePlacemarks = <PlacemarkMapObject>{};
 
@@ -553,7 +555,7 @@ abstract class _SheltersStateBase with Store {
   }
 
   double _calcDeltaDistance(List<Point> routePoints) {
-    const defaultDelta = 0.0005;
+    const defaultDelta = 0.001;
 
     double maxLatDelta = 0;
     double maxLngDelta = 0;

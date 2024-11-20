@@ -28,6 +28,7 @@ class GeoRepository {
 
   Future<void> initialize() async {
     await _checkPermissions();
+    await updateLocation();
   }
 
   Future<Point?> updateLocation() async {

@@ -1,15 +1,21 @@
+import 'dart:async';
+
 import 'package:belgorod_shelter/src/core/client/log.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 @singleton
 class TokenStorage {
-  const TokenStorage({
+  TokenStorage({
     required this.prefs,
   });
   static const _jwtTokenKey = 'jwt_token';
 
   final SharedPreferences prefs;
+
+  final _tokenStatusController = StreamController<bool>();
+
+  Stream<bool> get tokenStatus => _tokenStatusController.stream;
 
   bool get isTokenStored => getJWT() != null;
 
@@ -28,9 +34,18 @@ class TokenStorage {
       _jwtTokenKey,
       jwtToken,
     );
+    _tokenStatusController.add(true);
   }
 
-  Future<void> clear() => prefs.remove(
-        _jwtTokenKey,
-      );
+  Future<void> clear() async {
+    await prefs.remove(
+      _jwtTokenKey,
+    );
+
+    _tokenStatusController.add(false);
+  }
+
+  void close() {
+    _tokenStatusController.close();
+  }
 }

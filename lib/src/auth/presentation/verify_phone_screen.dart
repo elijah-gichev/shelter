@@ -144,9 +144,10 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                           ),
                           const Spacer(),
                           const SizedBox(height: 20),
-                          TermsOfUse(
-                            licensePolicyLink: licenseAggreementLink ?? '',
-                          ),
+                          if (licenseAggreementLink != null)
+                            TermsOfUse(
+                              licensePolicyLink: licenseAggreementLink,
+                            ),
                           const SizedBox(height: 20),
                           _buildRetryButton(retryDurationStatus.isLoading),
                         ],

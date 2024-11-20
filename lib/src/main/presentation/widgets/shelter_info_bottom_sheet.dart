@@ -133,14 +133,26 @@ class _ShelterInfoBottomSheetState extends State<ShelterInfoBottomSheet> {
                           );
                         }
                       },
-                      child: Text(
-                        '${loc.phoneShort}${widget.shelter.supplierPhone}',
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.blueColor,
+                      child: RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: loc.phoneShort,
+                              style: const TextStyle(
+                                fontSize: 20,
+                                color: Colors.black,
+                              ),
+                            ),
+                            TextSpan(
+                              text: widget.shelter.supplierPhone,
+                              style: const TextStyle(
+                                fontSize: 20,
+                                color: AppColors.blueColor,
+                              ),
+                            ),
+                          ],
                         ),
-                        textAlign: TextAlign.center,
+                        textAlign: TextAlign.justify,
                       ),
                     ),
                     const SizedBox(height: 20),

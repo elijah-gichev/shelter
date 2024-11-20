@@ -43,12 +43,19 @@ class _AppState extends State<App> {
     I<SettingsState>().init();
     I<GeoRepository>().initialize();
 
+    I<TokenStorage>().tokenStatus.listen((tokenStatus) {
+      if (!tokenStatus) {
+        _appRouter.navigate(const LoginRoute());
+      }
+    });
+
     super.initState();
   }
 
   @override
   void dispose() {
     I<ConnectionService>().close();
+    I<TokenStorage>().close();
     super.dispose();
   }
 

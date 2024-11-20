@@ -85,6 +85,7 @@ class _RightMenuState extends State<RightMenu> {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 loc.notificationAboutRocketWarning,
@@ -204,9 +205,8 @@ class _RightMenuState extends State<RightMenu> {
         GestureDetector(
           onTap: () {
             if (licenseAggrementLink != null) {
-              launchUrlString(
-                licenseAggrementLink,
-                mode: LaunchMode.platformDefault,
+              context.router.push(
+                LicenseRoute(url: licenseAggrementLink),
               );
             }
           },

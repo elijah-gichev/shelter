@@ -1,5 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
+import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -11,13 +13,11 @@ class TermsOfUse extends StatelessWidget {
 
   final String licensePolicyLink;
 
-  TapGestureRecognizer _tapUrl(String url) => TapGestureRecognizer()
+  TapGestureRecognizer _tapUrl(BuildContext context, {required String url}) => TapGestureRecognizer()
     ..onTap = () {
-      // ignore: deprecated_member_use
-      // launch(
-      //   url,
-      //   forceWebView: false,
-      // );
+      context.router.push(
+        LicenseRoute(url: url),
+      );
     };
 
   TextSpan _buildText(String text, {GestureRecognizer? recognizer}) => TextSpan(
@@ -38,7 +38,13 @@ class TermsOfUse extends StatelessWidget {
       text: TextSpan(
         children: [
           _buildText(loc.loginConfirmation),
-          _buildText(loc.loginLicenseAgreement, recognizer: _tapUrl(licensePolicyLink)),
+          _buildText(
+            loc.loginLicenseAgreement,
+            recognizer: _tapUrl(
+              context,
+              url: licensePolicyLink,
+            ),
+          ),
         ],
       ),
       textAlign: TextAlign.justify,

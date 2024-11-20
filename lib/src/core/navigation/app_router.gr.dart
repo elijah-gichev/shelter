@@ -15,6 +15,16 @@ abstract class _$AppRouter extends RootStackRouter {
 
   @override
   final Map<String, PageFactory> pagesMap = {
+    LicenseRoute.name: (routeData) {
+      final args = routeData.argsAs<LicenseRouteArgs>();
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: LicenseScreen(
+          url: args.url,
+          key: args.key,
+        ),
+      );
+    },
     LoginRoute.name: (routeData) {
       return AutoRoutePage<dynamic>(
         routeData: routeData,
@@ -58,6 +68,44 @@ abstract class _$AppRouter extends RootStackRouter {
       );
     },
   };
+}
+
+/// generated route for
+/// [LicenseScreen]
+class LicenseRoute extends PageRouteInfo<LicenseRouteArgs> {
+  LicenseRoute({
+    required String url,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+          LicenseRoute.name,
+          args: LicenseRouteArgs(
+            url: url,
+            key: key,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'LicenseRoute';
+
+  static const PageInfo<LicenseRouteArgs> page =
+      PageInfo<LicenseRouteArgs>(name);
+}
+
+class LicenseRouteArgs {
+  const LicenseRouteArgs({
+    required this.url,
+    this.key,
+  });
+
+  final String url;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'LicenseRouteArgs{url: $url, key: $key}';
+  }
 }
 
 /// generated route for

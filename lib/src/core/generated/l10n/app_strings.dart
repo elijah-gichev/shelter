@@ -468,7 +468,7 @@ abstract class AppStrings {
   /// No description provided for @phoneShort.
   ///
   /// In ru, this message translates to:
-  /// **'Тел.: '**
+  /// **'тел.: '**
   String get phoneShort;
 
   /// No description provided for @version.
@@ -476,6 +476,12 @@ abstract class AppStrings {
   /// In ru, this message translates to:
   /// **'Версия: '**
   String get version;
+
+  /// No description provided for @serverNotAvailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сервер обновлений недоступен, повторите попытку позже.'**
+  String get serverNotAvailable;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

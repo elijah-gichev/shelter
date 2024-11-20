@@ -130,6 +130,8 @@ class _LoginScreenState extends State<LoginScreen> {
               builder: (context, isKeyboardVisible) {
                 return Observer(
                   builder: (context) {
+                    final licenseAggreementLink = settingsState.licenseAggreementLink;
+
                     return Column(
                       children: [
                         const SizedBox(height: 200),
@@ -156,9 +158,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         const Spacer(),
                         if (!isKeyboardVisible) _buildSocialButtons(),
                         const SizedBox(height: 20),
-                        const TermsOfUse(
-                          licensePolicyLink: '',
-                        ),
+                        if (licenseAggreementLink != null)
+                          TermsOfUse(
+                            licensePolicyLink: licenseAggreementLink,
+                          ),
                         const SizedBox(height: 20),
                         if (isKeyboardVisible)
                           Container(

@@ -174,7 +174,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
         alignment: Alignment.bottomCenter,
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+          padding: const EdgeInsets.only(left: 16, right: 16, bottom: 30),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),
@@ -252,7 +252,9 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
 
               final isOfflineMode = settingsState.isOfflineMode;
 
-              if (sheltersState.loadStatus.isSuccess) {
+              final loadStatus = sheltersState.loadStatus;
+
+              if (loadStatus.isSuccess) {
                 return Stack(
                   children: [
                     YandexMap(
@@ -292,6 +294,19 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                     if (!isOfflineMode)
                       if (hasRoute) const CurrentRouteInfo() else _buildRouteButton(),
                   ],
+                );
+              }
+
+              if (loadStatus.isFailed) {
+                return Center(
+                  child: Text(
+                    loc.serverNotAvailable,
+                    style: const TextStyle(
+                      color: AppColors.textGreyColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 );
               }
 

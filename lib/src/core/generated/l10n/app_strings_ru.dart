@@ -193,8 +193,11 @@ class AppStringsRu extends AppStrings {
   String get servesBy => 'Обслуживает: ';
 
   @override
-  String get phoneShort => 'Тел.: ';
+  String get phoneShort => 'тел.: ';
 
   @override
   String get version => 'Версия: ';
+
+  @override
+  String get serverNotAvailable => 'Сервер обновлений недоступен, повторите попытку позже.';
 }

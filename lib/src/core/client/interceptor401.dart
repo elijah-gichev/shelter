@@ -32,8 +32,8 @@ class DioInterceptor extends QueuedInterceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    if (err.response?.statusCode == HttpStatus.unauthorized) {
-      // go to login screen
+    if (err.response?.statusCode == HttpStatus.unauthorized || err.response?.statusCode == HttpStatus.forbidden) {
+      await tokenStorage.clear();
     }
     super.onError(err, handler);
   }

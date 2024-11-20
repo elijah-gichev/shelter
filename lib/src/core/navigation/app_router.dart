@@ -5,9 +5,11 @@ import 'package:belgorod_shelter/src/auth/presentation/vk_login_screen.dart';
 import 'package:belgorod_shelter/src/auth/presentation/yandex_login_screen.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/authentication_guard.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/onboarding_guard.dart';
+import 'package:belgorod_shelter/src/main/presentation/license_screen.dart';
 import 'package:belgorod_shelter/src/main/presentation/main_screen.dart';
 import 'package:belgorod_shelter/src/main/presentation/rocket_warning_reminder_screen.dart';
 import 'package:belgorod_shelter/src/onboarding/presentation/onboarding_screen.dart';
+import 'package:flutter/material.dart';
 
 part 'app_router.gr.dart';
 
@@ -55,6 +57,10 @@ class AppRouter extends _$AppRouter {
         AutoRoute(
           page: RocketWarningReminderRoute.page,
           path: '/rocket_warning_reminder',
+        ),
+        AutoRoute(
+          page: LicenseRoute.page,
+          path: '/license',
         ),
       ];
 }

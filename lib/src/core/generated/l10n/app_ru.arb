@@ -62,6 +62,7 @@
   "byWalk": "Пешком",
   "notDefined": "Не определен",
   "servesBy": "Обслуживает: ",
-  "phoneShort": "Тел.: ",
-  "version": "Версия: "
+  "phoneShort": "тел.: ",
+  "version": "Версия: ",
+  "serverNotAvailable": "Сервер обновлений недоступен, повторите попытку позже."
 }
