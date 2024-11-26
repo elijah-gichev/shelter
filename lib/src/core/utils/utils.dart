@@ -37,6 +37,11 @@ mixin Utils {
     southWest: Point(latitude: 50.294005, longitude: 35.877562),
   );
 
+  // static const belgorodAreaBounding = BoundingBox(
+  //   northEast: Point(latitude: 51.773362, longitude: 35.734135),
+  //   southWest: Point(latitude: 50.119256, longitude: 7.634770),
+  // );
+
   static bool isBeyondBelgorodRadius({
     required Point point,
   }) {

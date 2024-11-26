@@ -58,7 +58,12 @@ class _AddressFormFieldState extends State<AddressFormField> {
       builder: (context, controller) {
         return SearchBar(
           controller: controller,
-          padding: const WidgetStatePropertyAll(EdgeInsets.only(left: 10, right: 10)),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.only(
+              left: 10,
+              right: 10,
+            ),
+          ),
           side: WidgetStateProperty.all(BorderSide.none),
           backgroundColor: WidgetStateProperty.all(AppColors.greyColor),
           elevation: WidgetStateProperty.all(0),
@@ -89,10 +94,13 @@ class _AddressFormFieldState extends State<AddressFormField> {
       },
       viewElevation: 0,
       viewBuilder: (suggestions) {
-        return Column(
-          children: [
-            ...suggestions,
-          ],
+        return MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          child: ListView(
+            padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+            children: suggestions.toList(),
+          ),
         );
       },
       dividerColor: AppColors.greenColor,

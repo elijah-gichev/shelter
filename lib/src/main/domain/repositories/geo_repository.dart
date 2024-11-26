@@ -129,7 +129,7 @@ class GeoRepository {
         text: query,
         boundingBox: Utils.belgorodAreaBounding,
         suggestOptions: SuggestOptions(
-          suggestType: SuggestType.geo,
+          suggestType: SuggestType.unspecified,
           suggestWords: true,
           userPosition: userPosition,
         ),

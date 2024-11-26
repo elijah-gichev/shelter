@@ -34,7 +34,6 @@ class TokenStorage {
       _jwtTokenKey,
       jwtToken,
     );
-    _tokenStatusController.add(true);
   }
 
   Future<void> clear() async {

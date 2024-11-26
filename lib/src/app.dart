@@ -1,6 +1,7 @@
 import 'package:belgorod_shelter/src/alert/domain/states/alert_state.dart';
 import 'package:belgorod_shelter/src/auth/data/storage/token_storage.dart';
 import 'package:belgorod_shelter/src/auth/domain/states/auth_state.dart';
+import 'package:belgorod_shelter/src/core/client/log.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/di/container.dart';
 import 'package:belgorod_shelter/src/core/generated/asset_gen/fonts.gen.dart';
@@ -45,7 +46,8 @@ class _AppState extends State<App> {
 
     I<TokenStorage>().tokenStatus.listen((tokenStatus) async {
       if (!tokenStatus) {
-        await _appRouter.navigate(const LoginRoute());
+        log('Token expired');
+        await _appRouter.replace(const LoginRoute());
       }
     });
 

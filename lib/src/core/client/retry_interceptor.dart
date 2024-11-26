@@ -59,6 +59,7 @@ class QueuedRetryInterceptor extends QueuedInterceptor {
 
   Future<Result<Response<dynamic>>> _retryRequest(RequestOptions requestOptions) async {
     try {
+      log('Retry Interceptor -=> _retryRequest');
       return SuccessResult(
         await dio.request<dynamic>(
           requestOptions.path,

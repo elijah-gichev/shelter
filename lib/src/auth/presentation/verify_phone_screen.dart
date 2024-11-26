@@ -51,7 +51,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
           final isSuccess = state.confirmationStatus.isSuccess;
 
           if (state.confirmationStatus.isSuccess) {
-            context.router.push(const MainRoute());
+            context.router.replace(const MainRoute());
             return;
           }
 

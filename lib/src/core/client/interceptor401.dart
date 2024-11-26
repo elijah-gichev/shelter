@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:belgorod_shelter/src/auth/data/storage/token_storage.dart';
+import 'package:belgorod_shelter/src/core/client/log.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -32,7 +33,9 @@ class DioInterceptor extends QueuedInterceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    if (err.response?.statusCode == HttpStatus.unauthorized || err.response?.statusCode == HttpStatus.forbidden) {
+    if (err.response?.statusCode == HttpStatus.forbidden) {
+      final url = err.response?.realUri;
+      log('DioInterceptor error $url');
       await tokenStorage.clear();
     }
     super.onError(err, handler);

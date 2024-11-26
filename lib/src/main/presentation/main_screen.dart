@@ -303,6 +303,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                 return Center(
                   child: Text(
                     loc.serverNotAvailable,
+                    textAlign: TextAlign.center,
                     style: const TextStyle(
                       color: AppColors.textGreyColor,
                       fontSize: 16,

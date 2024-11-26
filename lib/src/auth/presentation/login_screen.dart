@@ -108,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
         (_) => authState.loginStatus,
         (loginStatus) {
           if (loginStatus.isSuccess) {
-            context.router.push(const VerifyPhoneRoute());
+            context.router.replace(const VerifyPhoneRoute());
           }
 
           if (loginStatus.isFailed) {
@@ -146,7 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         AuthFormField(
                           textController: phoneController,
                           errorText: authState.phone.cause?.localize(context),
-                          hintText: '+7 000 000-00-00',
+                          hintText: '+7 (000) 000-00-00',
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,
                             MaskTextInputFormatter(mask: '+# (###) ###-##-##'),

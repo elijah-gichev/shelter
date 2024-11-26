@@ -532,7 +532,7 @@ abstract class _SheltersStateBase with Store {
   }
 
   Future<void> _fillPlacemarksNearRouteV2(List<Point> routePoints) async {
-    final delta = _calcDeltaDistance(routePoints) / 1.5;
+    final delta = _calcDeltaDistance(routePoints) / 1.7;
 
     final uniquePlacemarks = <PlacemarkMapObject>{};
 

@@ -289,15 +289,6 @@ class _RightMenuState extends State<RightMenu> {
 
           if (res == true) {
             await authState.logout();
-
-            if (mounted) {
-              final pageCount = context.router.pageCount;
-              if (pageCount > 1) {
-                context.router.popUntilRoot();
-              } else {
-                await context.router.navigate(const MainRoute());
-              }
-            }
           }
         },
         child: Text(
