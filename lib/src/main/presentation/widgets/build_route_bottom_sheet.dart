@@ -10,23 +10,35 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mobx/mobx.dart';
 import 'package:provider/provider.dart';
+import 'package:yandex_mapkit/yandex_mapkit.dart';
 
 class BuildRouteBottomSheet extends StatefulWidget {
   const BuildRouteBottomSheet({
+    required this.onFinishBuildRoute,
+    required this.onStartBuildRoute,
     super.key,
   });
 
   static Future<void> show(
-    BuildContext context,
-  ) =>
+    BuildContext context, {
+    required void Function(Point) onFinishBuildRoute,
+    required void Function(Point) onStartBuildRoute,
+  }) =>
       showModalBottomSheet(
         useSafeArea: true,
         barrierColor: Colors.black.withOpacity(0.15),
         backgroundColor: Colors.transparent,
         isScrollControlled: true,
         context: context,
-        builder: (context) => const BuildRouteBottomSheet(),
+        builder: (context) => BuildRouteBottomSheet(
+          onFinishBuildRoute: onFinishBuildRoute,
+          onStartBuildRoute: onStartBuildRoute,
+        ),
       );
+
+  final void Function(Point) onStartBuildRoute;
+
+  final void Function(Point) onFinishBuildRoute;
 
   @override
   State<BuildRouteBottomSheet> createState() => _BuildRouteBottomSheetState();
@@ -75,6 +87,8 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
       return;
     }
 
+    widget.onStartBuildRoute.call(fromAddressPoint);
+
     await sheltersState.buildRoute(
       fromPoint: fromAddressPoint,
       toPoint: toAddressPoint,
@@ -84,6 +98,7 @@ class _BuildRouteBottomSheetState extends State<BuildRouteBottomSheet> {
     );
 
     if (mounted) {
+      widget.onFinishBuildRoute.call(fromAddressPoint);
       await context.router.maybePop();
     }
   }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:belgorod_shelter/src/core/client/log.dart';
@@ -8,12 +9,22 @@ import 'package:injectable/injectable.dart';
 
 @singleton
 class NotificationService {
+  final _hasForegraundNotificationController = StreamController<bool>();
+
+  StreamSubscription<RemoteMessage>? _onHasForegraundNotificationSub;
+
+  Stream<bool> get hasForegroundNotificationStream => _hasForegraundNotificationController.stream;
+
   Future<void> init() async {
     if (Platform.isIOS) {
       // await _setupIosNotifications();
     } else {
       await _setupAndroidNotifications();
     }
+  }
+
+  Future<void> close() async {
+    await _onHasForegraundNotificationSub?.cancel();
   }
 
   // Future<void> _setupIosNotifications() async {
@@ -33,7 +44,7 @@ class NotificationService {
   }
 
   Future<void> _getFcmToken() async {
-    final NotificationSettings settings = await FirebaseMessaging.instance.requestPermission();
+    final settings = await FirebaseMessaging.instance.requestPermission();
 
     // if (Platform.isIOS) {
     //   await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(alert: true);
@@ -76,6 +87,8 @@ class NotificationService {
     //   );
     // }
 
+    _onHasForegraundNotificationSub = FirebaseMessaging.onMessage.listen(_firebaseMessagingForegraundHandler);
+
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
     try {
@@ -88,6 +101,12 @@ class NotificationService {
       log('token: $fcmToken');
       log('User granted permission: ${settings.authorizationStatus}');
     } catch (_) {}
+  }
+
+  Future<void> _firebaseMessagingForegraundHandler(RemoteMessage message) async {
+    _hasForegraundNotificationController.add(true);
+
+    log('Handling a foregraund message: ${message.messageId}');
   }
 
   Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {

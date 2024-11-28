@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:belgorod_shelter/src/alert/domain/states/alert_state.dart';
 import 'package:belgorod_shelter/src/auth/data/storage/token_storage.dart';
 import 'package:belgorod_shelter/src/auth/domain/states/auth_state.dart';
@@ -10,6 +12,7 @@ import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/authentication_guard.dart';
 import 'package:belgorod_shelter/src/core/navigation/guards/onboarding_guard.dart';
 import 'package:belgorod_shelter/src/main/data/services/connection_service.dart';
+import 'package:belgorod_shelter/src/main/data/services/notification_service.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/geo_repository.dart';
 import 'package:belgorod_shelter/src/main/domain/states/fill_address_state.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
@@ -39,15 +42,26 @@ class _AppState extends State<App> {
     ),
   );
 
+  StreamSubscription<bool>? _tokenStatusSub;
+
+  StreamSubscription<bool>? _hasForegroundNotificationSub;
+
   @override
   void initState() {
     I<SettingsState>().init();
     I<GeoRepository>().initialize();
 
-    I<TokenStorage>().tokenStatus.listen((tokenStatus) async {
+    _tokenStatusSub = I<TokenStorage>().tokenStatus.listen((tokenStatus) async {
       if (!tokenStatus) {
         log('Token expired');
         await _appRouter.replace(const LoginRoute());
+      }
+    });
+
+    _hasForegroundNotificationSub = I<NotificationService>().hasForegroundNotificationStream.listen((hasForegraundNotification) async {
+      if (hasForegraundNotification) {
+        log('updateAlertStatus');
+        await I<AlertState>().updateAlertStatus();
       }
     });
 
@@ -58,6 +72,11 @@ class _AppState extends State<App> {
   void dispose() {
     I<ConnectionService>().close();
     I<TokenStorage>().close();
+    I<NotificationService>().close();
+
+    _tokenStatusSub?.cancel();
+    _hasForegroundNotificationSub?.cancel();
+
     super.dispose();
   }
 

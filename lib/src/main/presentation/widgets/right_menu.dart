@@ -134,15 +134,15 @@ class _RightMenuState extends State<RightMenu> {
   }
 
   Widget _buildRocketWarningReminder() {
-    return SectionContainer(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          GestureDetector(
-            onTap: () {
-              context.router.push(const RocketWarningReminderRoute());
-            },
-            child: Row(
+    return GestureDetector(
+      onTap: () {
+        context.router.push(const RocketWarningReminderRoute());
+      },
+      child: SectionContainer(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -161,66 +161,69 @@ class _RightMenuState extends State<RightMenu> {
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 10),
-        ],
+            const SizedBox(height: 10),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildWriteToSupport() {
     final tgSupportLink = context.read<SettingsState>().supportBotLink;
-    return SectionContainer(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          GestureDetector(
-            onTap: () {
-              if (tgSupportLink != null) {
-                launchUrlString(
-                  tgSupportLink,
-                  mode: LaunchMode.externalApplication,
-                );
-              }
-            },
-            child: Text(
+    return GestureDetector(
+      onTap: () {
+        if (tgSupportLink != null) {
+          launchUrlString(
+            tgSupportLink,
+            mode: LaunchMode.externalApplication,
+          );
+        }
+      },
+      child: SectionContainer(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
               loc.writeToSupport,
               style: const TextStyle(
                 fontSize: 14,
                 color: AppColors.blueColor,
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildLicenseAggrement() {
     final licenseAggrementLink = context.read<SettingsState>().licenseAggreementLink;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        GestureDetector(
-          onTap: () {
-            if (licenseAggrementLink != null) {
-              context.router.push(
-                LicenseRoute(url: licenseAggrementLink),
-              );
-            }
-          },
-          child: Text(
-            loc.licenseAgreement,
-            style: const TextStyle(
-              fontSize: 14,
-              color: AppColors.blueColor,
-              height: 1,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GestureDetector(
+            onTap: () {
+              if (licenseAggrementLink != null) {
+                context.router.push(
+                  LicenseRoute(url: licenseAggrementLink),
+                );
+              }
+            },
+            child: Text(
+              loc.licenseAgreement,
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.blueColor,
+                height: 1,
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 10),
-      ],
+          const SizedBox(height: 10),
+        ],
+      ),
     );
   }
 
@@ -338,14 +341,8 @@ class _RightMenuState extends State<RightMenu> {
               padding: const EdgeInsets.only(bottom: 10),
               child: _buildRocketWarningReminder(),
             ),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _buildWriteToSupport(),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _buildLicenseAggrement(),
-            ),
+            _buildWriteToSupport(),
+            _buildLicenseAggrement(),
             _buildAppVersion(),
             if (!hasScroll) const Spacer(),
             Align(

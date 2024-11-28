@@ -183,7 +183,11 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
               backgroundColor: AppColors.lightBlueColor,
             ),
             onPressed: () {
-              BuildRouteBottomSheet.show(context);
+              BuildRouteBottomSheet.show(
+                context,
+                onFinishBuildRoute: _updateCameraPosition,
+                onStartBuildRoute: sheltersState.setCurrentPosition,
+              );
             },
             child: Text(
               loc.buildRoute,
@@ -200,10 +204,10 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
     );
   }
 
-  Future<void> _updateCameraPosition() async {
+  Future<void> _updateCameraPosition([Point? point]) async {
     await controller.moveCamera(
       CameraUpdate.newCameraPosition(
-        CameraPosition(target: sheltersState.currentPosition, zoom: 15),
+        CameraPosition(target: point ?? sheltersState.currentPosition, zoom: 15),
       ),
       animation: const MapAnimation(
         type: MapAnimationType.linear,
@@ -230,21 +234,21 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      child: ReactionBuilder(
-        builder: (context) => reaction(
-          (_) => sheltersState.visibleLoadStatus,
-          (status) {
-            if (status.isFailed) {
-              showSnackBar(
-                title: loc.somethingWentWrong,
-                context: context,
-                backgroundColor: Colors.red[300]!,
-              );
-            }
-          },
-        ),
+    return ReactionBuilder(
+      builder: (context) => reaction(
+        (_) => sheltersState.visibleLoadStatus,
+        (status) {
+          if (status.isFailed) {
+            showSnackBar(
+              title: loc.somethingWentWrong,
+              context: context,
+              backgroundColor: Colors.red[300]!,
+            );
+          }
+        },
+      ),
+      child: PopScope(
+        canPop: false,
         child: Scaffold(
           resizeToAvoidBottomInset: false,
           endDrawer: const RightMenu(),
@@ -279,6 +283,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
                           );
 
                           await fillAddressState.loadFromAddress(center);
+
                           await sheltersState.setCurrentPosition(center);
 
                           await sheltersState.loadVisibleShelters(
