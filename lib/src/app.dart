@@ -54,6 +54,7 @@ class _AppState extends State<App> {
     _tokenStatusSub = I<TokenStorage>().tokenStatus.listen((tokenStatus) async {
       if (!tokenStatus) {
         log('Token expired');
+        await I<AuthState>().clear();
         await _appRouter.replace(const LoginRoute());
       }
     });
