@@ -59,8 +59,8 @@ class AppRouter extends _$AppRouter {
           path: '/rocket_warning_reminder',
         ),
         AutoRoute(
-          page: LicenseRoute.page,
-          path: '/license',
+          page: WebResourceRoute.page,
+          path: '/web_resource',
         ),
       ];
 }

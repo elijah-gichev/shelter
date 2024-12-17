@@ -260,7 +260,6 @@ abstract class _SheltersStateBase with Store {
           return;
         case FailedResult():
           await _loadOfflineShelters();
-          // _loadStatus = ExecuteStatus.failed;
           return;
       }
     } else {
@@ -272,9 +271,11 @@ abstract class _SheltersStateBase with Store {
 
           await sheltersStorage.saveShelters(value);
 
-          _shelters.addAll(value);
+          final activeShelters = value.where((s) => s.isActive);
 
-          _shelterPlacemarks.addAll(value.where((s) => _activeShelterTypes.contains(s.type)).map(shelterPlacemarkBuilder!));
+          _shelters.addAll(activeShelters);
+
+          _shelterPlacemarks.addAll(activeShelters.where((s) => _activeShelterTypes.contains(s.type)).map(shelterPlacemarkBuilder!));
 
           _loadStatus = ExecuteStatus.success;
           return;
@@ -292,7 +293,7 @@ abstract class _SheltersStateBase with Store {
       _loadStatus = ExecuteStatus.failed;
       return;
     } else {
-      final savedShelters = await sheltersStorage.getSavedShelters();
+      final savedShelters = await sheltersStorage.getActiveShelters();
 
       _shelters.addAll(savedShelters);
 

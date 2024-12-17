@@ -5,6 +5,7 @@ import 'package:belgorod_shelter/src/core/generated/asset_gen/assets.gen.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:belgorod_shelter/src/core/navigation/app_router.dart';
 import 'package:belgorod_shelter/src/core/utils/utils.dart';
+import 'package:belgorod_shelter/src/main/domain/models/url_resource.dart';
 import 'package:belgorod_shelter/src/main/domain/states/settings_state.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/exit_dialog.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/section_container.dart';
@@ -134,9 +135,14 @@ class _RightMenuState extends State<RightMenu> {
   }
 
   Widget _buildRocketWarningReminder() {
+    final url = context.read<SettingsState>().rocketWarningReminder?.url;
     return GestureDetector(
       onTap: () {
-        context.router.push(const RocketWarningReminderRoute());
+        if (url != null) {
+          context.router.push(
+            WebResourceRoute(url: url),
+          );
+        }
       },
       child: SectionContainer(
         child: Column(
@@ -169,7 +175,7 @@ class _RightMenuState extends State<RightMenu> {
   }
 
   Widget _buildWriteToSupport() {
-    final tgSupportLink = context.read<SettingsState>().supportBotLink;
+    final tgSupportLink = context.read<SettingsState>().supportBot?.url;
     return GestureDetector(
       onTap: () {
         if (tgSupportLink != null) {
@@ -197,23 +203,25 @@ class _RightMenuState extends State<RightMenu> {
     );
   }
 
-  Widget _buildLicenseAggrement() {
-    final licenseAggrementLink = context.read<SettingsState>().licenseAggreementLink;
+  Widget _buildUrlResource(UrlResource urlResource) {
+    final url = urlResource.url;
+    final name = urlResource.name;
+
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.only(bottom: 10),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           GestureDetector(
             onTap: () {
-              if (licenseAggrementLink != null) {
+              if (url != null) {
                 context.router.push(
-                  LicenseRoute(url: licenseAggrementLink),
+                  WebResourceRoute(url: url),
                 );
               }
             },
             child: Text(
-              loc.licenseAgreement,
+              name ?? '',
               style: const TextStyle(
                 fontSize: 14,
                 color: AppColors.blueColor,
@@ -310,7 +318,7 @@ class _RightMenuState extends State<RightMenu> {
       builder: (context) {
         final isOfflineMode = settingsState.isOfflineMode;
 
-        final hasScroll = isOfflineMode;
+        final urlResources = settingsState.urlResources;
 
         final body = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -337,14 +345,21 @@ class _RightMenuState extends State<RightMenu> {
               padding: const EdgeInsets.only(bottom: 10),
               child: _buildRocketWarning(),
             ),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _buildRocketWarningReminder(),
-            ),
-            _buildWriteToSupport(),
-            _buildLicenseAggrement(),
+            if (!isOfflineMode) ...[
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _buildRocketWarningReminder(),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 15),
+                child: _buildWriteToSupport(),
+              ),
+              ...urlResources.map(
+                _buildUrlResource,
+              ),
+            ],
             _buildAppVersion(),
-            if (!hasScroll) const Spacer(),
+            const Spacer(),
             Align(
               alignment: Alignment.bottomCenter,
               child: Column(
@@ -365,14 +380,7 @@ class _RightMenuState extends State<RightMenu> {
         return Drawer(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: hasScroll
-                ? Padding(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    child: SingleChildScrollView(
-                      child: body,
-                    ),
-                  )
-                : body,
+            child: body,
           ),
         );
       },

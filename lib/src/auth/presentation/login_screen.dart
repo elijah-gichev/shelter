@@ -130,11 +130,11 @@ class _LoginScreenState extends State<LoginScreen> {
               builder: (context, isKeyboardVisible) {
                 return Observer(
                   builder: (context) {
-                    final licenseAggreementLink = settingsState.licenseAggreementLink;
+                    final licenseAggreementLink = settingsState.licenseAggreement?.url;
 
                     return Column(
                       children: [
-                        const SizedBox(height: 200),
+                        const Spacer(),
                         Text(
                           loc.enterPhoneNumberForAuth,
                           style: const TextStyle(

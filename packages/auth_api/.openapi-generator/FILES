@@ -5,7 +5,9 @@ analysis_options.yaml
 doc/AuthControllerApi.md
 doc/FirebaseToken.md
 doc/ParametersDto.md
+doc/ResourceDto.md
 doc/ResponseErrorDto.md
+doc/ResponseJwtArrayDto.md
 doc/ResponseJwtDto.md
 doc/ResponseTokenStatusDto.md
 doc/ResponseUrlDto.md
@@ -22,7 +24,9 @@ lib/src/date_serializer.dart
 lib/src/model/date.dart
 lib/src/model/firebase_token.dart
 lib/src/model/parameters_dto.dart
+lib/src/model/resource_dto.dart
 lib/src/model/response_error_dto.dart
+lib/src/model/response_jwt_array_dto.dart
 lib/src/model/response_jwt_dto.dart
 lib/src/model/response_token_status_dto.dart
 lib/src/model/response_url_dto.dart
@@ -31,7 +35,9 @@ pubspec.yaml
 test/auth_controller_api_test.dart
 test/firebase_token_test.dart
 test/parameters_dto_test.dart
+test/resource_dto_test.dart
 test/response_error_dto_test.dart
+test/response_jwt_array_dto_test.dart
 test/response_jwt_dto_test.dart
 test/response_token_status_dto_test.dart
 test/response_url_dto_test.dart

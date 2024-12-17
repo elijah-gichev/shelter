@@ -1,13 +1,23 @@
 import 'package:auth_api/auth_api.dart';
 import 'package:belgorod_shelter/src/main/domain/models/config.dart';
+import 'package:belgorod_shelter/src/main/domain/models/url_resource.dart';
 
 extension ParametersDtoExtensions on ParametersDto {
   Config toConfig() {
     return Config(
-      supportBotLink: supportBotUrl,
       recommendUpgradeVersion: softUpdateVer,
       forceUpgradeVersion: forceUpdateVer,
-      licenseAggrementLink: licenseUrl,
+      urlResources: resources?.map((r) => r.toUrlResource()).toList() ?? [],
+    );
+  }
+}
+
+extension ResourceDtoExtensions on ResourceDto {
+  UrlResource toUrlResource() {
+    return UrlResource(
+      url: url,
+      name: name,
+      id: id,
     );
   }
 }

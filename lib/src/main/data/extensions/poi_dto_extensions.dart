@@ -13,6 +13,7 @@ extension PoiDtoExtensions on PoiDto {
       type: poiType!.toType(),
       supplierName: supplier?.name ?? '',
       supplierPhone: supplier?.mobile ?? '',
+      isActive: active!,
     );
   }
 }

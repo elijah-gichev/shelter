@@ -60,6 +60,16 @@ class $SheltersTableTable extends SheltersTable
       type: DriftSqlType.string,
       requiredDuringInsert: false,
       defaultValue: const Constant(''));
+  static const VerificationMeta _isActiveMeta =
+      const VerificationMeta('isActive');
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+      'is_active', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_active" IN (0, 1))'),
+      defaultValue: const Constant(true));
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -69,7 +79,8 @@ class $SheltersTableTable extends SheltersTable
         address,
         type,
         supplierName,
-        supplierPhone
+        supplierPhone,
+        isActive
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -123,6 +134,10 @@ class $SheltersTableTable extends SheltersTable
           supplierPhone.isAcceptableOrUnknown(
               data['supplier_phone']!, _supplierPhoneMeta));
     }
+    if (data.containsKey('is_active')) {
+      context.handle(_isActiveMeta,
+          isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta));
+    }
     return context;
   }
 
@@ -149,6 +164,8 @@ class $SheltersTableTable extends SheltersTable
           .read(DriftSqlType.string, data['${effectivePrefix}supplier_name'])!,
       supplierPhone: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}supplier_phone'])!,
+      isActive: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_active'])!,
     );
   }
 
@@ -171,6 +188,7 @@ class SheltersTableData extends DataClass
   final ShelterType type;
   final String supplierName;
   final String supplierPhone;
+  final bool isActive;
   const SheltersTableData(
       {required this.id,
       required this.latitude,
@@ -179,7 +197,8 @@ class SheltersTableData extends DataClass
       required this.address,
       required this.type,
       required this.supplierName,
-      required this.supplierPhone});
+      required this.supplierPhone,
+      required this.isActive});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -194,6 +213,7 @@ class SheltersTableData extends DataClass
     }
     map['supplier_name'] = Variable<String>(supplierName);
     map['supplier_phone'] = Variable<String>(supplierPhone);
+    map['is_active'] = Variable<bool>(isActive);
     return map;
   }
 
@@ -207,6 +227,7 @@ class SheltersTableData extends DataClass
       type: Value(type),
       supplierName: Value(supplierName),
       supplierPhone: Value(supplierPhone),
+      isActive: Value(isActive),
     );
   }
 
@@ -223,6 +244,7 @@ class SheltersTableData extends DataClass
           .fromJson(serializer.fromJson<int>(json['type'])),
       supplierName: serializer.fromJson<String>(json['supplierName']),
       supplierPhone: serializer.fromJson<String>(json['supplierPhone']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
     );
   }
   @override
@@ -238,6 +260,7 @@ class SheltersTableData extends DataClass
           .toJson<int>($SheltersTableTable.$convertertype.toJson(type)),
       'supplierName': serializer.toJson<String>(supplierName),
       'supplierPhone': serializer.toJson<String>(supplierPhone),
+      'isActive': serializer.toJson<bool>(isActive),
     };
   }
 
@@ -249,7 +272,8 @@ class SheltersTableData extends DataClass
           String? address,
           ShelterType? type,
           String? supplierName,
-          String? supplierPhone}) =>
+          String? supplierPhone,
+          bool? isActive}) =>
       SheltersTableData(
         id: id ?? this.id,
         latitude: latitude ?? this.latitude,
@@ -259,6 +283,7 @@ class SheltersTableData extends DataClass
         type: type ?? this.type,
         supplierName: supplierName ?? this.supplierName,
         supplierPhone: supplierPhone ?? this.supplierPhone,
+        isActive: isActive ?? this.isActive,
       );
   SheltersTableData copyWithCompanion(SheltersTableCompanion data) {
     return SheltersTableData(
@@ -275,6 +300,7 @@ class SheltersTableData extends DataClass
       supplierPhone: data.supplierPhone.present
           ? data.supplierPhone.value
           : this.supplierPhone,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
     );
   }
 
@@ -288,14 +314,15 @@ class SheltersTableData extends DataClass
           ..write('address: $address, ')
           ..write('type: $type, ')
           ..write('supplierName: $supplierName, ')
-          ..write('supplierPhone: $supplierPhone')
+          ..write('supplierPhone: $supplierPhone, ')
+          ..write('isActive: $isActive')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode => Object.hash(id, latitude, longitude, description, address,
-      type, supplierName, supplierPhone);
+      type, supplierName, supplierPhone, isActive);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -307,7 +334,8 @@ class SheltersTableData extends DataClass
           other.address == this.address &&
           other.type == this.type &&
           other.supplierName == this.supplierName &&
-          other.supplierPhone == this.supplierPhone);
+          other.supplierPhone == this.supplierPhone &&
+          other.isActive == this.isActive);
 }
 
 class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
@@ -319,6 +347,7 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
   final Value<ShelterType> type;
   final Value<String> supplierName;
   final Value<String> supplierPhone;
+  final Value<bool> isActive;
   const SheltersTableCompanion({
     this.id = const Value.absent(),
     this.latitude = const Value.absent(),
@@ -328,6 +357,7 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
     this.type = const Value.absent(),
     this.supplierName = const Value.absent(),
     this.supplierPhone = const Value.absent(),
+    this.isActive = const Value.absent(),
   });
   SheltersTableCompanion.insert({
     this.id = const Value.absent(),
@@ -338,6 +368,7 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
     required ShelterType type,
     this.supplierName = const Value.absent(),
     this.supplierPhone = const Value.absent(),
+    this.isActive = const Value.absent(),
   })  : latitude = Value(latitude),
         longitude = Value(longitude),
         description = Value(description),
@@ -352,6 +383,7 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
     Expression<int>? type,
     Expression<String>? supplierName,
     Expression<String>? supplierPhone,
+    Expression<bool>? isActive,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -362,6 +394,7 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       if (type != null) 'type': type,
       if (supplierName != null) 'supplier_name': supplierName,
       if (supplierPhone != null) 'supplier_phone': supplierPhone,
+      if (isActive != null) 'is_active': isActive,
     });
   }
 
@@ -373,7 +406,8 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       Value<String>? address,
       Value<ShelterType>? type,
       Value<String>? supplierName,
-      Value<String>? supplierPhone}) {
+      Value<String>? supplierPhone,
+      Value<bool>? isActive}) {
     return SheltersTableCompanion(
       id: id ?? this.id,
       latitude: latitude ?? this.latitude,
@@ -383,6 +417,7 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
       type: type ?? this.type,
       supplierName: supplierName ?? this.supplierName,
       supplierPhone: supplierPhone ?? this.supplierPhone,
+      isActive: isActive ?? this.isActive,
     );
   }
 
@@ -414,6 +449,9 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
     if (supplierPhone.present) {
       map['supplier_phone'] = Variable<String>(supplierPhone.value);
     }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
     return map;
   }
 
@@ -427,7 +465,8 @@ class SheltersTableCompanion extends UpdateCompanion<SheltersTableData> {
           ..write('address: $address, ')
           ..write('type: $type, ')
           ..write('supplierName: $supplierName, ')
-          ..write('supplierPhone: $supplierPhone')
+          ..write('supplierPhone: $supplierPhone, ')
+          ..write('isActive: $isActive')
           ..write(')'))
         .toString();
   }
@@ -454,6 +493,7 @@ typedef $$SheltersTableTableCreateCompanionBuilder = SheltersTableCompanion
   required ShelterType type,
   Value<String> supplierName,
   Value<String> supplierPhone,
+  Value<bool> isActive,
 });
 typedef $$SheltersTableTableUpdateCompanionBuilder = SheltersTableCompanion
     Function({
@@ -465,6 +505,7 @@ typedef $$SheltersTableTableUpdateCompanionBuilder = SheltersTableCompanion
   Value<ShelterType> type,
   Value<String> supplierName,
   Value<String> supplierPhone,
+  Value<bool> isActive,
 });
 
 class $$SheltersTableTableFilterComposer
@@ -501,6 +542,9 @@ class $$SheltersTableTableFilterComposer
 
   ColumnFilters<String> get supplierPhone => $composableBuilder(
       column: $table.supplierPhone, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+      column: $table.isActive, builder: (column) => ColumnFilters(column));
 }
 
 class $$SheltersTableTableOrderingComposer
@@ -537,6 +581,9 @@ class $$SheltersTableTableOrderingComposer
   ColumnOrderings<String> get supplierPhone => $composableBuilder(
       column: $table.supplierPhone,
       builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+      column: $table.isActive, builder: (column) => ColumnOrderings(column));
 }
 
 class $$SheltersTableTableAnnotationComposer
@@ -571,6 +618,9 @@ class $$SheltersTableTableAnnotationComposer
 
   GeneratedColumn<String> get supplierPhone => $composableBuilder(
       column: $table.supplierPhone, builder: (column) => column);
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
 }
 
 class $$SheltersTableTableTableManager extends RootTableManager<
@@ -607,6 +657,7 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             Value<ShelterType> type = const Value.absent(),
             Value<String> supplierName = const Value.absent(),
             Value<String> supplierPhone = const Value.absent(),
+            Value<bool> isActive = const Value.absent(),
           }) =>
               SheltersTableCompanion(
             id: id,
@@ -617,6 +668,7 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             type: type,
             supplierName: supplierName,
             supplierPhone: supplierPhone,
+            isActive: isActive,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
@@ -627,6 +679,7 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             required ShelterType type,
             Value<String> supplierName = const Value.absent(),
             Value<String> supplierPhone = const Value.absent(),
+            Value<bool> isActive = const Value.absent(),
           }) =>
               SheltersTableCompanion.insert(
             id: id,
@@ -637,6 +690,7 @@ class $$SheltersTableTableTableManager extends RootTableManager<
             type: type,
             supplierName: supplierName,
             supplierPhone: supplierPhone,
+            isActive: isActive,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))

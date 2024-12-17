@@ -14,7 +14,7 @@ class SheltersRepository {
     try {
       final res = await sheltersApi.getAllPoi();
 
-      final data = res.data!.where((s) => s.active == true).map((s) => s.toShelter()).toList();
+      final data = res.data!.map((s) => s.toShelter()).toList();
 
       return SuccessResult(data);
     } catch (e, s) {
@@ -30,7 +30,7 @@ class SheltersRepository {
         poiRequestDto: builder.build(),
       );
 
-      final data = res.data!.where((s) => s.active == true).map((s) => s.toShelter()).toList();
+      final data = res.data!.map((s) => s.toShelter()).toList();
 
       return SuccessResult(data);
     } catch (e, s) {

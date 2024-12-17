@@ -16,7 +16,7 @@ class TermsOfUse extends StatelessWidget {
   TapGestureRecognizer _tapUrl(BuildContext context, {required String url}) => TapGestureRecognizer()
     ..onTap = () {
       context.router.push(
-        LicenseRoute(url: url),
+        WebResourceRoute(url: url),
       );
     };
 

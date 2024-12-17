@@ -43,19 +43,33 @@ mixin _$SettingsState on _SettingsStateBase, Store {
           () => super.recommendUpgrade,
           name: '_SettingsStateBase.recommendUpgrade'))
       .value;
-  Computed<String?>? _$supportBotLinkComputed;
+  Computed<List<UrlResource>>? _$urlResourcesComputed;
 
   @override
-  String? get supportBotLink => (_$supportBotLinkComputed ??= Computed<String?>(
-          () => super.supportBotLink,
-          name: '_SettingsStateBase.supportBotLink'))
+  List<UrlResource> get urlResources => (_$urlResourcesComputed ??=
+          Computed<List<UrlResource>>(() => super.urlResources,
+              name: '_SettingsStateBase.urlResources'))
       .value;
-  Computed<String?>? _$licenseAggreementLinkComputed;
+  Computed<UrlResource?>? _$licenseAggreementComputed;
 
   @override
-  String? get licenseAggreementLink => (_$licenseAggreementLinkComputed ??=
-          Computed<String?>(() => super.licenseAggreementLink,
-              name: '_SettingsStateBase.licenseAggreementLink'))
+  UrlResource? get licenseAggreement => (_$licenseAggreementComputed ??=
+          Computed<UrlResource?>(() => super.licenseAggreement,
+              name: '_SettingsStateBase.licenseAggreement'))
+      .value;
+  Computed<UrlResource?>? _$supportBotComputed;
+
+  @override
+  UrlResource? get supportBot =>
+      (_$supportBotComputed ??= Computed<UrlResource?>(() => super.supportBot,
+              name: '_SettingsStateBase.supportBot'))
+          .value;
+  Computed<UrlResource?>? _$rocketWarningReminderComputed;
+
+  @override
+  UrlResource? get rocketWarningReminder => (_$rocketWarningReminderComputed ??=
+          Computed<UrlResource?>(() => super.rocketWarningReminder,
+              name: '_SettingsStateBase.rocketWarningReminder'))
       .value;
   Computed<String?>? _$appVersionComputed;
 
@@ -113,36 +127,19 @@ mixin _$SettingsState on _SettingsStateBase, Store {
     });
   }
 
-  late final _$_supportBotLinkAtom =
-      Atom(name: '_SettingsStateBase._supportBotLink', context: context);
+  late final _$_urlResourcesAtom =
+      Atom(name: '_SettingsStateBase._urlResources', context: context);
 
   @override
-  String? get _supportBotLink {
-    _$_supportBotLinkAtom.reportRead();
-    return super._supportBotLink;
+  ObservableList<UrlResource> get _urlResources {
+    _$_urlResourcesAtom.reportRead();
+    return super._urlResources;
   }
 
   @override
-  set _supportBotLink(String? value) {
-    _$_supportBotLinkAtom.reportWrite(value, super._supportBotLink, () {
-      super._supportBotLink = value;
-    });
-  }
-
-  late final _$_licenseAggreementLinkAtom =
-      Atom(name: '_SettingsStateBase._licenseAggreementLink', context: context);
-
-  @override
-  String? get _licenseAggreementLink {
-    _$_licenseAggreementLinkAtom.reportRead();
-    return super._licenseAggreementLink;
-  }
-
-  @override
-  set _licenseAggreementLink(String? value) {
-    _$_licenseAggreementLinkAtom
-        .reportWrite(value, super._licenseAggreementLink, () {
-      super._licenseAggreementLink = value;
+  set _urlResources(ObservableList<UrlResource> value) {
+    _$_urlResourcesAtom.reportWrite(value, super._urlResources, () {
+      super._urlResources = value;
     });
   }
 
@@ -244,8 +241,10 @@ pushEnabled: ${pushEnabled},
 phone: ${phone},
 forceUpgrade: ${forceUpgrade},
 recommendUpgrade: ${recommendUpgrade},
-supportBotLink: ${supportBotLink},
-licenseAggreementLink: ${licenseAggreementLink},
+urlResources: ${urlResources},
+licenseAggreement: ${licenseAggreement},
+supportBot: ${supportBot},
+rocketWarningReminder: ${rocketWarningReminder},
 appVersion: ${appVersion}
     ''';
   }

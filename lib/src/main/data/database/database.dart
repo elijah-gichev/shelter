@@ -14,6 +14,7 @@ class SheltersTable extends Table {
   IntColumn get type => intEnum<ShelterType>()();
   TextColumn get supplierName => text().withDefault(const Constant(''))();
   TextColumn get supplierPhone => text().withDefault(const Constant(''))();
+  BoolColumn get isActive => boolean().withDefault(const Constant(true))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -28,7 +29,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration {
@@ -40,6 +41,10 @@ class AppDatabase extends _$AppDatabase {
         if (from < 2) {
           await m.addColumn(sheltersTable, sheltersTable.supplierName);
           await m.addColumn(sheltersTable, sheltersTable.supplierPhone);
+        }
+
+        if (from < 3) {
+          await m.addColumn(sheltersTable, sheltersTable.isActive);
         }
       },
     );

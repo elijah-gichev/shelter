@@ -10,7 +10,10 @@ import 'package:belgorod_shelter/src/main/data/services/notification_service.dar
 import 'package:belgorod_shelter/src/main/data/storage/fcm_storage.dart';
 import 'package:belgorod_shelter/src/main/data/storage/settings_storage.dart';
 import 'package:belgorod_shelter/src/main/domain/models/config.dart';
+import 'package:belgorod_shelter/src/main/domain/models/url_resource.dart';
 import 'package:belgorod_shelter/src/main/domain/repositories/config_repository.dart';
+// ignore: depend_on_referenced_packages
+import 'package:collection/collection.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mobx/mobx.dart';
 
@@ -56,10 +59,8 @@ abstract class _SettingsStateBase with Store {
   Config? _config;
 
   @observable
-  String? _supportBotLink;
-
-  @observable
-  String? _licenseAggreementLink;
+  // ignore: prefer_final_fields
+  ObservableList<UrlResource> _urlResources = ObservableList();
 
   @observable
   bool? _forceUpgrade;
@@ -86,10 +87,16 @@ abstract class _SettingsStateBase with Store {
   bool get recommendUpgrade => _recommendUpgrade ?? false;
 
   @computed
-  String? get supportBotLink => _supportBotLink;
+  List<UrlResource> get urlResources => _urlResources.where((u) => u != supportBot && u != rocketWarningReminder).toList();
 
   @computed
-  String? get licenseAggreementLink => _licenseAggreementLink;
+  UrlResource? get licenseAggreement => _urlResources.firstWhereOrNull((r) => r.id == 'license');
+
+  @computed
+  UrlResource? get supportBot => _urlResources.firstWhereOrNull((r) => r.id == 'support');
+
+  @computed
+  UrlResource? get rocketWarningReminder => _urlResources.firstWhereOrNull((r) => r.id == 'safety');
 
   @computed
   String? get appVersion => _appVersion;
@@ -116,8 +123,10 @@ abstract class _SettingsStateBase with Store {
     switch (result) {
       case SuccessResult(:final value):
         _config = value;
-        _supportBotLink = value.supportBotLink;
-        _licenseAggreementLink = value.licenseAggrementLink;
+
+        _urlResources
+          ..clear()
+          ..addAll(value.urlResources);
 
         final forceUpgradeVersion = value.forceUpgradeVersion;
         final recommendUpgradeVersion = value.recommendUpgradeVersion;

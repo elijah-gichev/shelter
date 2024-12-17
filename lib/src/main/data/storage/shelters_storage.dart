@@ -30,8 +30,17 @@ class SheltersStorage {
     });
   }
 
-  Future<Iterable<Shelter>> getSavedShelters() async {
-    final allItems = await appDatabase.select(appDatabase.sheltersTable).get();
+  Future<void> deleteShelters(Iterable<Shelter> shelters) async {
+    await appDatabase.batch((batch) {
+      batch.deleteWhere(
+        appDatabase.sheltersTable,
+        (t) => t.id.isIn(shelters.map((s) => s.id)),
+      );
+    });
+  }
+
+  Future<Iterable<Shelter>> getActiveShelters() async {
+    final allItems = await (appDatabase.select(appDatabase.sheltersTable)..where((t) => t.isActive)).get();
     return allItems.map(_sheltersTableDataToShelter);
   }
 
@@ -49,6 +58,7 @@ class SheltersStorage {
       type: sheltersTableData.type,
       supplierName: sheltersTableData.supplierName,
       supplierPhone: sheltersTableData.supplierPhone,
+      isActive: sheltersTableData.isActive,
     );
   }
 

@@ -10,8 +10,10 @@ All URIs are relative to *https://dsci.ru*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**configurePush**](AuthControllerApi.md#configurepush) | **POST** /api/auth/v1/token/configure_push | Настройка push-уведомлений пользователя
+[**getFirebaseTokens**](AuthControllerApi.md#getfirebasetokens) | **GET** /api/auth/v1/token/get_firebase_tokens | Активные токены Firebase
 [**getLicence**](AuthControllerApi.md#getlicence) | **GET** /api/auth/v1/public/license | Лицензионное соглашение
 [**getParameters**](AuthControllerApi.md#getparameters) | **GET** /api/auth/v1/public/parameters | Настроечные параметры приложения
+[**getSafety**](AuthControllerApi.md#getsafety) | **GET** /api/auth/v1/public/safety | Памятка при ракетной опасности
 [**getVkLoginUrl**](AuthControllerApi.md#getvkloginurl) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
 [**getYandexLoginUrl**](AuthControllerApi.md#getyandexloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API
 [**logout**](AuthControllerApi.md#logout) | **GET** /api/auth/v1/token/logout | Выход
@@ -63,6 +65,45 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getFirebaseTokens**
+> ResponseJwtArrayDto getFirebaseTokens()
+
+Активные токены Firebase
+
+Активные токены Firebase
+
+### Example
+```dart
+import 'package:auth_api/api.dart';
+
+final api = AuthApi().getAuthControllerApi();
+
+try {
+    final response = api.getFirebaseTokens();
+    print(response);
+} catch on DioException (e) {
+    print('Exception when calling AuthControllerApi->getFirebaseTokens: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**ResponseJwtArrayDto**](ResponseJwtArrayDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -141,6 +182,44 @@ No authorization required
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getSafety**
+> getSafety()
+
+Памятка при ракетной опасности
+
+Памятка при ракетной опасности
+
+### Example
+```dart
+import 'package:auth_api/api.dart';
+
+final api = AuthApi().getAuthControllerApi();
+
+try {
+    api.getSafety();
+} catch on DioException (e) {
+    print('Exception when calling AuthControllerApi->getSafety: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: file
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

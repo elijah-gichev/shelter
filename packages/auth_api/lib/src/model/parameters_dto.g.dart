@@ -8,22 +8,16 @@ part of 'parameters_dto.dart';
 
 class _$ParametersDto extends ParametersDto {
   @override
-  final String? supportBotUrl;
-  @override
   final String? softUpdateVer;
   @override
   final String? forceUpdateVer;
   @override
-  final String? licenseUrl;
+  final BuiltSet<ResourceDto>? resources;
 
   factory _$ParametersDto([void Function(ParametersDtoBuilder)? updates]) =>
       (new ParametersDtoBuilder()..update(updates))._build();
 
-  _$ParametersDto._(
-      {this.supportBotUrl,
-      this.softUpdateVer,
-      this.forceUpdateVer,
-      this.licenseUrl})
+  _$ParametersDto._({this.softUpdateVer, this.forceUpdateVer, this.resources})
       : super._();
 
   @override
@@ -37,19 +31,17 @@ class _$ParametersDto extends ParametersDto {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is ParametersDto &&
-        supportBotUrl == other.supportBotUrl &&
         softUpdateVer == other.softUpdateVer &&
         forceUpdateVer == other.forceUpdateVer &&
-        licenseUrl == other.licenseUrl;
+        resources == other.resources;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
-    _$hash = $jc(_$hash, supportBotUrl.hashCode);
     _$hash = $jc(_$hash, softUpdateVer.hashCode);
     _$hash = $jc(_$hash, forceUpdateVer.hashCode);
-    _$hash = $jc(_$hash, licenseUrl.hashCode);
+    _$hash = $jc(_$hash, resources.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -57,10 +49,9 @@ class _$ParametersDto extends ParametersDto {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'ParametersDto')
-          ..add('supportBotUrl', supportBotUrl)
           ..add('softUpdateVer', softUpdateVer)
           ..add('forceUpdateVer', forceUpdateVer)
-          ..add('licenseUrl', licenseUrl))
+          ..add('resources', resources))
         .toString();
   }
 }
@@ -68,11 +59,6 @@ class _$ParametersDto extends ParametersDto {
 class ParametersDtoBuilder
     implements Builder<ParametersDto, ParametersDtoBuilder> {
   _$ParametersDto? _$v;
-
-  String? _supportBotUrl;
-  String? get supportBotUrl => _$this._supportBotUrl;
-  set supportBotUrl(String? supportBotUrl) =>
-      _$this._supportBotUrl = supportBotUrl;
 
   String? _softUpdateVer;
   String? get softUpdateVer => _$this._softUpdateVer;
@@ -84,9 +70,11 @@ class ParametersDtoBuilder
   set forceUpdateVer(String? forceUpdateVer) =>
       _$this._forceUpdateVer = forceUpdateVer;
 
-  String? _licenseUrl;
-  String? get licenseUrl => _$this._licenseUrl;
-  set licenseUrl(String? licenseUrl) => _$this._licenseUrl = licenseUrl;
+  SetBuilder<ResourceDto>? _resources;
+  SetBuilder<ResourceDto> get resources =>
+      _$this._resources ??= new SetBuilder<ResourceDto>();
+  set resources(SetBuilder<ResourceDto>? resources) =>
+      _$this._resources = resources;
 
   ParametersDtoBuilder() {
     ParametersDto._defaults(this);
@@ -95,10 +83,9 @@ class ParametersDtoBuilder
   ParametersDtoBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _supportBotUrl = $v.supportBotUrl;
       _softUpdateVer = $v.softUpdateVer;
       _forceUpdateVer = $v.forceUpdateVer;
-      _licenseUrl = $v.licenseUrl;
+      _resources = $v.resources?.toBuilder();
       _$v = null;
     }
     return this;
@@ -119,12 +106,24 @@ class ParametersDtoBuilder
   ParametersDto build() => _build();
 
   _$ParametersDto _build() {
-    final _$result = _$v ??
-        new _$ParametersDto._(
-            supportBotUrl: supportBotUrl,
-            softUpdateVer: softUpdateVer,
-            forceUpdateVer: forceUpdateVer,
-            licenseUrl: licenseUrl);
+    _$ParametersDto _$result;
+    try {
+      _$result = _$v ??
+          new _$ParametersDto._(
+              softUpdateVer: softUpdateVer,
+              forceUpdateVer: forceUpdateVer,
+              resources: _resources?.build());
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'resources';
+        _resources?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'ParametersDto', _$failedField, e.toString());
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

@@ -1,16 +1,15 @@
+import 'package:belgorod_shelter/src/main/domain/models/url_resource.dart';
+
 class Config {
   const Config({
     required this.forceUpgradeVersion,
     required this.recommendUpgradeVersion,
-    required this.supportBotLink,
-    required this.licenseAggrementLink,
+    required this.urlResources,
   });
 
   final String? forceUpgradeVersion;
 
   final String? recommendUpgradeVersion;
 
-  final String? supportBotLink;
-
-  final String? licenseAggrementLink;
+  final List<UrlResource> urlResources;
 }

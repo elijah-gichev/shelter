@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 @RoutePage()
-class LicenseScreen extends StatefulWidget {
-  const LicenseScreen({
+class WebResourceScreen extends StatefulWidget {
+  const WebResourceScreen({
     required this.url,
     super.key,
   });
@@ -12,10 +12,10 @@ class LicenseScreen extends StatefulWidget {
   final String url;
 
   @override
-  State<LicenseScreen> createState() => _LicenseScreenState();
+  State<WebResourceScreen> createState() => _WebResourceScreenState();
 }
 
-class _LicenseScreenState extends State<LicenseScreen> {
+class _WebResourceScreenState extends State<WebResourceScreen> {
   late final WebViewController controller;
 
   void _initPdf() {

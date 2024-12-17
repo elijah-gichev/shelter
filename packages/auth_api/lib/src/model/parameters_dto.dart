@@ -3,6 +3,8 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:built_collection/built_collection.dart';
+import 'package:auth_api/src/model/resource_dto.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -11,23 +13,19 @@ part 'parameters_dto.g.dart';
 /// ParametersDto
 ///
 /// Properties:
-/// * [supportBotUrl] 
 /// * [softUpdateVer] 
 /// * [forceUpdateVer] 
-/// * [licenseUrl] 
+/// * [resources] 
 @BuiltValue()
 abstract class ParametersDto implements Built<ParametersDto, ParametersDtoBuilder> {
-  @BuiltValueField(wireName: r'supportBotUrl')
-  String? get supportBotUrl;
-
   @BuiltValueField(wireName: r'softUpdateVer')
   String? get softUpdateVer;
 
   @BuiltValueField(wireName: r'forceUpdateVer')
   String? get forceUpdateVer;
 
-  @BuiltValueField(wireName: r'licenseUrl')
-  String? get licenseUrl;
+  @BuiltValueField(wireName: r'resources')
+  BuiltSet<ResourceDto>? get resources;
 
   ParametersDto._();
 
@@ -52,13 +50,6 @@ class _$ParametersDtoSerializer implements PrimitiveSerializer<ParametersDto> {
     ParametersDto object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    if (object.supportBotUrl != null) {
-      yield r'supportBotUrl';
-      yield serializers.serialize(
-        object.supportBotUrl,
-        specifiedType: const FullType(String),
-      );
-    }
     if (object.softUpdateVer != null) {
       yield r'softUpdateVer';
       yield serializers.serialize(
@@ -73,11 +64,11 @@ class _$ParametersDtoSerializer implements PrimitiveSerializer<ParametersDto> {
         specifiedType: const FullType(String),
       );
     }
-    if (object.licenseUrl != null) {
-      yield r'licenseUrl';
+    if (object.resources != null) {
+      yield r'resources';
       yield serializers.serialize(
-        object.licenseUrl,
-        specifiedType: const FullType(String),
+        object.resources,
+        specifiedType: const FullType(BuiltSet, [FullType(ResourceDto)]),
       );
     }
   }
@@ -103,13 +94,6 @@ class _$ParametersDtoSerializer implements PrimitiveSerializer<ParametersDto> {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
-        case r'supportBotUrl':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType(String),
-          ) as String;
-          result.supportBotUrl = valueDes;
-          break;
         case r'softUpdateVer':
           final valueDes = serializers.deserialize(
             value,
@@ -124,12 +108,12 @@ class _$ParametersDtoSerializer implements PrimitiveSerializer<ParametersDto> {
           ) as String;
           result.forceUpdateVer = valueDes;
           break;
-        case r'licenseUrl':
+        case r'resources':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
-          result.licenseUrl = valueDes;
+            specifiedType: const FullType(BuiltSet, [FullType(ResourceDto)]),
+          ) as BuiltSet<ResourceDto>;
+          result.resources.replace(valueDes);
           break;
         default:
           unhandled.add(key);

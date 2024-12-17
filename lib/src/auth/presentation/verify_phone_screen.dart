@@ -110,7 +110,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                     builder: (context) {
                       final phone = authState.phone.value ?? '';
                       final retryDurationStatus = authState.retryDurationStatus;
-                      final licenseAggreementLink = settingsState.licenseAggreementLink;
+                      final licenseAggreementLink = settingsState.licenseAggreement?.url;
 
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

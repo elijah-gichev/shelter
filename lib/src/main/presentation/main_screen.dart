@@ -15,6 +15,7 @@ import 'package:belgorod_shelter/src/main/presentation/widgets/filter_bottom_she
 import 'package:belgorod_shelter/src/main/presentation/widgets/map_button.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/map_loader.dart';
 import 'package:belgorod_shelter/src/main/presentation/widgets/right_menu.dart';
+import 'package:belgorod_shelter/src/update/presentation/need_update_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mobx/mobx.dart';
@@ -38,6 +39,8 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
 
   late final AlertState alertState = context.read();
 
+  late final AppLifecycleListener _listener;
+
   late final loc = AppStrings.of(context);
 
   @override
@@ -58,6 +61,10 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
       context: context,
       forceUpgrade: settingsState.forceUpgrade,
       recommendUpgrade: settingsState.recommendUpgrade,
+    );
+
+    _listener = AppLifecycleListener(
+      onResume: alertState.updateAlertStatus,
     );
 
     super.initState();
@@ -112,16 +119,21 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
   }
 
   Widget _buildLocationButton() {
-    return MapButton(
-      icon: AppAssets.png.addressGeoIcon.image(
-        width: 30,
-        height: 30,
-      ),
-      onTap: () async {
-        await sheltersState.updateGeoLocation();
-
-        await _updateCameraPosition();
+    return GestureDetector(
+      onLongPress: () async {
+        await NeedUpdateDialog.show(context, isUpdateRequired: false);
       },
+      child: MapButton(
+        icon: AppAssets.png.addressGeoIcon.image(
+          width: 30,
+          height: 30,
+        ),
+        onTap: () async {
+          await sheltersState.updateGeoLocation();
+
+          await _updateCameraPosition();
+        },
+      ),
     );
   }
 
@@ -229,6 +241,7 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
   @override
   void dispose() {
     sheltersState.clearRoute();
+    _listener.dispose();
     super.dispose();
   }
 

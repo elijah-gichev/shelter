@@ -10,6 +10,7 @@ class Shelter {
     required this.type,
     required this.supplierName,
     required this.supplierPhone,
+    required this.isActive,
   });
 
   final int id;
@@ -27,6 +28,8 @@ class Shelter {
   final String supplierName;
 
   final String supplierPhone;
+
+  final bool isActive;
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes

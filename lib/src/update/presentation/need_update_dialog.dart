@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:auto_route/auto_route.dart';
+import 'package:belgorod_shelter/src/core/constants/api_constants.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class NeedUpdateDialog extends StatelessWidget {
   const NeedUpdateDialog({
@@ -20,6 +24,15 @@ class NeedUpdateDialog extends StatelessWidget {
         isUpdateRequired: isUpdateRequired,
       ),
     );
+  }
+
+  Future<void> _onUpdate() async {
+    if (Platform.isAndroid) {
+      await launchUrlString(
+        ApiConstants.rustoreLink,
+        mode: LaunchMode.externalApplication,
+      );
+    }
   }
 
   @override
@@ -75,7 +88,7 @@ class NeedUpdateDialog extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         backgroundColor: AppColors.lightBlueColor,
                       ),
-                      onPressed: () {},
+                      onPressed: _onUpdate,
                       child: Text(isUpdateRequired ? loc.goToUpdate : loc.toUpdate),
                     ),
                   ),
