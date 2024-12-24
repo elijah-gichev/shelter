@@ -17,7 +17,7 @@ class NotificationService {
 
   Future<void> init() async {
     if (Platform.isIOS) {
-      // await _setupIosNotifications();
+      await _setupIosNotifications();
     } else {
       await _setupAndroidNotifications();
     }
@@ -27,17 +27,17 @@ class NotificationService {
     await _onHasForegraundNotificationSub?.cancel();
   }
 
-  // Future<void> _setupIosNotifications() async {
-  //   // some ios hack to get fcm token because apnsToken retriving may take a long time
-  //   String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+  Future<void> _setupIosNotifications() async {
+    // some ios hack to get fcm token because apnsToken retriving may take a long time
+    String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
 
-  //   while (apnsToken == null) {
-  //     await Future<void>.delayed(const Duration(milliseconds: 100));
-  //     apnsToken = await FirebaseMessaging.instance.getAPNSToken();
-  //   }
+    while (apnsToken == null) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+    }
 
-  //   await _getFcmToken();
-  // }
+    await _getFcmToken();
+  }
 
   Future<void> _setupAndroidNotifications() async {
     await _getFcmToken();

@@ -1,1 +1,1 @@
-enum ShelterType { module, auto, vault }
+enum ShelterType { module, auto, vault, bunker }

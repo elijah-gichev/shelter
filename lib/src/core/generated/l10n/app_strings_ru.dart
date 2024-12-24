@@ -79,7 +79,10 @@ class AppStringsRu extends AppStrings {
   String get entranceShelter => 'Подъезды';
 
   @override
-  String get basementShelter => 'Подвалы и переходы';
+  String get basementShelter => 'Подвалы';
+
+  @override
+  String get bunkerShelter => 'Блиндажи и переходы';
 
   @override
   String get mapLoadingMessage1 => 'Обновляю данные';

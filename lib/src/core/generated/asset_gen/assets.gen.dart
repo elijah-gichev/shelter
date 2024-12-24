@@ -33,6 +33,10 @@ class $AssetsPngGen {
   AssetGenImage get basementShelterIcon =>
       const AssetGenImage('assets/png/basement_shelter_icon.png');
 
+  /// File path: assets/png/bunker_shelter_icon.png
+  AssetGenImage get bunkerShelterIcon =>
+      const AssetGenImage('assets/png/bunker_shelter_icon.png');
+
   /// File path: assets/png/drone_danger_img.png
   AssetGenImage get droneDangerImg =>
       const AssetGenImage('assets/png/drone_danger_img.png');
@@ -109,6 +113,7 @@ class $AssetsPngGen {
   List<AssetGenImage> get values => [
         addressGeoIcon,
         basementShelterIcon,
+        bunkerShelterIcon,
         droneDangerImg,
         entranceShelterIcon,
         filterIcon,
@@ -161,6 +166,8 @@ class AppAssets {
   static const $AssetsCaGen ca = $AssetsCaGen();
   static const AssetGenImage launcherIcon =
       AssetGenImage('assets/launcher_icon.png');
+  static const AssetGenImage launcherIcon2 =
+      AssetGenImage('assets/launcher_icon2.png');
   static const $AssetsPngGen png = $AssetsPngGen();
   static const AssetGenImage splashScreen =
       AssetGenImage('assets/splash_screen.png');
@@ -168,7 +175,8 @@ class AppAssets {
   static const AssetGenImage text = AssetGenImage('assets/text.png');
 
   /// List of all assets
-  static List<AssetGenImage> get values => [launcherIcon, splashScreen, text];
+  static List<AssetGenImage> get values =>
+      [launcherIcon, launcherIcon2, splashScreen, text];
 }
 
 class AssetGenImage {

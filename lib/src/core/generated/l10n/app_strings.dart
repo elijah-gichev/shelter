@@ -240,8 +240,14 @@ abstract class AppStrings {
   /// No description provided for @basementShelter.
   ///
   /// In ru, this message translates to:
-  /// **'Подвалы и переходы'**
+  /// **'Подвалы'**
   String get basementShelter;
+
+  /// No description provided for @bunkerShelter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Блиндажи и переходы'**
+  String get bunkerShelter;
 
   /// No description provided for @mapLoadingMessage1.
   ///

@@ -32,6 +32,10 @@ extension PoiTypeDtoExtensions on PoiTypeDto {
       return ShelterType.vault;
     }
 
+    if (alias == 'bunker') {
+      return ShelterType.bunker;
+    }
+
     return ShelterType.module;
   }
 }

@@ -5,6 +5,7 @@ import 'package:belgorod_shelter/src/core/constants/api_constants.dart';
 import 'package:belgorod_shelter/src/core/constants/app_colors.dart';
 import 'package:belgorod_shelter/src/core/generated/l10n/app_strings.dart';
 import 'package:flutter/material.dart';
+import 'package:store_redirect/store_redirect.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class NeedUpdateDialog extends StatelessWidget {
@@ -32,6 +33,11 @@ class NeedUpdateDialog extends StatelessWidget {
         ApiConstants.rustoreLink,
         mode: LaunchMode.externalApplication,
       );
+    }
+
+    if (Platform.isIOS) {
+      const iosAppId = '6739543283';
+      await StoreRedirect.redirect(iOSAppId: iosAppId);
     }
   }
 

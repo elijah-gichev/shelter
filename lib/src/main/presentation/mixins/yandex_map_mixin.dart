@@ -21,6 +21,10 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
     AppAssets.png.basementShelterIcon.path,
   );
 
+  final _bunkerIcon = BitmapDescriptor.fromAssetImage(
+    AppAssets.png.bunkerShelterIcon.path,
+  );
+
   final _meIcon = BitmapDescriptor.fromAssetImage(
     AppAssets.png.meMapImage.path,
   );
@@ -38,6 +42,7 @@ mixin YandexMapMixin<T extends StatefulWidget> on State<T> {
       ShelterType.module => _moduleIcon,
       ShelterType.auto => _autoIcon,
       ShelterType.vault => _vaultIcon,
+      ShelterType.bunker => _bunkerIcon,
     };
 
     final targetPoint = Point(

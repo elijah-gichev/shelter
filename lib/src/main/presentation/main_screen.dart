@@ -183,12 +183,13 @@ class _MainScreenState extends State<MainScreen> with YandexMapMixin {
   }
 
   Widget _buildRouteButton() {
+    final safeAreaBottomPaddng = MediaQuery.of(context).viewPadding.bottom;
     return SafeArea(
       child: Align(
         alignment: Alignment.bottomCenter,
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.only(left: 16, right: 16, bottom: 30),
+          padding: EdgeInsets.only(left: 16, right: 16, bottom: safeAreaBottomPaddng > 0 ? 0 : 30),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),
