@@ -77,99 +77,101 @@ class _ShelterInfoBottomSheetState extends State<ShelterInfoBottomSheet> {
               builder: (context) {
                 final isOfflineMode = settingsState.isOfflineMode;
 
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    if (!isOfflineMode)
-                      RouteTypeTabs(
-                        activeRouteType: _routeType,
-                        onTap: (r) {
-                          setState(() {
-                            _routeType = r;
-                          });
-                        },
+                return SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      if (!isOfflineMode)
+                        RouteTypeTabs(
+                          activeRouteType: _routeType,
+                          onTap: (r) {
+                            setState(() {
+                              _routeType = r;
+                            });
+                          },
+                        ),
+                      const SizedBox(height: 10),
+                      Text(
+                        widget.shelter.description,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.black,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
-                    const SizedBox(height: 10),
-                    Text(
-                      widget.shelter.description,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.black,
+                      const SizedBox(height: 5),
+                      Text(
+                        widget.shelter.address,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      widget.shelter.address,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black,
+                      const SizedBox(height: 20),
+                      Text(
+                        '${loc.servesBy}${widget.shelter.supplierName}',
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      '${loc.servesBy}${widget.shelter.supplierName}',
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 20),
-                    InkWell(
-                      onTap: () {
-                        final phone = widget.shelter.supplierPhone;
-                        if (phone.isNotEmpty) {
-                          final phoneLink = 'tel:$phone';
+                      const SizedBox(height: 20),
+                      InkWell(
+                        onTap: () {
+                          final phone = widget.shelter.supplierPhone;
+                          if (phone.isNotEmpty) {
+                            final phoneLink = 'tel:$phone';
 
-                          launchUrlString(
-                            phoneLink,
-                            mode: LaunchMode.externalApplication,
-                          );
-                        }
-                      },
-                      child: RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: loc.phoneShort,
-                              style: const TextStyle(
-                                fontSize: 20,
-                                color: Colors.black,
+                            launchUrlString(
+                              phoneLink,
+                              mode: LaunchMode.externalApplication,
+                            );
+                          }
+                        },
+                        child: RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: loc.phoneShort,
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  color: Colors.black,
+                                ),
                               ),
-                            ),
-                            TextSpan(
-                              text: widget.shelter.supplierPhone,
-                              style: const TextStyle(
-                                fontSize: 20,
-                                color: AppColors.blueColor,
+                              TextSpan(
+                                text: widget.shelter.supplierPhone,
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  color: AppColors.blueColor,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        textAlign: TextAlign.justify,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    if (!isOfflineMode)
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            backgroundColor: AppColors.lightBlueColor,
+                            ],
                           ),
-                          onPressed: () => widget.onBuildRoute.call(_routeType),
-                          child: Text(loc.buildRoute),
+                          textAlign: TextAlign.justify,
                         ),
                       ),
-                  ],
+                      const SizedBox(height: 20),
+                      if (!isOfflineMode)
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              backgroundColor: AppColors.lightBlueColor,
+                            ),
+                            onPressed: () => widget.onBuildRoute.call(_routeType),
+                            child: Text(loc.buildRoute),
+                          ),
+                        ),
+                    ],
+                  ),
                 );
               },
             ),

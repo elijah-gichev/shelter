@@ -54,6 +54,7 @@ class _AddressFormFieldState extends State<AddressFormField> {
       isFullScreen: false,
       viewConstraints: const BoxConstraints(
         minWidth: 500,
+        minHeight: 650,
       ),
       builder: (context, controller) {
         return SearchBar(

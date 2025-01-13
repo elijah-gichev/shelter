@@ -94,6 +94,7 @@ abstract class _SheltersStateBase with Store {
   // ignore: prefer_final_fields
   ObservableSet<ShelterType> _activeShelterTypes = ObservableSet.of([
     ShelterType.module,
+    ShelterType.bunker,
   ]);
 
   @observable

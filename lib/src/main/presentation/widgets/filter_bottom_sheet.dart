@@ -107,6 +107,21 @@ class FilterBottomSheet extends StatelessWidget {
                     color: AppColors.greyColor,
                   ),
                   _buildFilterItem(
+                    icon: AppAssets.png.bunkerShelterIcon.image(
+                      width: 35,
+                      height: 35,
+                    ),
+                    title: loc.bunkerShelter,
+                    currentValue: state.activeShelterTypes.contains(ShelterType.bunker),
+                    onChange: (value) => state.toggleFilterShelterType(
+                      shelterType: ShelterType.bunker,
+                      isOn: value,
+                    ),
+                  ),
+                  const Divider(
+                    color: AppColors.greyColor,
+                  ),
+                  _buildFilterItem(
                     icon: AppAssets.png.entranceShelterIcon.image(
                       width: 35,
                       height: 35,
@@ -130,21 +145,6 @@ class FilterBottomSheet extends StatelessWidget {
                     currentValue: state.activeShelterTypes.contains(ShelterType.vault),
                     onChange: (value) => state.toggleFilterShelterType(
                       shelterType: ShelterType.vault,
-                      isOn: value,
-                    ),
-                  ),
-                  const Divider(
-                    color: AppColors.greyColor,
-                  ),
-                  _buildFilterItem(
-                    icon: AppAssets.png.bunkerShelterIcon.image(
-                      width: 35,
-                      height: 35,
-                    ),
-                    title: loc.bunkerShelter,
-                    currentValue: state.activeShelterTypes.contains(ShelterType.bunker),
-                    onChange: (value) => state.toggleFilterShelterType(
-                      shelterType: ShelterType.bunker,
                       isOn: value,
                     ),
                   ),
