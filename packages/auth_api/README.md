@@ -70,6 +70,7 @@ Class | Method | HTTP request | Description
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getFirebaseTokens**](doc/AuthControllerApi.md#getfirebasetokens) | **GET** /api/auth/v1/token/get_firebase_tokens | Активные токены Firebase
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getLicence**](doc/AuthControllerApi.md#getlicence) | **GET** /api/auth/v1/public/license | Лицензионное соглашение
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getParameters**](doc/AuthControllerApi.md#getparameters) | **GET** /api/auth/v1/public/parameters | Настроечные параметры приложения
+[*AuthControllerApi*](doc/AuthControllerApi.md) | [**getPrivacy**](doc/AuthControllerApi.md#getprivacy) | **GET** /api/auth/v1/public/privacy | Политика конфиденциальности
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getSafety**](doc/AuthControllerApi.md#getsafety) | **GET** /api/auth/v1/public/safety | Памятка при ракетной опасности
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getVkLoginUrl**](doc/AuthControllerApi.md#getvkloginurl) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
 [*AuthControllerApi*](doc/AuthControllerApi.md) | [**getYandexLoginUrl**](doc/AuthControllerApi.md#getyandexloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API

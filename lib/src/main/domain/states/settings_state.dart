@@ -101,6 +101,9 @@ abstract class _SettingsStateBase with Store {
   @computed
   String? get appVersion => _appVersion;
 
+  @computed
+  bool get showSocialAuth => _config?.showSocialAuth ?? false;
+
   @action
   Future<void> init() async {
     await notificationService.init();

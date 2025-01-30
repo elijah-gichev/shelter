@@ -168,6 +168,8 @@ class AppAssets {
       AssetGenImage('assets/launcher_icon.png');
   static const AssetGenImage launcherIcon2 =
       AssetGenImage('assets/launcher_icon2.png');
+  static const AssetGenImage launcherIcon3 =
+      AssetGenImage('assets/launcher_icon3.png');
   static const $AssetsPngGen png = $AssetsPngGen();
   static const AssetGenImage splashScreen =
       AssetGenImage('assets/splash_screen.png');
@@ -176,7 +178,7 @@ class AppAssets {
 
   /// List of all assets
   static List<AssetGenImage> get values =>
-      [launcherIcon, launcherIcon2, splashScreen, text];
+      [launcherIcon, launcherIcon2, launcherIcon3, splashScreen, text];
 }
 
 class AssetGenImage {

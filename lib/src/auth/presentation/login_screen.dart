@@ -131,6 +131,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 return Observer(
                   builder: (context) {
                     final licenseAggreementLink = settingsState.licenseAggreement?.url;
+                    final showSocialAuth = settingsState.showSocialAuth;
 
                     return Column(
                       children: [
@@ -156,7 +157,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           keyboardType: TextInputType.phone,
                         ),
                         const Spacer(),
-                        if (!isKeyboardVisible) _buildSocialButtons(),
+                        if (!isKeyboardVisible && showSocialAuth) _buildSocialButtons(),
                         const SizedBox(height: 20),
                         if (licenseAggreementLink != null)
                           TermsOfUse(

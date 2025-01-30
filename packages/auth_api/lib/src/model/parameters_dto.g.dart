@@ -8,6 +8,8 @@ part of 'parameters_dto.dart';
 
 class _$ParametersDto extends ParametersDto {
   @override
+  final bool? authProvider;
+  @override
   final String? softUpdateVer;
   @override
   final String? forceUpdateVer;
@@ -17,7 +19,11 @@ class _$ParametersDto extends ParametersDto {
   factory _$ParametersDto([void Function(ParametersDtoBuilder)? updates]) =>
       (new ParametersDtoBuilder()..update(updates))._build();
 
-  _$ParametersDto._({this.softUpdateVer, this.forceUpdateVer, this.resources})
+  _$ParametersDto._(
+      {this.authProvider,
+      this.softUpdateVer,
+      this.forceUpdateVer,
+      this.resources})
       : super._();
 
   @override
@@ -31,6 +37,7 @@ class _$ParametersDto extends ParametersDto {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is ParametersDto &&
+        authProvider == other.authProvider &&
         softUpdateVer == other.softUpdateVer &&
         forceUpdateVer == other.forceUpdateVer &&
         resources == other.resources;
@@ -39,6 +46,7 @@ class _$ParametersDto extends ParametersDto {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, authProvider.hashCode);
     _$hash = $jc(_$hash, softUpdateVer.hashCode);
     _$hash = $jc(_$hash, forceUpdateVer.hashCode);
     _$hash = $jc(_$hash, resources.hashCode);
@@ -49,6 +57,7 @@ class _$ParametersDto extends ParametersDto {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'ParametersDto')
+          ..add('authProvider', authProvider)
           ..add('softUpdateVer', softUpdateVer)
           ..add('forceUpdateVer', forceUpdateVer)
           ..add('resources', resources))
@@ -59,6 +68,10 @@ class _$ParametersDto extends ParametersDto {
 class ParametersDtoBuilder
     implements Builder<ParametersDto, ParametersDtoBuilder> {
   _$ParametersDto? _$v;
+
+  bool? _authProvider;
+  bool? get authProvider => _$this._authProvider;
+  set authProvider(bool? authProvider) => _$this._authProvider = authProvider;
 
   String? _softUpdateVer;
   String? get softUpdateVer => _$this._softUpdateVer;
@@ -83,6 +96,7 @@ class ParametersDtoBuilder
   ParametersDtoBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _authProvider = $v.authProvider;
       _softUpdateVer = $v.softUpdateVer;
       _forceUpdateVer = $v.forceUpdateVer;
       _resources = $v.resources?.toBuilder();
@@ -110,6 +124,7 @@ class ParametersDtoBuilder
     try {
       _$result = _$v ??
           new _$ParametersDto._(
+              authProvider: authProvider,
               softUpdateVer: softUpdateVer,
               forceUpdateVer: forceUpdateVer,
               resources: _resources?.build());

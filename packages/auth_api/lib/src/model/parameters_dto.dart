@@ -13,11 +13,15 @@ part 'parameters_dto.g.dart';
 /// ParametersDto
 ///
 /// Properties:
+/// * [authProvider] 
 /// * [softUpdateVer] 
 /// * [forceUpdateVer] 
 /// * [resources] 
 @BuiltValue()
 abstract class ParametersDto implements Built<ParametersDto, ParametersDtoBuilder> {
+  @BuiltValueField(wireName: r'authProvider')
+  bool? get authProvider;
+
   @BuiltValueField(wireName: r'softUpdateVer')
   String? get softUpdateVer;
 
@@ -50,6 +54,13 @@ class _$ParametersDtoSerializer implements PrimitiveSerializer<ParametersDto> {
     ParametersDto object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.authProvider != null) {
+      yield r'authProvider';
+      yield serializers.serialize(
+        object.authProvider,
+        specifiedType: const FullType(bool),
+      );
+    }
     if (object.softUpdateVer != null) {
       yield r'softUpdateVer';
       yield serializers.serialize(
@@ -94,6 +105,13 @@ class _$ParametersDtoSerializer implements PrimitiveSerializer<ParametersDto> {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'authProvider':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.authProvider = valueDes;
+          break;
         case r'softUpdateVer':
           final valueDes = serializers.deserialize(
             value,

@@ -78,6 +78,13 @@ mixin _$SettingsState on _SettingsStateBase, Store {
       (_$appVersionComputed ??= Computed<String?>(() => super.appVersion,
               name: '_SettingsStateBase.appVersion'))
           .value;
+  Computed<bool>? _$showSocialAuthComputed;
+
+  @override
+  bool get showSocialAuth =>
+      (_$showSocialAuthComputed ??= Computed<bool>(() => super.showSocialAuth,
+              name: '_SettingsStateBase.showSocialAuth'))
+          .value;
 
   late final _$_isOfflineModeAtom =
       Atom(name: '_SettingsStateBase._isOfflineMode', context: context);
@@ -245,7 +252,8 @@ urlResources: ${urlResources},
 licenseAggreement: ${licenseAggreement},
 supportBot: ${supportBot},
 rocketWarningReminder: ${rocketWarningReminder},
-appVersion: ${appVersion}
+appVersion: ${appVersion},
+showSocialAuth: ${showSocialAuth}
     ''';
   }
 }

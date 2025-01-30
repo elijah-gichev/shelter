@@ -8,6 +8,7 @@ import 'package:auth_api/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**authProvider** | **bool** |  | [optional] 
 **softUpdateVer** | **String** |  | [optional] 
 **forceUpdateVer** | **String** |  | [optional] 
 **resources** | [**BuiltSet&lt;ResourceDto&gt;**](ResourceDto.md) |  | [optional] 

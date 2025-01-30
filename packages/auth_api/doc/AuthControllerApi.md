@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**getFirebaseTokens**](AuthControllerApi.md#getfirebasetokens) | **GET** /api/auth/v1/token/get_firebase_tokens | Активные токены Firebase
 [**getLicence**](AuthControllerApi.md#getlicence) | **GET** /api/auth/v1/public/license | Лицензионное соглашение
 [**getParameters**](AuthControllerApi.md#getparameters) | **GET** /api/auth/v1/public/parameters | Настроечные параметры приложения
+[**getPrivacy**](AuthControllerApi.md#getprivacy) | **GET** /api/auth/v1/public/privacy | Политика конфиденциальности
 [**getSafety**](AuthControllerApi.md#getsafety) | **GET** /api/auth/v1/public/safety | Памятка при ракетной опасности
 [**getVkLoginUrl**](AuthControllerApi.md#getvkloginurl) | **GET** /api/auth/v1/provider/vk/public/login | Логин через VK API
 [**getYandexLoginUrl**](AuthControllerApi.md#getyandexloginurl) | **GET** /api/auth/v1/provider/yandex/public/login | Логин через YANDEX CLOUD API
@@ -182,6 +183,44 @@ No authorization required
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getPrivacy**
+> getPrivacy()
+
+Политика конфиденциальности
+
+Политика конфиденциальности
+
+### Example
+```dart
+import 'package:auth_api/api.dart';
+
+final api = AuthApi().getAuthControllerApi();
+
+try {
+    api.getPrivacy();
+} catch on DioException (e) {
+    print('Exception when calling AuthControllerApi->getPrivacy: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: file
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

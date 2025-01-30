@@ -8,6 +8,7 @@ extension ParametersDtoExtensions on ParametersDto {
       recommendUpgradeVersion: softUpdateVer,
       forceUpgradeVersion: forceUpdateVer,
       urlResources: resources?.map((r) => r.toUrlResource()).toList() ?? [],
+      showSocialAuth: authProvider ?? false,
     );
   }
 }
