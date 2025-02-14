@@ -27,7 +27,7 @@
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>NSLocationWhenInUseUsageDescription</key>
-		<string>Требуется для определения местоположения</string>
+		<string>Разрешите приложению использовать геолокацию, чтобы мы могли подсказать вам ближайшие укрытия</string>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UIBackgroundModes</key>
